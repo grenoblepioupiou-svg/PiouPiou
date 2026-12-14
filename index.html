@@ -100,11 +100,11 @@ footer{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
 <canvas id="c" width="360" height="600" aria-label="Zone de jeu"></canvas>
 <div id="ui" class="menu">
 <h2 id="t"><img src="logo.png" alt="Piou! Piou!" id="lg2"></h2>
-<p id="m">Petit oiseau deviendra grand.</p>
+<p id="m">Petit Piou deviendra grand.</p>
 <div id="cbox" hidden><a id="ig" href="#" target="_blank" rel="noopener">Abonne-toi à notre Instagram pour continuer</a><button id="cont" type="button" hidden>Continuer</button></div>
 <div id="skins"><button id="sp" type="button" aria-label="Skin précédent">‹</button><div id="pvw"><canvas id="pv" width="360" height="360" aria-hidden="true"></canvas><span id="sn" aria-live="polite"></span></div><button id="sx" type="button" aria-label="Skin suivant">›</button></div>
 <form id="pf" hidden><label for="pin">Ton pseudo pour le classement</label><span><input id="pin" maxlength="16" autocomplete="nickname" enterkeyhint="done" required><button type="submit">OK</button></span></form>
-<button id="go" type="button">Prends ton envol</button>
+<button id="go" type="button">OK Let's go !</button>
 <button id="lbb" type="button">🏆 Classement</button>
 <p class="keys">← → ou A / D pour bouger · sur mobile, touche la gauche ou la droite de l'écran · P pour pause</p>
 <div id="lb" role="dialog" aria-label="Classement" hidden><h3>🏆 Classement</h3><p id="lbm"></p><ol id="lbl"></ol><button id="lbx" type="button">Retour</button></div>
@@ -168,7 +168,7 @@ function showLb(){
   lb.hidden=false;lbl.innerHTML='';lbm.textContent='Chargement…';document.getElementById('lbx').focus();
   fetch(SB_URL+'/rest/v1/classement?select=pseudo,best&order=best.desc&limit=100',{headers:sbH()})
     .then(r=>r.ok?r.json():Promise.reject('code '+r.status)).then(rows=>{
-      lbm.textContent=rows.length?'Le top des grands oiseaux':"Encore dans l'œuf… sois le premier !";
+      lbm.textContent=rows.length?'Les plus gros Piouf !':"Encore dans l'œuf… sois le premier !";
       const mi=rows.findIndex(r=>r.pseudo===pseudo);
       rows.slice(0,20).forEach((r,i)=>addRow(i+1,r,i===mi));
       if(mi>=20)addRow(mi+1,rows[mi],true);
@@ -184,8 +184,8 @@ if(lbOn&&pseudo&&best>sentBest)sendScore(best);
 function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setItem('pioupiouParties','0')}catch(e){};cbox.hidden=true;state='play';paused=false;ui.hidden=true;
   P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
   birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
-  say('RETOUR EN VOL !','#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
-const SKINS=[{n:'Le Piou',c:0},{n:'Schuss Chick',c:20},{n:'Kickflip Chick',c:50},{n:'Wave Nugget',c:100},{n:'Tour de Frites',c:175},{n:'Le Livreur',c:250},{n:'Wing Wing',c:350},{n:'Puck Piou',c:500},{n:"Piou Ballon d'Or",c:650},{n:'Main Croustillante',c:800}];
+  say('ON EN REVEUT !','#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
+const SKINS=[{n:'Le Piou',c:0},{n:'Schuss Chick',c:20},{n:'Kickflip Chick',c:50},{n:'Wave Nugget',c:100},{n:'Tour de Frites',c:175},{n:'Le Livreur',c:250},{n:'Wing Wing',c:350},{n:'Puck Piou',c:500},{n:'Chick Kick',c:650},{n:'Chick Shot',c:800}];
 let bank=0,skin=0,view=0,bankStart=0;
 try{bank=+localStorage.getItem('pioupiouPepites')||0;skin=+localStorage.getItem('pioupiouSkin')||0}catch(e){}
 if(!(skin>=0&&skin<SKINS.length)||bank<SKINS[skin].c)skin=0;view=skin;
@@ -263,8 +263,8 @@ function over(){
   state='over';
   const s=score;
   if(s>best){best=s;try{localStorage.setItem('sauteNuageBest',best)}catch(e){};showBest()}
-  ui.classList.remove('menu');tt.textContent='Tombé du nid !';
-  const gap=best-s;mm.innerHTML='Tu es monté à<b></b>'+(s>=best&&s>0?'Nouveau record : tu planes, poussin !':(gap>0&&gap<=60?'Plus que '+gap+' m pour battre ton record !':'Record : '+best+' m'))+'<br>Sexy pépites : +'+taken+' P!';
+  ui.classList.remove('menu');tt.textContent='Plouf !';
+  const gap=best-s;mm.innerHTML='Tu es monté à<b></b>'+(s>=best&&s>0?'Nouveau record : tu planes le piaf !':(gap>0&&gap<=60?'Plus que '+gap+' m pour battre ton record !':'Record : '+best+' m'))+'<br>Sexy pépites : +'+taken+' P!';
   mm.querySelector('b').textContent=s+' m';
   go.textContent='On recroustille ?';
   try{localStorage.setItem('pioupiouPepites',bank)}catch(e){}
@@ -328,13 +328,13 @@ function step(k){
       puff(n.x,n.y,6,'#f2c230');pop(n.x,n.y-10,bonus?'+1  combo x'+combo:'+1',bonus?'#ffe27a':'#fff7e8');
       if(gauge>=GMAX){gauge=0;fills++;flash=1;buzz([20,30,40]);
         if(fills%3==0){P.jet=170;say('TURBO SAUCE !','#f2c230');tone(220,0.7,'sawtooth',0.08,880)}
-        else{P.vy=-22;say("FRITE D'ÉNERGIE !",'#ffe27a');tone(330,0.5,'square',0.07,1320)}
+        else{P.vy=-22;say('FRITES TROP FRAÎCHES !','#ffe27a');tone(330,0.5,'square',0.07,1320)}
         for(let i=0;i<24;i++)parts.push({x:P.x,y:P.y-18,vx:rnd(-5,5),vy:rnd(-5,3),l:rnd(25,40),c:['#f2c230','#de5947','#fff7e8'][i%3]})}}}
   for(const t of texts){t.y-=0.7*k;t.l-=k}texts=texts.filter(t=>t.l>0);
   if(banner){banner.l-=k;if(banner.l<=0)banner=null}
   if(flash>0)flash=Math.max(0,flash-0.05*k);
   if(score>=nextMile){say(nextMile+' m !');tone(523,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.18,'triangle',0.1),110);nextMile+=100}
-  if(!beatRec&&startBest>0&&score>startBest){beatRec=true;say('TU PLANES, POUSSIN !','#f2c230');tone(523,0.15,'square',0.07);setTimeout(()=>tone(659,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60])}
+  if(!beatRec&&startBest>0&&score>startBest){beatRec=true;say('TU PLANES LE PIAF !','#f2c230');tone(523,0.15,'square',0.07);setTimeout(()=>tone(659,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60])}
   const target=P.y-H*0.42;
   if(target<cam)cam=target;
   if(P.y<top){top=P.y;score=Math.max(score,Math.floor((H-80-top)/10))}
