@@ -131,14 +131,14 @@ pf.addEventListener('submit',e=>{e.preventDefault();const v=pin.value.trim().rep
 function showLb(){
   lb.hidden=false;lbl.innerHTML='';lbm.textContent='Chargement…';document.getElementById('lbx').focus();
   fetch(SB_URL+'/rest/v1/classement?select=pseudo,best&order=best.desc&limit=100',{headers:sbH()})
-    .then(r=>r.ok?r.json():Promise.reject()).then(rows=>{
+    .then(r=>r.ok?r.json():Promise.reject('code '+r.status)).then(rows=>{
       lbm.textContent=rows.length?'Les meilleurs grimpeurs de Piou! Piou!':'Personne encore… sois le premier !';
       const mi=rows.findIndex(r=>r.pseudo===pseudo);
       rows.slice(0,20).forEach((r,i)=>addRow(i+1,r,i===mi));
       if(mi>=20)addRow(mi+1,rows[mi],true);
       if(pseudo&&mi<0&&best>0)lbm.textContent+=' · Ton record : '+best+' m';
       lbl.querySelector('.me')?.scrollIntoView({block:'nearest'});
-    }).catch(()=>{lbm.textContent='Classement indisponible (pas de réseau ?)'});
+    }).catch(err=>{lbm.textContent='Classement indisponible ('+(typeof err=='string'?err:(navigator.onLine?'connexion bloquée':'pas de réseau'))+'). Réessaie dans un instant.'});
 }
 function addRow(n,r,me){const li=document.createElement('li');if(me)li.className='me';
   for(const [c,t] of[['r',n],['p',r.pseudo],['s',r.best+' m']]){const sp=document.createElement('span');sp.className=c;sp.textContent=t;li.append(sp)}lbl.append(li)}
