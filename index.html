@@ -93,13 +93,13 @@ function revive(){if(revived)return;revived=true;cbox.hidden=true;state='play';p
   P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
   birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
   say("C'EST REPARTI !",'#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
-const SKINS=[{n:'Poussin',c:0},{n:'Skieur',c:20},{n:'Skateur',c:50},{n:'Surfeur',c:100},{n:'Cycliste',c:175}];
+const SKINS=[{n:'Poussin',c:0},{n:'Skieur',c:20},{n:'Skateur',c:50},{n:'Surfeur',c:100},{n:'Cycliste',c:175},{n:'Trottinette',c:250}];
 let bank=0,skin=0,view=0,bankStart=0;
 try{bank=+localStorage.getItem('pioupiouPepites')||0;skin=+localStorage.getItem('pioupiouSkin')||0}catch(e){}
 if(!(skin>=0&&skin<SKINS.length)||bank<SKINS[skin].c)skin=0;view=skin;
 const pv=document.getElementById('pv'),pc=pv.getContext('2d'),sn=document.getElementById('sn');
 function showSkin(){const k=SKINS[view],ok=bank>=k.c;
-  pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,128,128);pc.setTransform(2.2,0,0,2.2,64,112);
+  pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,128,128);pc.setTransform(2.2,0,0,2.2,64,107);
   const o=cx;cx=pc;hero(0,0,0,1,0,false,view);cx=o;
   if(!ok){pc.setTransform(1,0,0,1,0,0);pc.globalCompositeOperation='source-atop';pc.fillStyle='rgba(20,16,16,.88)';pc.fillRect(0,0,128,128);pc.globalCompositeOperation='source-over'}
   sn.innerHTML='';const t=document.createElement('span');t.textContent=k.n;sn.append(t);
@@ -313,7 +313,13 @@ function hero(x,y,vy,face,sq,dead,sk){
 function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)}
 function under(sk){
   cx.lineCap='round';
-  if(sk==1){// skis
+  if(sk==5){// scooter
+    cx.fillStyle='#141010';for(const w of[-13,16]){cx.beginPath();cx.arc(w,5,3.6,0,7);cx.fill()}
+    cx.fillStyle='#f6e8d0';for(const w of[-13,16]){cx.beginPath();cx.arc(w,5,1.3,0,7);cx.fill()}
+    cx.strokeStyle='#c8161d';cx.lineWidth=3.5;cx.beginPath();cx.moveTo(-14,1.5);cx.lineTo(12,1.5);cx.stroke();
+    cx.lineWidth=2.8;cx.beginPath();cx.moveTo(16,5);cx.lineTo(13,1.5);cx.lineTo(15,-27);cx.stroke();
+    cx.strokeStyle='#141010';cx.lineWidth=3;cx.beginPath();cx.moveTo(10,-28);cx.lineTo(20,-26);cx.stroke();
+  }else if(sk==1){// skis
     for(const [o,c] of[[-3,'#8e0f14'],[0,'#c8161d']]){cx.strokeStyle=c;cx.lineWidth=3;cx.beginPath();cx.moveTo(-15+o,1+o*0.3);cx.lineTo(14+o,1+o*0.3);cx.quadraticCurveTo(20+o,1,21+o,-4);cx.stroke()}
   }else if(sk==2){// skate
     cx.fillStyle='#f6e8d0';for(const w of[-11,11]){cx.beginPath();cx.arc(w,6,3,0,7);cx.fill()}
@@ -332,7 +338,12 @@ function under(sk){
   }
 }
 function over2(sk){
-  if(sk==1){// scarf, goggles, bobble hat
+  if(sk==5){// headband
+    cx.save();cx.beginPath();cx.ellipse(0,-19,16,15,0,0,7);cx.clip();cx.fillStyle='#c8161d';cx.fillRect(-17,-32,34,4.5);cx.restore();
+    const f=Math.sin(performance.now()/80)*2;cx.fillStyle='#c8161d';
+    cx.beginPath();cx.moveTo(-14,-31);cx.lineTo(-23,-34+f);cx.lineTo(-22,-29+f);cx.closePath();cx.fill();
+    cx.beginPath();cx.moveTo(-14,-29);cx.lineTo(-22,-25-f);cx.lineTo(-20,-22-f);cx.closePath();cx.fill();
+  }else if(sk==1){// scarf, goggles, bobble hat
     cx.strokeStyle='#c8161d';cx.lineWidth=4;cx.beginPath();cx.ellipse(0,-9,12,3,0,0,Math.PI);cx.stroke();
     cx.fillStyle='#c8161d';cx.beginPath();cx.moveTo(-9,-8);cx.quadraticCurveTo(-17,-6+Math.sin(performance.now()/90)*2,-20,-1);cx.lineTo(-15,-3);cx.closePath();cx.fill();
     cx.strokeStyle='#141010';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(-15,-25);cx.lineTo(0,-24);cx.stroke();
