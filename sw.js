@@ -1,10 +1,12 @@
-const CACHE='pioupiou-v9';
+const CACHE='pioupiou-v10';
 const FILES=['./','index.html','logo.png','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
+const save=(req,res)=>{if(res.ok&&(res.type==='basic'||res.type==='cors')){const cp=res.clone();caches.open(CACHE).then(c=>c.put(req,cp))}return res};
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
-  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{
-    if(res.ok&&(res.type==='basic'||res.type==='cors')){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp))}
-    return res}).catch(()=>caches.match('index.html'))));
+  const r=e.request;if(r.method!=='GET')return;
+  // page: network first (always the latest version), cache when offline
+  if(r.mode==='navigate'||r.url.endsWith('.html')){
+    e.respondWith(fetch(r,{cache:'no-store'}).then(res=>save(r,res)).catch(()=>caches.match(r).then(c=>c||caches.match('index.html'))));return}
+  e.respondWith(caches.match(r).then(c=>c||fetch(r).then(res=>save(r,res))));
 });

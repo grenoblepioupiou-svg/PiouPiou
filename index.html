@@ -572,7 +572,7 @@ cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType=='touch')ptr(e
 const up=()=>touchDir=0;
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 go.addEventListener('click',start);
-if('serviceWorker' in navigator&&location.protocol=='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol=='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&state!='play'){rl=true;location.reload()}})}
 }
 </script>
 </body>
