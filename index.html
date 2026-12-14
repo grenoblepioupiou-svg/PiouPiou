@@ -51,6 +51,24 @@ footer{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
 .ugb{display:block;height:14px;margin-top:6px;border-radius:7px;background:rgba(0,0,0,.35);overflow:hidden}
 .ugf{display:block;height:100%;border-radius:7px;background:#f2c230;transition:width .6s}
 @media(prefers-reduced-motion:reduce){.ugf{transition:none}}
+#lbb{min-height:40px;font-size:16px;padding:0 18px;background:#f2c230;color:#141010;box-shadow:0 4px 0 #141010}
+#lbb[hidden],#pf[hidden],#lb[hidden]{display:none}
+#pf{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}
+#pf span{display:flex;gap:8px}
+#pin{font:600 17px Fredoka,system-ui,sans-serif;min-height:44px;width:12ch;padding:0 12px;border:0;border-radius:12px;background:#f6e8d0;color:#141010}
+#pin:focus-visible{outline:3px solid #f2c230}
+#pf button{min-height:44px;padding:0 18px;font-size:17px}
+#lb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px;border-radius:15px;background:#141010;color:#f6e8d0;z-index:2}
+#lb h3{font-family:'Titan One',Fredoka,system-ui,sans-serif;font-weight:400;font-size:28px;margin:0}
+#lbl{list-style:none;margin:0;padding:0;width:100%;max-width:300px;overflow:auto;flex:1}
+#lbl li{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:10px}
+#lbl li:nth-child(odd){background:rgba(246,232,208,.07)}
+#lbl li.me{background:#c8161d}
+#lbl .r{width:2.2em;text-align:right;color:#f2c230;font-weight:700;font-variant-numeric:tabular-nums}
+#lbl .p{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbl .s{font-weight:700;font-variant-numeric:tabular-nums}
+#lbm{font-size:14px;opacity:.85;margin:0;text-align:center}
+@media(max-width:520px){#lb{border-radius:0}}
 #skins{display:flex;align-items:center;gap:10px}
 #skins button{min-height:44px;width:44px;padding:0;font-size:24px;line-height:1;box-shadow:0 4px 0 #141010}
 #pv{width:64px;height:64px;border-radius:14px;background:#7a0d12}
@@ -68,8 +86,11 @@ footer{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
 <p id="m">Aide le petit poussin à grimper jusqu'aux étoiles.</p>
 <div id="cbox" hidden><a id="ig" href="#" target="_blank" rel="noopener">Abonne-toi à notre Instagram pour continuer</a><button id="cont" type="button" hidden>Continuer</button></div>
 <div id="skins"><button id="sp" type="button" aria-label="Skin précédent">‹</button><canvas id="pv" width="128" height="128" aria-hidden="true"></canvas><span id="sn" aria-live="polite"></span><button id="sx" type="button" aria-label="Skin suivant">›</button></div>
+<form id="pf" hidden><label for="pin">Ton pseudo pour le classement</label><span><input id="pin" maxlength="16" autocomplete="nickname" enterkeyhint="done" required><button type="submit">OK</button></span></form>
 <button id="go" type="button">Jouer</button>
+<button id="lbb" type="button">🏆 Classement</button>
 <p class="keys">← → ou A / D pour bouger · sur mobile, touche la gauche ou la droite de l'écran · P pour pause</p>
+<div id="lb" role="dialog" aria-label="Classement" hidden><h3>🏆 Classement</h3><p id="lbm"></p><ol id="lbl"></ol><button id="lbx" type="button">Retour</button></div>
 </div>
 </div></div>
 <footer>Tenders croqués : fragiles · tenders épicés : ils bougent · pépites : remplis la jauge · frites : super saut · bouteilles de sauce : fusée · cheesy buns : saute-leur dessus !</footer>
@@ -89,6 +110,41 @@ let followed=false,revived=false,plays=0;const MINP=3;
 try{followed=localStorage.getItem('pioupiouInsta')==='1';plays=+localStorage.getItem('pioupiouParties')||0}catch(e){}
 ig.addEventListener('click',()=>{followed=true;try{localStorage.setItem('pioupiouInsta','1')}catch(e){};ig.hidden=true;cont.hidden=false;cont.focus()});
 cont.addEventListener('click',revive);
+// ===== Online leaderboard (Supabase) =====
+const SB_URL='',SB_KEY='';
+const lbOn=!!(SB_URL&&SB_KEY);
+const lbb=document.getElementById('lbb'),lb=document.getElementById('lb'),lbl=document.getElementById('lbl'),lbm=document.getElementById('lbm'),pf=document.getElementById('pf'),pin=document.getElementById('pin');
+let pseudo='',sentBest=0,pending=0;
+try{pseudo=localStorage.getItem('pioupiouPseudo')||'';sentBest=+localStorage.getItem('pioupiouEnvoye')||0}catch(e){}
+lbb.hidden=!lbOn;
+const sbH=()=>({apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'});
+function sendScore(sc){
+  if(!lbOn||!pseudo||sc<=sentBest)return;
+  fetch(SB_URL+'/rest/v1/scores',{method:'POST',headers:{...sbH(),Prefer:'return=minimal'},body:JSON.stringify({pseudo,score:sc,skin})})
+    .then(r=>{if(r.ok){sentBest=sc;try{localStorage.setItem('pioupiouEnvoye',sc)}catch(e){}}}).catch(()=>{});
+}
+function askPseudo(sc){if(!lbOn)return;if(pseudo){sendScore(sc);return}if(sc>0){pending=Math.max(pending,sc);pf.hidden=false}}
+pf.addEventListener('submit',e=>{e.preventDefault();const v=pin.value.trim().replace(/\s+/g,' ').slice(0,16);
+  if(v.length<2){pin.focus();return}
+  pseudo=v;try{localStorage.setItem('pioupiouPseudo',v)}catch(e){};pf.hidden=true;pin.blur();
+  sendScore(Math.max(pending,best));pending=0;go.focus()});
+function showLb(){
+  lb.hidden=false;lbl.innerHTML='';lbm.textContent='Chargement…';document.getElementById('lbx').focus();
+  fetch(SB_URL+'/rest/v1/classement?select=pseudo,best&order=best.desc&limit=100',{headers:sbH()})
+    .then(r=>r.ok?r.json():Promise.reject()).then(rows=>{
+      lbm.textContent=rows.length?'Les meilleurs grimpeurs de Piou! Piou!':'Personne encore… sois le premier !';
+      const mi=rows.findIndex(r=>r.pseudo===pseudo);
+      rows.slice(0,20).forEach((r,i)=>addRow(i+1,r,i===mi));
+      if(mi>=20)addRow(mi+1,rows[mi],true);
+      if(pseudo&&mi<0&&best>0)lbm.textContent+=' · Ton record : '+best+' m';
+      lbl.querySelector('.me')?.scrollIntoView({block:'nearest'});
+    }).catch(()=>{lbm.textContent='Classement indisponible (pas de réseau ?)'});
+}
+function addRow(n,r,me){const li=document.createElement('li');if(me)li.className='me';
+  for(const [c,t] of[['r',n],['p',r.pseudo],['s',r.best+' m']]){const sp=document.createElement('span');sp.className=c;sp.textContent=t;li.append(sp)}lbl.append(li)}
+lbb.addEventListener('click',showLb);
+document.getElementById('lbx').addEventListener('click',()=>{lb.hidden=true;lbb.focus()});
+if(lbOn&&pseudo&&best>sentBest)sendScore(best);
 function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setItem('pioupiouParties','0')}catch(e){};cbox.hidden=true;state='play';paused=false;ui.hidden=true;
   P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
   birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
@@ -188,6 +244,7 @@ function over(){
   if(!revived){const n=Math.min(plays,MINP);
     mm.insertAdjacentHTML('beforeend','<span class="ug"><span class="ugl"></span><span class="ugb"><span class="ugf" style="width:'+(n/MINP*100)+'%"></span></span></span>');
     mm.querySelector('.ugl').textContent=unlocked?MINP+' / '+MINP+' parties : « Continuer » prêt !':'Recharge « Continuer » : '+n+' / '+MINP+' parties';}
+  askPseudo(s);
   ui.hidden=false;(unlocked&&followed&&!revived?cont:go).focus();
 }
 
@@ -562,6 +619,7 @@ requestAnimationFrame(loop);
 
 const kmap={ArrowLeft:'l',a:'l',q:'l',A:'l',Q:'l',ArrowRight:'r',d:'r',D:'r'};
 addEventListener('keydown',e=>{
+  if(e.target&&e.target.tagName=='INPUT')return;
   if(kmap[e.key]){keys[kmap[e.key]]=1;e.preventDefault()}
   if(['p','P','Escape'].includes(e.key)&&(state=='play'||state=='fall'))paused=!paused;
   if((e.key==' '||e.key=='Enter')&&state!='play'&&state!='fall'){e.preventDefault();start()}
