@@ -89,7 +89,7 @@ let followed=false,revived=false,plays=0;const MINP=3;
 try{followed=localStorage.getItem('pioupiouInsta')==='1';plays=+localStorage.getItem('pioupiouParties')||0}catch(e){}
 ig.addEventListener('click',()=>{followed=true;try{localStorage.setItem('pioupiouInsta','1')}catch(e){};ig.hidden=true;cont.hidden=false;cont.focus()});
 cont.addEventListener('click',revive);
-function revive(){if(revived)return;revived=true;cbox.hidden=true;state='play';paused=false;ui.hidden=true;
+function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setItem('pioupiouParties','0')}catch(e){};cbox.hidden=true;state='play';paused=false;ui.hidden=true;
   P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
   birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
   say("C'EST REPARTI !",'#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
@@ -183,9 +183,11 @@ function over(){
   if(!revived){plays++;try{localStorage.setItem('pioupiouParties',plays)}catch(e){}}
   const unlocked=plays>=MINP;
   cbox.hidden=revived||!unlocked;ig.hidden=followed;cont.hidden=!followed;
+  if(revived){mm.insertAdjacentHTML('beforeend','<span class="ug"><span class="ugl"></span><span class="ugb"><span class="ugf" style="width:0%"></span></span></span>');
+    mm.querySelector('.ugl').textContent='« Continuer » utilisé : rejoue '+MINP+' parties pour le recharger';}
   if(!revived){const n=Math.min(plays,MINP);
     mm.insertAdjacentHTML('beforeend','<span class="ug"><span class="ugl"></span><span class="ugb"><span class="ugf" style="width:'+(n/MINP*100)+'%"></span></span></span>');
-    mm.querySelector('.ugl').textContent=unlocked?MINP+' / '+MINP+' parties : « Continuer » débloqué':'Débloque « Continuer » : '+n+' / '+MINP+' parties';}
+    mm.querySelector('.ugl').textContent=unlocked?MINP+' / '+MINP+' parties : « Continuer » prêt !':'Recharge « Continuer » : '+n+' / '+MINP+' parties';}
   ui.hidden=false;(unlocked&&followed&&!revived?cont:go).focus();
 }
 
