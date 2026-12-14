@@ -72,8 +72,25 @@ footer{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
 #skins{display:flex;align-items:center;gap:10px}
 #skins button{min-height:44px;width:44px;padding:0;font-size:24px;line-height:1;box-shadow:0 4px 0 #141010}
 #pv{width:64px;height:64px;border-radius:14px;background:#b8483a}
+#pvw{display:flex;align-items:center;gap:10px}
 #sn{display:flex;flex-direction:column;align-items:flex-start;width:13ch;text-align:left;font-weight:700;line-height:1.15}
 #sn small{font-weight:400;font-size:13px;opacity:.9}
+#ui.menu{justify-content:center;gap:12px}
+#ui{overflow-y:auto;justify-content:safe center}
+#ui:not(.menu){gap:9px;padding:14px 16px}
+#ui:not(.menu) .keys{display:none}
+#ui:not(.menu) h2{font-size:28px}
+#ui:not(.menu) #m{font-size:15px;line-height:1.3}
+#ui:not(.menu) b{font-size:36px}
+#ui:not(.menu) .ug{margin-top:6px;font-size:13px}
+#ui.menu #t{display:none}
+#ui.menu #skins{order:-1;gap:8px}
+#ui.menu #pvw{flex-direction:column;gap:8px}
+#ui.menu #pv{--s:min(60vw,46vh,300px);width:var(--s);height:var(--s);border-radius:32px;background:#e8705f;border:3px solid #141010;box-shadow:6px 6px 0 #141010}
+#ui.menu #sn{align-items:center;text-align:center;width:auto}
+#ui.menu #sn span{font-family:'Titan One',Fredoka,sans-serif;font-weight:400;font-size:26px;line-height:1.05}
+#ui.menu #m{font-size:15px;opacity:.9}
+#ui.menu .keys{font-size:12px;opacity:.7}
 .unl{display:block;margin-top:8px;color:#f2c230;font-weight:700}
 </style>
 </head>
@@ -81,19 +98,19 @@ footer{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
 <header><h1><img src="logo.png" alt="Piou! Piou!" id="lg"></h1><span class="hr"><button id="snd" type="button" aria-pressed="true">Son : oui</button><span id="best">Record : 0 m</span></span></header>
 <div id="wrap"><div id="frame">
 <canvas id="c" width="360" height="600" aria-label="Zone de jeu"></canvas>
-<div id="ui">
+<div id="ui" class="menu">
 <h2 id="t"><img src="logo.png" alt="Piou! Piou!" id="lg2"></h2>
-<p id="m">Aide le petit poussin à grimper jusqu'aux étoiles.</p>
+<p id="m">Petit oiseau deviendra grand.</p>
 <div id="cbox" hidden><a id="ig" href="#" target="_blank" rel="noopener">Abonne-toi à notre Instagram pour continuer</a><button id="cont" type="button" hidden>Continuer</button></div>
-<div id="skins"><button id="sp" type="button" aria-label="Skin précédent">‹</button><canvas id="pv" width="128" height="128" aria-hidden="true"></canvas><span id="sn" aria-live="polite"></span><button id="sx" type="button" aria-label="Skin suivant">›</button></div>
+<div id="skins"><button id="sp" type="button" aria-label="Skin précédent">‹</button><div id="pvw"><canvas id="pv" width="360" height="360" aria-hidden="true"></canvas><span id="sn" aria-live="polite"></span></div><button id="sx" type="button" aria-label="Skin suivant">›</button></div>
 <form id="pf" hidden><label for="pin">Ton pseudo pour le classement</label><span><input id="pin" maxlength="16" autocomplete="nickname" enterkeyhint="done" required><button type="submit">OK</button></span></form>
-<button id="go" type="button">Jouer</button>
+<button id="go" type="button">Prends ton envol</button>
 <button id="lbb" type="button">🏆 Classement</button>
 <p class="keys">← → ou A / D pour bouger · sur mobile, touche la gauche ou la droite de l'écran · P pour pause</p>
 <div id="lb" role="dialog" aria-label="Classement" hidden><h3>🏆 Classement</h3><p id="lbm"></p><ol id="lbl"></ol><button id="lbx" type="button">Retour</button></div>
 </div>
 </div></div>
-<footer>Buns croqués : fragiles · buns grillés : ils bougent · wings : remplis la jauge · frites : super saut · bouteilles de sauce : fusée · cheesy buns : saute-leur dessus !</footer>
+<footer>Buns croqués : fragiles · buns grillés : ils bougent · sexy pépites : remplis la jauge · frites : super saut · bouteilles de sauce : fusée · cheesy buns : saute-leur dessus !</footer>
 <script>
 {
 const cv=document.getElementById('c');let cx=cv.getContext('2d');
@@ -151,7 +168,7 @@ function showLb(){
   lb.hidden=false;lbl.innerHTML='';lbm.textContent='Chargement…';document.getElementById('lbx').focus();
   fetch(SB_URL+'/rest/v1/classement?select=pseudo,best&order=best.desc&limit=100',{headers:sbH()})
     .then(r=>r.ok?r.json():Promise.reject('code '+r.status)).then(rows=>{
-      lbm.textContent=rows.length?'Les meilleurs grimpeurs de Piou! Piou!':'Personne encore… sois le premier !';
+      lbm.textContent=rows.length?'Le top des grands oiseaux':"Encore dans l'œuf… sois le premier !";
       const mi=rows.findIndex(r=>r.pseudo===pseudo);
       rows.slice(0,20).forEach((r,i)=>addRow(i+1,r,i===mi));
       if(mi>=20)addRow(mi+1,rows[mi],true);
@@ -167,18 +184,18 @@ if(lbOn&&pseudo&&best>sentBest)sendScore(best);
 function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setItem('pioupiouParties','0')}catch(e){};cbox.hidden=true;state='play';paused=false;ui.hidden=true;
   P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
   birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
-  say("C'EST REPARTI !",'#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
-const SKINS=[{n:'Poussin',c:0},{n:'Skieur',c:20},{n:'Skateur',c:50},{n:'Surfeur',c:100},{n:'Cycliste',c:175},{n:'Trottinette',c:250},{n:'Kitesurf',c:350},{n:'Hockeyeur',c:500},{n:'Footballeur',c:650},{n:'Handballeur',c:800}];
+  say('RETOUR EN VOL !','#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
+const SKINS=[{n:'Le Piou',c:0},{n:'Schuss Chick',c:20},{n:'Kickflip Chick',c:50},{n:'Wave Nugget',c:100},{n:'Tour de Frites',c:175},{n:'Le Livreur',c:250},{n:'Wing Wing',c:350},{n:'Puck Piou',c:500},{n:"Piou Ballon d'Or",c:650},{n:'Main Croustillante',c:800}];
 let bank=0,skin=0,view=0,bankStart=0;
 try{bank=+localStorage.getItem('pioupiouPepites')||0;skin=+localStorage.getItem('pioupiouSkin')||0}catch(e){}
 if(!(skin>=0&&skin<SKINS.length)||bank<SKINS[skin].c)skin=0;view=skin;
 const pv=document.getElementById('pv'),pc=pv.getContext('2d'),sn=document.getElementById('sn');
 function showSkin(){const k=SKINS[view],ok=bank>=k.c;
-  pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,128,128);pc.setTransform(1.95,0,0,1.95,66,110);
+  const ps=pv.width/128;pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,pv.width,pv.height);pc.setTransform(1.95*ps,0,0,1.95*ps,64*ps,108*ps);
   const o=cx;cx=pc;hero(0,0,0,1,0,false,view);cx=o;
-  if(!ok){pc.setTransform(1,0,0,1,0,0);pc.globalCompositeOperation='source-atop';pc.fillStyle='rgba(20,16,16,.88)';pc.fillRect(0,0,128,128);pc.globalCompositeOperation='source-over'}
+  if(!ok){pc.setTransform(1,0,0,1,0,0);pc.globalCompositeOperation='source-atop';pc.fillStyle='rgba(20,16,16,.88)';pc.fillRect(0,0,pv.width,pv.height);pc.globalCompositeOperation='source-over'}
   sn.innerHTML='';const t=document.createElement('span');t.textContent=k.n;sn.append(t);
-  const m=document.createElement('small');m.textContent=ok?(view==skin?'Choisi ✓':'Débloqué'):'🔒 '+k.c+' wings ('+bank+')';sn.append(m);
+  const m=document.createElement('small');m.textContent=ok?(view==skin?'Choisi ✓':'Débloqué'):'🔒 '+k.c+' P! · tu en as '+bank;sn.append(m);
   if(ok&&skin!=view){skin=view;try{localStorage.setItem('pioupiouSkin',skin)}catch(e){};m.textContent='Choisi ✓'}}
 document.getElementById('sp').addEventListener('click',()=>{view=(view+SKINS.length-1)%SKINS.length;showSkin()});
 document.getElementById('sx').addEventListener('click',()=>{view=(view+1)%SKINS.length;showSkin()});
@@ -246,14 +263,14 @@ function over(){
   state='over';
   const s=score;
   if(s>best){best=s;try{localStorage.setItem('sauteNuageBest',best)}catch(e){};showBest()}
-  tt.textContent='Plouf !';
-  const gap=best-s;mm.innerHTML='Tu es monté à<b></b>'+(s>=best&&s>0?'Nouveau record !':(gap>0&&gap<=60?'Plus que '+gap+' m pour battre ton record !':'Record : '+best+' m'))+'<br>Wings ramassées : '+taken;
+  ui.classList.remove('menu');tt.textContent='Tombé du nid !';
+  const gap=best-s;mm.innerHTML='Tu es monté à<b></b>'+(s>=best&&s>0?'Nouveau record : tu planes, poussin !':(gap>0&&gap<=60?'Plus que '+gap+' m pour battre ton record !':'Record : '+best+' m'))+'<br>Sexy pépites : +'+taken+' P!';
   mm.querySelector('b').textContent=s+' m';
-  go.textContent='Rejouer';
+  go.textContent='On recroustille ?';
   try{localStorage.setItem('pioupiouPepites',bank)}catch(e){}
   const nu=SKINS.filter(k=>k.c>bankStart&&k.c<=bank);
   if(nu.length){const u=document.createElement('span');u.className='unl';u.textContent='Nouveau skin débloqué : '+nu.map(k=>k.n).join(', ')+' !';mm.append(u);view=SKINS.indexOf(nu[nu.length-1])}
-  else{const nx=SKINS.find(k=>k.c>bank);if(nx){const u=document.createElement('span');u.className='ug';u.textContent='Prochain skin ('+nx.n+') : '+bank+' / '+nx.c+' wings';mm.append(u)}}
+  else{const nx=SKINS.find(k=>k.c>bank);if(nx){const u=document.createElement('span');u.className='ug';u.textContent='Prochain skin ('+nx.n+') : '+bank+' / '+nx.c+' P!';mm.append(u)}}
   bankStart=bank;showSkin();
   if(!revived){plays++;try{localStorage.setItem('pioupiouParties',plays)}catch(e){}}
   const unlocked=plays>=MINP;
@@ -310,14 +327,14 @@ function step(k){
       tone(660+Math.min(combo,12)*70,0.09,'triangle',0.1);buzz(8);
       puff(n.x,n.y,6,'#f2c230');pop(n.x,n.y-10,bonus?'+1  combo x'+combo:'+1',bonus?'#ffe27a':'#fff7e8');
       if(gauge>=GMAX){gauge=0;fills++;flash=1;buzz([20,30,40]);
-        if(fills%3==0){P.jet=170;say('JETPACK !','#f2c230');tone(220,0.7,'sawtooth',0.08,880)}
-        else{P.vy=-22;say('SUPER SAUT !','#ffe27a');tone(330,0.5,'square',0.07,1320)}
+        if(fills%3==0){P.jet=170;say('TURBO SAUCE !','#f2c230');tone(220,0.7,'sawtooth',0.08,880)}
+        else{P.vy=-22;say("FRITE D'ÉNERGIE !",'#ffe27a');tone(330,0.5,'square',0.07,1320)}
         for(let i=0;i<24;i++)parts.push({x:P.x,y:P.y-18,vx:rnd(-5,5),vy:rnd(-5,3),l:rnd(25,40),c:['#f2c230','#de5947','#fff7e8'][i%3]})}}}
   for(const t of texts){t.y-=0.7*k;t.l-=k}texts=texts.filter(t=>t.l>0);
   if(banner){banner.l-=k;if(banner.l<=0)banner=null}
   if(flash>0)flash=Math.max(0,flash-0.05*k);
   if(score>=nextMile){say(nextMile+' m !');tone(523,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.18,'triangle',0.1),110);nextMile+=100}
-  if(!beatRec&&startBest>0&&score>startBest){beatRec=true;say('NOUVEAU RECORD !','#f2c230');tone(523,0.15,'square',0.07);setTimeout(()=>tone(659,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60])}
+  if(!beatRec&&startBest>0&&score>startBest){beatRec=true;say('TU PLANES, POUSSIN !','#f2c230');tone(523,0.15,'square',0.07);setTimeout(()=>tone(659,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60])}
   const target=P.y-H*0.42;
   if(target<cam)cam=target;
   if(P.y<top){top=P.y;score=Math.max(score,Math.floor((H-80-top)/10))}
@@ -510,7 +527,7 @@ function tender(x,y,w,c1,c2,c3,bite,seed){// bun top, flat + thick outline
 }
 function bottles(x,y,s,flame){
   cx.save();cx.translate(x,y);cx.scale(s,s);
-  for(const[bx,c,cap]of[[-5,'#de5947','#f6e8d0'],[5,'#f2c230','#f6e8d0']]){
+  for(const[bx,c,cap]of[[-5,'#de5947','#f6e8d0'],[5,'#7fbf3f','#f6e8d0']]){
     cx.fillStyle=c;cx.beginPath();cx.roundRect(bx-4,-18,8,16,3);cx.fill();
     cx.fillStyle=cap;cx.beginPath();cx.moveTo(bx-3,-18);cx.lineTo(bx,-24);cx.lineTo(bx+3,-18);cx.fill();
     cx.fillStyle='rgba(255,255,255,.45)';cx.fillRect(bx-2.5,-15,1.6,9);
@@ -591,7 +608,7 @@ function draw(){
     const gx=W-150,gy=16,gw=136;
     cx.fillStyle='rgba(20,16,16,.55)';cx.beginPath();cx.roundRect(gx,gy,gw,22,11);cx.fill();
     const gf=gauge/GMAX;if(gf>0){cx.fillStyle=gauge>=GMAX-2?`hsl(${45+Math.sin(performance.now()/90)*8},95%,58%)`:'#f2c230';cx.beginPath();cx.roundRect(gx+3,gy+3,Math.max(16,(gw-6)*gf),16,8);cx.fill()}
-    cx.font='700 13px Fredoka,sans-serif';cx.textAlign='center';cx.fillStyle='#fff';cx.fillText(gauge+' / '+GMAX+(fills%3==2?'  jetpack':''),gx+gw/2,gy+16);
+    cx.font='700 13px Fredoka,sans-serif';cx.textAlign='center';cx.fillStyle='#fff';cx.fillText(gauge+' / '+GMAX+(fills%3==2?'  turbo':''),gx+gw/2,gy+16);
     if(combo>=3&&comboT>0){cx.textAlign='left';cx.font='700 18px Fredoka,sans-serif';cx.strokeStyle='rgba(20,16,16,.8)';cx.lineWidth=4;cx.strokeText('Combo x'+combo,14,62);cx.fillStyle='#ffe27a';cx.fillText('Combo x'+combo,14,62)}
     for(const t of texts){cx.globalAlpha=Math.min(1,t.l/20);cx.font='700 15px Fredoka,sans-serif';cx.textAlign='center';cx.strokeStyle='rgba(20,16,16,.75)';cx.lineWidth=3;cx.strokeText(t.t,t.x,t.y-cam);cx.fillStyle=t.c;cx.fillText(t.t,t.x,t.y-cam)}
     cx.globalAlpha=1;
