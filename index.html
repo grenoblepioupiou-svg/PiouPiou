@@ -41,6 +41,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
 @media(max-width:520px){body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}header{padding:6px 14px 4px;margin:0}#frame{border-radius:0;padding:0;box-shadow:none;aspect-ratio:auto;width:100%}canvas{border-radius:0}#ui{inset:0;border-radius:0}footer{display:none}}
 #lg{height:clamp(40px,9vw,56px);width:auto;display:block}#lg2{width:min(200px,60%);height:auto}#t:has(#lg2){display:flex;justify-content:center;width:100%}
+#cbox{display:flex;flex-direction:column;align-items:center;gap:10px}
+#cbox[hidden]{display:none}
+#ig{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;background:#141010;color:#f6e8d0;font-weight:700;text-decoration:none;text-align:center;box-shadow:0 5px 0 #000}
+#ig[hidden],#cont[hidden]{display:none}
+#ig:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#cont{background:#f2c230;color:#141010}
+.ug{display:block;margin-top:12px;font-size:14px}
+.ugb{display:block;height:14px;margin-top:6px;border-radius:7px;background:rgba(0,0,0,.35);overflow:hidden}
+.ugf{display:block;height:100%;border-radius:7px;background:#f2c230;transition:width .6s}
+@media(prefers-reduced-motion:reduce){.ugf{transition:none}}
 </style>
 </head>
 <body>
@@ -50,6 +60,7 @@ footer{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
 <div id="ui">
 <h2 id="t"><img src="logo.png" alt="Piou! Piou!" id="lg2"></h2>
 <p id="m">Aide le petit poussin à grimper jusqu'aux étoiles.</p>
+<div id="cbox" hidden><a id="ig" href="#" target="_blank" rel="noopener">Abonne-toi à notre Instagram pour continuer</a><button id="cont" type="button" hidden>Continuer</button></div>
 <button id="go" type="button">Jouer</button>
 <p class="keys">← → ou A / D pour bouger · sur mobile, touche la gauche ou la droite de l'écran · P pour pause</p>
 </div>
@@ -64,6 +75,17 @@ let best=0;
 try{best=+localStorage.getItem('sauteNuageBest')||0}catch(e){}
 const hd=window.claude?.hot?.data;if(hd&&hd.best>best)best=hd.best;
 window.claude?.hot?.snapshot?.(()=>({best}));
+const INSTA='pioupiougrenoble';
+const cbox=document.getElementById('cbox'),ig=document.getElementById('ig'),cont=document.getElementById('cont');
+ig.href='https://www.instagram.com/'+INSTA+'/';
+let followed=false,revived=false,plays=0;const MINP=3;
+try{followed=localStorage.getItem('pioupiouInsta')==='1';plays=+localStorage.getItem('pioupiouParties')||0}catch(e){}
+ig.addEventListener('click',()=>{followed=true;try{localStorage.setItem('pioupiouInsta','1')}catch(e){};ig.hidden=true;cont.hidden=false;cont.focus()});
+cont.addEventListener('click',revive);
+function revive(){if(revived)return;revived=true;cbox.hidden=true;state='play';paused=false;ui.hidden=true;
+  P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
+  birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
+  say("C'EST REPARTI !",'#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
 const showBest=()=>bestEl.textContent='Record : '+best+' m';showBest();
 
 function fit(){const r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
@@ -89,7 +111,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 function reset(){
   P={x:W/2,y:H-80,vx:0,vy:-11,face:1,squash:0,jet:0};
   plats=[];birds=[];parts=[];cam=0;top=H-80;score=0;shake=0;
-  nugs=[];texts=[];gauge=0;fills=0;combo=0;comboT=0;taken=0;flash=0;banner=null;nextMile=100;beatRec=false;startBest=best;
+  nugs=[];texts=[];gauge=0;fills=0;combo=0;comboT=0;taken=0;flash=0;banner=null;nextMile=100;beatRec=false;startBest=best;revived=false;
   plats.push({x:W/2-40,y:H-40,w:80,t:'n',vx:0});
   lastY=H-40;
   gen();
@@ -124,6 +146,7 @@ function puff(x,y,n,c){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-2,2),vy:rnd(-
 function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
   reset();state='play';paused=false;ui.hidden=true;cv.focus?.()}
 function over(){
+  if(state=='over')return;
   state='over';
   const s=score;
   if(s>best){best=s;try{localStorage.setItem('sauteNuageBest',best)}catch(e){};showBest()}
@@ -131,7 +154,13 @@ function over(){
   const gap=best-s;mm.innerHTML='Tu es monté à<b></b>'+(s>=best&&s>0?'Nouveau record !':(gap>0&&gap<=60?'Plus que '+gap+' m pour battre ton record !':'Record : '+best+' m'))+'<br>Pépites ramassées : '+taken;
   mm.querySelector('b').textContent=s+' m';
   go.textContent='Rejouer';
-  ui.hidden=false;go.focus();
+  if(!revived){plays++;try{localStorage.setItem('pioupiouParties',plays)}catch(e){}}
+  const unlocked=plays>=MINP;
+  cbox.hidden=revived||!unlocked;ig.hidden=followed;cont.hidden=!followed;
+  if(!revived){const n=Math.min(plays,MINP);
+    mm.insertAdjacentHTML('beforeend','<span class="ug"><span class="ugl"></span><span class="ugb"><span class="ugf" style="width:'+(n/MINP*100)+'%"></span></span></span>');
+    mm.querySelector('.ugl').textContent=unlocked?MINP+' / '+MINP+' parties : « Continuer » débloqué':'Débloque « Continuer » : '+n+' / '+MINP+' parties';}
+  ui.hidden=false;(unlocked&&followed&&!revived?cont:go).focus();
 }
 
 function step(k){
@@ -401,7 +430,7 @@ function loop(t){
   let dt=Math.min(50,t-last);last=t;
   const k=dt/16.667;
   if(state=='menu'){menuT+=k;P.y=H-80-Math.abs(Math.sin(menuT*0.06))*120;P.vy=Math.cos(menuT*0.06)*(Math.sin(menuT*0.06)>0?-1:1)*-6}
-  else if(!paused&&state!='over'){const n=Math.ceil(k);for(let i=0;i<n;i++)step(k/n)}
+  else if(!paused&&state!='over'){const n=Math.ceil(k);for(let i=0;i<n&&state!='over';i++)step(k/n)}
   draw();
   requestAnimationFrame(loop);
 }
