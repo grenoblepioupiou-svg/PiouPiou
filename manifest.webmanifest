@@ -1,0 +1,16 @@
+{
+  "name": "Piou! Piou!",
+  "short_name": "Piou! Piou!",
+  "description": "Un poussin qui rebondit de tender en tender jusqu'aux étoiles.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#c8161d",
+  "theme_color": "#c8161d",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
