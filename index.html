@@ -111,13 +111,13 @@ try{followed=localStorage.getItem('pioupiouInsta')==='1';plays=+localStorage.get
 ig.addEventListener('click',()=>{followed=true;try{localStorage.setItem('pioupiouInsta','1')}catch(e){};ig.hidden=true;cont.hidden=false;cont.focus()});
 cont.addEventListener('click',revive);
 // ===== Online leaderboard (Supabase) =====
-const SB_URL='',SB_KEY='';
+const SB_URL='https://ztodoglgununhxkyfnkr.supabase.co',SB_KEY='sb_publishable_BDBHA_Fz9Nc1w8vYyqBrFg_HGDSChbQ';
 const lbOn=!!(SB_URL&&SB_KEY);
 const lbb=document.getElementById('lbb'),lb=document.getElementById('lb'),lbl=document.getElementById('lbl'),lbm=document.getElementById('lbm'),pf=document.getElementById('pf'),pin=document.getElementById('pin');
 let pseudo='',sentBest=0,pending=0;
 try{pseudo=localStorage.getItem('pioupiouPseudo')||'';sentBest=+localStorage.getItem('pioupiouEnvoye')||0}catch(e){}
 lbb.hidden=!lbOn;
-const sbH=()=>({apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'});
+const sbH=()=>SB_KEY.startsWith('sb_')?{apikey:SB_KEY,'Content-Type':'application/json'}:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 function sendScore(sc){
   if(!lbOn||!pseudo||sc<=sentBest)return;
   fetch(SB_URL+'/rest/v1/scores',{method:'POST',headers:{...sbH(),Prefer:'return=minimal'},body:JSON.stringify({pseudo,score:sc,skin})})
