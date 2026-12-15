@@ -296,7 +296,7 @@ function music(){if(!ac)return;const on=sound&&!paused&&(state=='play'||state=='
   if(!mBuf)return;
   if(!mSrc){mGain=ac.createGain();mGain.gain.value=0;mGain.connect(ac.destination);mSrc=ac.createBufferSource();mSrc.buffer=mBuf;mSrc.loop=true;mSrc.loopStart=0.016;mSrc.loopEnd=mBuf.duration;mSrc.connect(mGain);mSrc.start()}
   const t=ac.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setValueAtTime(mGain.gain.value,t);mGain.gain.linearRampToValueAtTime(on?MVOL:0,t+(on?0.8:0.5))}
-const SFX={crunch:['crunch.mp3',0.45],mmm:['mmm.mp3',0.7],bonk:['bonk.mp3',0.7],oups:['oups.mp3',0.5]},sbuf={};
+const SFX={crunch:['crunch.mp3',0.45],mmm:['mmm.mp3',0.7],bonk:['bonk.mp3',0.7],oups:['oups.mp3',0.5],youpi:['youpi.mp3',0.7]},sbuf={};
 function loadSfx(){for(const k in SFX){if(sbuf[k])continue;sbuf[k]=1;fetch(SFX[k][0]).then(r=>r.arrayBuffer()).then(d=>new Promise((ok,ko)=>ac.decodeAudioData(d,ok,ko))).then(b=>sbuf[k]=b).catch(()=>{sbuf[k]=0})}}
 function sfx(k){if(!sound||!ac||!sbuf[k]||sbuf[k]===1)return;try{const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=SFX[k][1];s.buffer=sbuf[k];s.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend?.();else ac.resume?.()});
@@ -424,7 +424,7 @@ function step(k){
   if(banner){banner.l-=k;if(banner.l<=0)banner=bq.shift()||null;else if(bq.length&&banner.l<150)banner=bq.shift()}
   if(flash>0)flash=Math.max(0,flash-0.05*k);
   if(score>=nextMile){say(nextMile+' M!');tone(523,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.18,'triangle',0.1),110);nextMile+=100}
-  if(!beatRec&&startBest>0&&score>startBest){beatRec=true;say('TU PLANES LE PIAF !','#f2c230');tone(523,0.15,'square',0.07);setTimeout(()=>tone(659,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60])}
+  if(!beatRec&&startBest>0&&score>startBest){beatRec=true;say('TU PLANES LE PIAF !','#f2c230');sfx('youpi');tone(523,0.15,'square',0.07);setTimeout(()=>tone(659,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60])}
   const target=P.y-H*0.42;
   if(target<cam)cam=target;
   if(P.y<top){top=P.y;score=Math.max(score,Math.floor((H-80-top)/10))}
