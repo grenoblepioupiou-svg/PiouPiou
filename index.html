@@ -162,6 +162,8 @@ imgWings.src='wings.png';
 // platform buns: n = flat sesame bun (solid), m = round sesame bun (moves), b = creamy bun (melts and falls)
 const PLAT={n:'plat-n.png',m:'plat-m.png',b:'plat-b.png'};for(const t in PLAT){const i=new Image();i.src=PLAT[t];PLAT[t]=i}
 function platImg(t,x,y,w){const i=PLAT[t];if(i.complete&&i.naturalWidth)cx.drawImage(i,x,y-3,w,w*i.naturalHeight/i.naturalWidth);else tender(x,y,w,'#f2b544','',0,t=='b'?1:0,0)}
+// same warm outer glow as the wings, for everything the player wants to grab (wings, sauces, fries box)
+function glow(fn){cx.save();cx.shadowColor='rgba(255,220,130,.95)';cx.shadowBlur=9;fn();fn();cx.restore();fn()}
 const SAUCE=['sauce-rouge.png','sauce-verte.png'].map(f=>{const i=new Image();i.src=f;return i});
 const BUN=[['bun-up.png',172,123,50.7,85.9],['bun-open.png',229,123,111,86]].map(([f,w,h,ax,ay])=>{const i=new Image();i.src=f;const k=26/66;return{i,w:w*k,h:h*k,ax:ax*k,ay:ay*k}});// body 26 units tall
 const imgNeon=new Image();let neonC=null;
@@ -614,8 +616,8 @@ function draw(){
     const sd=p.sd??(p.sd=Math.random()*10);
     if(p.t=='b'){cx.globalAlpha=p.fall?Math.max(0,1-p.fall/10):1;platImg(p.t,p.x,y,p.w);cx.globalAlpha=1}
     else platImg(p.t,p.x,y,p.w);
-    if(p.rocket!=null){const gx=p.x+p.rocket+8,gl=0.35+0.25*Math.sin(performance.now()/180);cx.fillStyle=`rgba(255,226,110,${gl})`;cx.beginPath();cx.arc(gx,y-15,19,0,7);cx.fill();bottles(gx,y-2,1.15,false)}
-    if(p.spring!=null){sauce(p.x+p.spring,y,p.boing||0);if(p.boing>0)p.boing-=0.5}
+    if(p.rocket!=null){const gx=p.x+p.rocket+8;glow(()=>bottles(gx,y-2,1.15,false))}
+    if(p.spring!=null){const bo=p.boing||0;glow(()=>sauce(p.x+p.spring,y,bo));if(p.boing>0)p.boing-=0.5}
   }
   if(startBest>0){const ry=H-80-startBest*10-cam;if(ry>-10&&ry<H+10){cx.strokeStyle='rgba(255,246,232,.85)';cx.lineWidth=2;cx.setLineDash([8,6]);cx.beginPath();cx.moveTo(0,ry);cx.lineTo(W,ry);cx.stroke();cx.setLineDash([]);cx.font="700 12px 'Space Mono',monospace";cx.textAlign='right';cx.fillStyle='#fff6e8';cx.fillText('Record '+startBest+' m',W-8,ry-6)}}
   const tb=performance.now()/220;
