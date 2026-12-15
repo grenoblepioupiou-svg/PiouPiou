@@ -144,7 +144,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 <div id="lb" role="dialog" aria-label="Classement" hidden><h3>Classement</h3><p id="lbm"></p><ol id="lbl"></ol><button id="lbx" type="button">Retour</button></div>
 </div>
 </div></div>
-<footer>Buns croqués : fragiles · buns grillés : ils bougent · sexy pépites : remplis la jauge · frites : super saut · bouteilles de sauce : fusée · cheesy buns : saute-leur dessus !</footer>
+<footer>Buns à la crème : ils fondent · buns tout ronds : ils bougent · sexy pépites : remplis la jauge · frites : super saut · bouteilles de sauce : fusée · cheesy buns : saute-leur dessus !</footer>
 <script>
 {
 const cv=document.getElementById('c');let cx=cv.getContext('2d');
@@ -159,6 +159,9 @@ imgWings.onload=()=>{// wings PNG + soft outer glow, prerendered once
   g.shadowColor='rgba(255,220,130,.95)';g.shadowBlur=9;g.drawImage(imgWings,pad,pad,w,h);g.drawImage(imgWings,pad,pad,w,h);
   g.shadowBlur=0;g.drawImage(imgWings,pad,pad,w,h);wingsC={c,w:w+pad*2,h:h+pad*2}};
 imgWings.src='wings.png';
+// platform buns: n = flat sesame bun (solid), m = round sesame bun (moves), b = creamy bun (melts and falls)
+const PLAT={n:'plat-n.png',m:'plat-m.png',b:'plat-b.png'};for(const t in PLAT){const i=new Image();i.src=PLAT[t];PLAT[t]=i}
+function platImg(t,x,y,w){const i=PLAT[t];if(i.complete&&i.naturalWidth)cx.drawImage(i,x,y-3,w,w*i.naturalHeight/i.naturalWidth);else tender(x,y,w,'#f2b544','',0,t=='b'?1:0,0)}
 const BUN=[['bun-up.png',172,123,50.7,85.9],['bun-open.png',229,123,111,86]].map(([f,w,h,ax,ay])=>{const i=new Image();i.src=f;const k=26/66;return{i,w:w*k,h:h*k,ax:ax*k,ay:ay*k}});// body 26 units tall
 const imgNeon=new Image();let neonC=null;
 imgNeon.onload=()=>{// prerender the glowing sign once (cheap to draw every frame)
@@ -610,9 +613,8 @@ function draw(){
   for(const p of plats){
     const y=p.y-cam;if(y<-30||y>H+30)continue;
     const sd=p.sd??(p.sd=Math.random()*10);
-    if(p.t=='b'){cx.globalAlpha=p.fall?Math.max(0,1-p.fall/10):1;tender(p.x,y,p.w,'#e9c27c','',0,1,sd);cx.globalAlpha=1}
-    else if(p.t=='m')tender(p.x,y,p.w,'#e88a3a','',0,0,sd);
-    else tender(p.x,y,p.w,'#f2b544','',0,0,sd);
+    if(p.t=='b'){cx.globalAlpha=p.fall?Math.max(0,1-p.fall/10):1;platImg(p.t,p.x,y,p.w);cx.globalAlpha=1}
+    else platImg(p.t,p.x,y,p.w);
     if(p.rocket!=null){const gx=p.x+p.rocket+8,gl=0.35+0.25*Math.sin(performance.now()/180);cx.fillStyle=`rgba(255,226,110,${gl})`;cx.beginPath();cx.arc(gx,y-12,19,0,7);cx.fill();bottles(gx,y+1,1.15,false)}
     if(p.spring!=null){sauce(p.x+p.spring,y,p.boing||0);if(p.boing>0)p.boing-=0.5}
   }
