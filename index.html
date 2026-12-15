@@ -67,9 +67,12 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #skins{display:flex;align-items:center;gap:6px}
 #skins>button{min-height:48px;width:44px;padding:0;border:0;background:none;display:grid;place-items:center}
 #skins>button svg{width:30px;height:34px;overflow:visible}
-#pvw{--cw:150px;position:relative;flex:none;width:var(--cw);display:flex;flex-direction:column;align-items:center;background:#fff;border:5px solid var(--ink);border-radius:16px;padding:6px 8px 4px}
+#pvw{--cw:150px;cursor:pointer;position:relative;flex:none;width:var(--cw);display:flex;flex-direction:column;align-items:center;background:#fff;border:5px solid var(--ink);border-radius:16px;padding:6px 8px 4px}
 #snn{font:900 11px/1.2 var(--disp);text-transform:uppercase;width:100%;height:2.4em;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #pv{--s:96px;width:var(--s);height:var(--s);display:block}
+#sns.pick{opacity:.5}
+#pvw.lock{cursor:default}
+#pvw:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #sns{align-self:stretch;text-align:right;font:700 11px/1.4 var(--mono);height:1.4em;white-space:nowrap;overflow:hidden}
 #info{font-size:var(--t-body);line-height:1.45}
 .unl{color:var(--red);font-weight:700}
@@ -78,7 +81,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #gz[hidden]{display:none}
 #gzt{font:800 var(--t-head)/1.15 var(--disp);color:var(--red);text-transform:uppercase}
 #gzs{font:700 var(--t-body) var(--mono);color:var(--red)}
-.ugb{display:block;width:100%;height:22px;margin-top:6px;border:4px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.ugb{display:block;width:100%;height:22px;margin-top:6px;border:4px solid var(--ink);border-radius:99px;background:transparent;overflow:hidden}
 .ugf{display:block;height:100%;background:var(--red);transition:width .6s}
 @media(prefers-reduced-motion:reduce){.ugf{transition:none}}
 #mas{position:absolute;left:2%;bottom:1%;width:min(22%,96px);height:auto;z-index:0;pointer-events:none}
@@ -132,7 +135,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 <div id="ui" class="menu">
 <h2 id="t">Tombé du nid !</h2>
 <p id="m">Petit Piou deviendra grand.</p>
-<div id="skins"><button id="sp" type="button" aria-label="Skin précédent"><svg viewBox="0 0 30 34"><path d="M27 3 3 17l24 14z" fill="none" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"/></svg></button><div id="pvw"><span id="snn" aria-live="polite"></span><canvas id="pv" width="360" height="360" aria-hidden="true"></canvas><span id="sns"></span></div><button id="sx" type="button" aria-label="Skin suivant"><svg viewBox="0 0 30 34"><path d="M3 3l24 14L3 31z" fill="none" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"/></svg></button></div>
+<div id="skins"><button id="sp" type="button" aria-label="Skin précédent"><svg viewBox="0 0 30 34"><path d="M27 3 3 17l24 14z" fill="none" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"/></svg></button><div id="pvw" role="button" tabindex="0"><span id="snn" aria-live="polite"></span><canvas id="pv" width="360" height="360" aria-hidden="true"></canvas><span id="sns"></span></div><button id="sx" type="button" aria-label="Skin suivant"><svg viewBox="0 0 30 34"><path d="M3 3l24 14L3 31z" fill="none" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"/></svg></button></div>
 <p id="info"></p>
 <div id="gz" hidden><span id="gzt"></span><span id="gzs"></span><span class="ugb"><span class="ugf" style="width:0%"></span></span></div>
 <div id="cbox" hidden><a id="ig" href="#" target="_blank" rel="noopener">Abonne-toi à notre insta pour continuer encore plus haut !</a><button id="cont" type="button" hidden>Continuer encore plus haut !</button></div>
@@ -242,8 +245,15 @@ function showSkin(){const k=SKINS[view],ok=bank>=k.c;
   const o=cx;cx=pc;hero(0,0,0,1,0,false,view);cx=o;
   if(!ok){pc.setTransform(1,0,0,1,0,0);pc.globalCompositeOperation='source-atop';pc.fillStyle='rgba(20,16,16,.88)';pc.fillRect(0,0,pv.width,pv.height);pc.globalCompositeOperation='source-over'}
   snn.textContent=k.n;
-  sns.textContent=ok?'Activé ✓':'🔒 '+k.c+' P!';
-  if(ok&&skin!=view){skin=view;try{localStorage.setItem('pioupiouSkin',skin)}catch(e){}}}
+  const on=ok&&view==skin;
+  sns.textContent=on?'Activé ✓':ok?'Choisir':'🔒 '+k.c+' P!';sns.className=ok&&!on?'pick':'';
+  pvw.classList.toggle('lock',!ok);pvw.setAttribute('aria-pressed',on);
+  pvw.setAttribute('aria-label',k.n+(on?', activé':ok?', touche pour le choisir':', bloqué, '+k.c+' P!'))}
+// a skin is only equipped when its card is tapped (only one at a time)
+const pvw=document.getElementById('pvw');
+function pickSkin(){if(bank<SKINS[view].c||view==skin)return;skin=view;try{localStorage.setItem('pioupiouSkin',skin)}catch(e){};showSkin();tone(660,0.12,'triangle',0.08)}
+pvw.addEventListener('click',pickSkin);
+pvw.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();pickSkin()}});
 document.getElementById('sp').addEventListener('click',()=>{view=(view+SKINS.length-1)%SKINS.length;showSkin()});
 document.getElementById('sx').addEventListener('click',()=>{view=(view+1)%SKINS.length;showSkin()});
 const showBest=()=>bestEl.innerHTML='Record<br>'+best+' M!';showBest();showSkin();
