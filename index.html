@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#de5947;--ink:#141010;--sand:#f0b35a;--paper:#f7e7e5;--bg:#383838;--disp:'Unbounded',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+:root{--t-title:min(30px,8.4vw);--t-score:32px;--t-head:14px;--t-body:12.5px;--t-btn:13px;--btn-w:min(100%,236px);--cta-w:min(100%,320px);--red:#de5947;--ink:#141010;--sand:#f0b35a;--paper:#f7e7e5;--bg:#383838;--disp:'Unbounded',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:#fff;font:14px/1.4 var(--mono);display:flex;flex-direction:column;align-items:center;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -45,19 +45,19 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;text-align:center;background:rgba(247,231,229,.94);color:var(--ink);padding:18px 16px;overflow-y:auto}
 #ui[hidden]{display:none}
 #ui>*{position:relative;z-index:1}
-#ui h2{font:900 clamp(26px,8.4vw,34px)/1 var(--disp);text-transform:uppercase;margin:0;letter-spacing:-.01em}
+#ui h2{font:900 var(--t-title)/1 var(--disp);text-transform:uppercase;margin:0;letter-spacing:-.01em}
 #ui p{margin:0;max-width:32ch}
-#m{font-size:12.5px;line-height:1.45}
-#m .lbl{display:block;margin-top:12px;font-size:12.5px}
-#m b{display:block;font:900 clamp(28px,9vw,36px)/1 var(--disp);color:var(--red);text-transform:uppercase}
-button,#ig{font:800 14px/1.2 var(--disp);text-transform:uppercase;min-height:50px;padding:6px 26px;border:5px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+#m{font-size:var(--t-body);line-height:1.45}
+#m .lbl{display:block;margin-top:12px;font-size:var(--t-body)}
+#m b{display:block;font:900 var(--t-score)/1 var(--disp);color:var(--red);text-transform:uppercase}
+button,#ig{font:800 var(--t-btn)/1.2 var(--disp);text-transform:uppercase;min-height:48px;padding:6px 22px;border:4px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer;letter-spacing:.01em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 button:active,#ig:active{transform:scale(.96)}
 button:focus-visible,#ig:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-#ig,#cont{background:var(--red);color:var(--ink);width:min(100%,330px);font-size:13px}
+#ig,#cont{background:var(--red);color:var(--ink);width:var(--cta-w)}
 #cbox{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 #cbox[hidden],#ig[hidden],#cont[hidden],#lbb[hidden],#pf[hidden],#lb[hidden]{display:none}
-#go{min-width:200px}
-#lbb{background:var(--sand);min-width:200px}
+#go,#lbb,#lbx{width:var(--btn-w)}
+#lbb{background:var(--sand)}
 .keys{font-size:11px;opacity:.75}
 footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440px}
 @media(max-width:520px){body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}header{padding:10px 16px 8px;margin:0}#frame{border-radius:0;border-width:3px 0 0;aspect-ratio:auto;width:100%}footer{display:none}}
@@ -69,37 +69,42 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #snn{font:900 11px/1.2 var(--disp);text-transform:uppercase;width:100%;height:2.4em;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #pv{--s:96px;width:var(--s);height:var(--s);display:block}
 #sns{align-self:stretch;text-align:right;font:700 11px/1.4 var(--mono);height:1.4em;white-space:nowrap;overflow:hidden}
-#info{font-size:12.5px;line-height:1.5}
+#info{font-size:var(--t-body);line-height:1.45}
 .unl{color:var(--red);font-weight:700}
 /* continue gauge */
 #gz{display:flex;flex-direction:column;align-items:center;width:min(100%,250px)}
 #gz[hidden]{display:none}
-#gzt{font:800 14px/1.1 var(--disp);color:var(--red);text-transform:uppercase}
-#gzs{font:700 12px var(--mono);color:var(--red)}
+#gzt{font:800 var(--t-head)/1.15 var(--disp);color:var(--red);text-transform:uppercase}
+#gzs{font:700 var(--t-body) var(--mono);color:var(--red)}
 .ugb{display:block;width:100%;height:22px;margin-top:6px;border:4px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
 .ugf{display:block;height:100%;background:var(--red);transition:width .6s}
 @media(prefers-reduced-motion:reduce){.ugf{transition:none}}
-#mas{position:absolute;left:2%;bottom:1%;width:min(30%,118px);height:auto;z-index:0;pointer-events:none}
+#mas{position:absolute;left:2%;bottom:1%;width:min(22%,96px);height:auto;z-index:0;pointer-events:none}
 /* pseudo form */
-#pf{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}
+#pf{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:var(--t-body)}
 #pf span{display:flex;gap:8px}
-#pin{font:700 15px var(--mono);min-height:44px;width:13ch;padding:0 14px;border:4px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#pin::placeholder{color:#8a7a78}
+#pin{font:700 15px var(--mono);min-height:44px;width:17ch;padding:0 16px;border:4px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink)}
 #pin:focus-visible{outline:3px solid var(--red)}
-#pf button{min-height:44px;padding:0 16px;border-width:4px;background:var(--red)}
+#pf button{min-height:44px;padding:0 16px;background:var(--red)}
 /* leaderboard */
 #lb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px;background:var(--paper);color:var(--ink);z-index:3}
-#lb h3{font:900 24px/1 var(--disp);text-transform:uppercase;margin:0}
+#lb h3{font:900 var(--t-title)/1 var(--disp);text-transform:uppercase;margin:0}
 #lbl{list-style:none;margin:0;padding:6px;width:100%;max-width:310px;overflow:auto;flex:1;background:#fff;border:5px solid var(--ink);border-radius:16px}
-#lbl li{display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:10px;font-size:13px}
+#lbl li{display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:10px;font-size:var(--t-body)}
 #lbl li:nth-child(even){background:var(--paper)}
 #lbl li.me{background:var(--red);color:#fff}
 #lbl .r{width:2.2em;text-align:right;font:900 12px var(--disp);color:var(--red)}
 #lbl li.me .r{color:var(--ink)}
 #lbl .p{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lbl .s{font-weight:700}
-#lbm{font-size:12px;margin:0;text-align:center}
+#lbm{font-size:var(--t-body);margin:0;text-align:center}
 /* menu */
-#ui.menu{gap:14px}
+#ui.menu{gap:10px;justify-content:flex-start;padding-top:clamp(28px,6vh,56px)}
+#ui.menu #m{margin-top:0}
+#ui.menu #go{margin-top:14px}
+#ui.menu .keys{margin-top:4px}
 #ui.menu #t,#ui.menu #mas,#ui.menu #info,#ui.menu #gz{display:none}
 #ui.menu #skins{order:-1}
 #ui.menu #pvw{--cw:calc(var(--ps) + 34px);padding:10px 12px 8px;border-radius:24px}
@@ -109,12 +114,14 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 @media(max-height:760px){#pvw{--cw:124px}}
 #ui.menu #go{background:var(--red)}
 #ui:not(.menu) .keys{display:none}
-#ui:not(.menu){gap:8px;padding:12px 14px}
+#ui:not(.menu){gap:8px;padding:clamp(44px,8.5vh,64px) 14px 16px;justify-content:flex-start}
+#ui:not(.menu) #skins{margin-top:10px}
+#ui:not(.menu) #gz{margin-top:10px}
+#ui:not(.menu) #go{margin-top:6px}
+#ui:not(.menu)>*{flex:none}
 #ui:not(.menu) #m .lbl{margin-top:8px}
-#ui:not(.menu) button,#ui:not(.menu) #ig{min-height:44px;font-size:13px;border-width:4px}
-#ui:not(.menu) #ig,#ui:not(.menu) #cont{font-size:12px}
 #ui:has(#pf:not([hidden])) #mas{display:none}
-@media(max-height:760px){#ui:not(.menu) h2{font-size:24px}#ui:not(.menu) #pv{--s:72px}#m b{font-size:26px}#info{line-height:1.35}#gzt{font-size:13px}#ui:not(.menu) #m .lbl{margin-top:4px}#ui:not(.menu) button,#ui:not(.menu) #ig{min-height:40px}}
+@media(max-height:760px){#ui:not(.menu){gap:5px;padding-top:16px}#ui:not(.menu) #skins,#ui:not(.menu) #gz{margin-top:5px}#ui:not(.menu) #go{margin-top:2px}#ui:not(.menu) #pv{--s:62px}#ui:not(.menu) #m .lbl{margin-top:6px}#ui:not(.menu) button,#ui:not(.menu) #ig{min-height:44px}#pin,#pf button{min-height:42px}}
 </style>
 </head>
 <body>
@@ -128,7 +135,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 <p id="info"></p>
 <div id="gz" hidden><span id="gzt"></span><span id="gzs"></span><span class="ugb"><span class="ugf" style="width:0%"></span></span></div>
 <div id="cbox" hidden><a id="ig" href="#" target="_blank" rel="noopener">Abonne-toi à notre insta pour continuer encore plus haut !</a><button id="cont" type="button" hidden>Continuer encore plus haut !</button></div>
-<form id="pf" hidden><label for="pin">Ton pseudo pour le classement</label><span><input id="pin" maxlength="16" autocomplete="nickname" enterkeyhint="done" required><button type="submit">OK</button></span></form>
+<form id="pf" hidden><label for="pin" class="sr">Ton pseudo pour le classement</label><span><input id="pin" placeholder="Ton pseudo" maxlength="16" autocomplete="nickname" enterkeyhint="done" required><button type="submit">OK</button></span></form>
 <button id="go" type="button">OK Let's go !</button>
 <button id="lbb" type="button">Classement</button>
 <p class="keys">← → ou A / D pour bouger · sur mobile, touche la gauche ou la droite de l'écran · P pour pause</p>
@@ -316,7 +323,7 @@ function over(){
   else{gzt.textContent='Encore '+left+(left>1?' parties':' partie');gzs.textContent='pour aller plus HAUUUUT !';gzf.style.width=(n/MINP*100)+'%'}
   sendStat(s,taken-statTaken,revived);statTaken=taken;
   askPseudo(s);
-  ui.hidden=false;(unlocked&&followed&&!revived?cont:go).focus();
+  ui.hidden=false;
 }
 
 function step(k){
