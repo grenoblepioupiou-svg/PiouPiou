@@ -246,7 +246,7 @@ const info=document.getElementById('info'),gz=document.getElementById('gz'),gzt=
 function setHearts(k,pop){hearts.forEach((h,i)=>{h.src=i<k?'heart.png':'heart-off.png';h.classList.remove('pop');if(pop&&i==k-1){void h.offsetWidth;h.classList.add('pop')}});hz.setAttribute('aria-label',k+' cœur'+(k>1?'s':'')+' sur '+MINP)}
 const mas=document.getElementById('mas'),mc=mas.getContext('2d');
 function showSkin(){const k=SKINS[view],ok=bank>=k.c;
-  const ps=pv.width/128;pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,pv.width,pv.height);pc.setTransform(1.95*ps,0,0,1.95*ps,64*ps,108*ps);
+  const ps=pv.width/128;pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,pv.width,pv.height);const ks=view==2?1.95*46/54:1.95;pc.setTransform(ks*ps,0,0,ks*ps,64*ps,110*ps);
   const o=cx;cx=pc;hero(0,0,0,1,0,false,view);cx=o;
   if(!ok){pc.setTransform(1,0,0,1,0,0);pc.globalCompositeOperation='source-atop';pc.fillStyle='rgba(20,16,16,.88)';pc.fillRect(0,0,pv.width,pv.height);pc.globalCompositeOperation='source-over'}
   snn.textContent=k.n;
