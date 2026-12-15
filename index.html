@@ -209,7 +209,7 @@ function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setIte
   P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
   birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
   say('ON EN REVEUT !','#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
-const SKINS=[{n:'Le Piou!',c:0},{n:'Schuss Chick',c:20},{n:'Kickflip Chick',c:50},{n:'Wave Nugget',c:100}];// skins 4-9 (vélo, trottinette, kite, hockey, foot, hand) gardés en réserve dans hero()
+const SKINS=[{n:'Le Piou!',c:0},{n:'Schuss Chick',c:200},{n:'Kickflip Chick',c:500},{n:'Wave Nugget',c:1000}];// skins 4-9 (vélo, trottinette, kite, hockey, foot, hand) gardés en réserve dans hero()
 let bank=0,skin=0,view=0,bankStart=0;
 try{bank=+localStorage.getItem('pioupiouPepites')||0;skin=+localStorage.getItem('pioupiouSkin')||0}catch(e){}
 if(!(skin>=0&&skin<SKINS.length)||bank<SKINS[skin].c)skin=0;view=skin;
