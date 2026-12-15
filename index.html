@@ -296,9 +296,9 @@ function music(){if(!ac)return;const on=sound&&!paused&&(state=='play'||state=='
   if(!mBuf)return;
   if(!mSrc){mGain=ac.createGain();mGain.gain.value=0;mGain.connect(ac.destination);mSrc=ac.createBufferSource();mSrc.buffer=mBuf;mSrc.loop=true;mSrc.loopStart=0.016;mSrc.loopEnd=mBuf.duration;mSrc.connect(mGain);mSrc.start()}
   const t=ac.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setValueAtTime(mGain.gain.value,t);mGain.gain.linearRampToValueAtTime(on?MVOL:0,t+(on?0.8:0.5))}
-const SFX={crunch:['crunch.mp3',0.45],mmm:['mmm.mp3',0.7],bonk:['bonk.mp3',0.7],oups:['oups.mp3',0.5],youpi:['youpi.mp3',0.7]},sbuf={};
+const SFX={yum:['yum.mp3',0.6],bonk:['bonk.mp3',0.7],oups:['oups.mp3',0.5],youpi:['youpi.mp3',0.7]},sbuf={};
 function loadSfx(){for(const k in SFX){if(sbuf[k])continue;sbuf[k]=1;fetch(SFX[k][0]).then(r=>r.arrayBuffer()).then(d=>new Promise((ok,ko)=>ac.decodeAudioData(d,ok,ko))).then(b=>sbuf[k]=b).catch(()=>{sbuf[k]=0})}}
-function sfx(k){if(!sound||!ac||!sbuf[k]||sbuf[k]===1)return;try{const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=SFX[k][1];s.buffer=sbuf[k];s.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
+const slast={};function sfx(k,gap=0){if(!sound||!ac||!sbuf[k]||sbuf[k]===1)return;const n=performance.now();if(gap&&n-(slast[k]||0)<gap)return;slast[k]=n;try{const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=SFX[k][1];s.buffer=sbuf[k];s.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend?.();else ac.resume?.()});
 function tone(f,d,type='sine',v=0.12,f2){if(!sound||!ac)return;try{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const buzz=ms=>{try{navigator.vibrate?.(ms)}catch(e){}};
@@ -413,7 +413,7 @@ function step(k){
   for(const n of nugs){if(n.got)continue;
     if(Math.abs(P.x-n.x)<22&&Math.abs(P.y-18-n.y)<24){n.got=1;taken++;bank++;combo++;comboT=70;gauge++;
       const bonus=combo>=3?combo:0;score+=bonus;
-      tone(660+Math.min(combo,12)*70,0.09,'triangle',0.05);sfx('crunch');if(combo==3||combo>3&&combo%5==0)sfx('mmm');buzz(8);
+      tone(660+Math.min(combo,12)*70,0.09,'triangle',0.05);sfx('yum',220);buzz(8);
       puff(n.x,n.y,6,'#f2c230');pop(n.x,n.y-10,bonus?'+1  MIAM MIAM x'+combo:'+1',bonus?'#ffe27a':'#fff7e8');
       if(gauge>=GMAX){gauge=0;fills++;flash=1;buzz([20,30,40]);
         if(fills%3==0){P.jet=170;say('SPICY TRIP !','#f2c230');tone(220,0.7,'sawtooth',0.08,880)}
