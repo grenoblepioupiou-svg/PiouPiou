@@ -81,9 +81,11 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #gz[hidden]{display:none}
 #gzt{font:800 var(--t-head)/1.15 var(--disp);color:var(--red);text-transform:uppercase}
 #gzs{font:700 var(--t-body) var(--mono);color:var(--red)}
-.ugb{display:block;width:100%;height:22px;margin-top:6px;border:4px solid var(--ink);border-radius:99px;background:transparent;overflow:hidden}
-.ugf{display:block;height:100%;background:var(--red);transition:width .6s}
-@media(prefers-reduced-motion:reduce){.ugf{transition:none}}
+.hearts{display:flex;gap:12px;margin-top:8px}
+.hearts img{width:40px;height:28px;display:block}
+.hearts img.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hearts img.pop{animation:none}}
 #mas{position:absolute;left:2%;bottom:1%;width:min(22%,96px);height:auto;z-index:0;pointer-events:none}
 /* pseudo form */
 #pf{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:var(--t-body)}
@@ -137,7 +139,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 <p id="m">Petit Piou deviendra grand.</p>
 <div id="skins"><button id="sp" type="button" aria-label="Skin précédent"><svg viewBox="0 0 30 34"><path d="M27 3 3 17l24 14z" fill="none" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"/></svg></button><div id="pvw" role="button" tabindex="0"><span id="snn" aria-live="polite"></span><canvas id="pv" width="360" height="360" aria-hidden="true"></canvas><span id="sns"></span></div><button id="sx" type="button" aria-label="Skin suivant"><svg viewBox="0 0 30 34"><path d="M3 3l24 14L3 31z" fill="none" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"/></svg></button></div>
 <p id="info"></p>
-<div id="gz" hidden><span id="gzt"></span><span id="gzs"></span><span class="ugb"><span class="ugf" style="width:0%"></span></span></div>
+<div id="gz" hidden><span id="gzt"></span><span id="gzs"></span><span class="hearts" role="img"><img src="heart-off.png" alt=""><img src="heart-off.png" alt=""><img src="heart-off.png" alt=""></span></div>
 <div id="cbox" hidden><a id="ig" href="#" target="_blank" rel="noopener">Abonne-toi à notre insta pour continuer encore plus haut !</a><button id="cont" type="button" hidden>Continuer encore plus haut !</button></div>
 <form id="pf" hidden><label for="pin" class="sr">Ton pseudo pour le classement</label><span><input id="pin" placeholder="Ton pseudo" maxlength="16" autocomplete="nickname" enterkeyhint="done" required><button type="submit">OK</button></span></form>
 <button id="go" type="button">OK Let's go !</button>
@@ -238,7 +240,8 @@ try{bank=+localStorage.getItem('pioupiouPepites')||0;skin=+localStorage.getItem(
 if(!(skin>=0&&skin<SKINS.length)||bank<SKINS[skin].c)skin=0;view=skin;
 if(lbOn&&pseudo&&best>sentBest)sendScore(best);
 const pv=document.getElementById('pv'),pc=pv.getContext('2d'),snn=document.getElementById('snn'),sns=document.getElementById('sns');
-const info=document.getElementById('info'),gz=document.getElementById('gz'),gzt=document.getElementById('gzt'),gzs=document.getElementById('gzs'),gzf=gz.querySelector('.ugf');
+const info=document.getElementById('info'),gz=document.getElementById('gz'),gzt=document.getElementById('gzt'),gzs=document.getElementById('gzs'),hz=gz.querySelector('.hearts'),hearts=[...hz.querySelectorAll('img')];
+function setHearts(k,pop){hearts.forEach((h,i)=>{h.src=i<k?'heart.png':'heart-off.png';h.classList.remove('pop');if(pop&&i==k-1){void h.offsetWidth;h.classList.add('pop')}});hz.setAttribute('aria-label',k+' cœur'+(k>1?'s':'')+' sur '+MINP)}
 const mas=document.getElementById('mas'),mc=mas.getContext('2d');
 function showSkin(){const k=SKINS[view],ok=bank>=k.c;
   const ps=pv.width/128;pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,pv.width,pv.height);pc.setTransform(1.95*ps,0,0,1.95*ps,64*ps,108*ps);
@@ -336,9 +339,9 @@ function over(){
   const unlocked=plays>=MINP,n=Math.min(plays,MINP),left=MINP-n;
   cbox.hidden=revived||!unlocked;ig.hidden=followed;cont.hidden=!followed;
   gz.hidden=false;
-  if(revived){gzt.textContent='Seconde chance utilisée';gzs.textContent='Rejoue '+MINP+' parties pour la recharger';gzf.style.width='0%'}
-  else if(unlocked){gzt.textContent='Seconde chance prête !';gzs.textContent='pour aller plus HAUUUUT !';gzf.style.width='100%'}
-  else{gzt.textContent='Encore '+left+(left>1?' parties':' partie');gzs.textContent='pour aller plus HAUUUUT !';gzf.style.width=(n/MINP*100)+'%'}
+  if(revived){gzt.textContent='Seconde chance utilisée';gzs.textContent='Rejoue '+MINP+' parties pour la recharger';setHearts(0)}
+  else if(unlocked){gzt.textContent='Seconde chance prête !';gzs.textContent='pour aller plus HAUUUUT !';setHearts(MINP,true)}
+  else{gzt.textContent='Encore '+left+(left>1?' parties':' partie');gzs.textContent='pour aller plus HAUUUUT !';setHearts(n,true)}
   sendStat(s,taken-statTaken,revived);statTaken=taken;
   askPseudo(s);
   ui.hidden=false;
