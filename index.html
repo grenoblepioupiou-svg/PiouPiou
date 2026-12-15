@@ -245,7 +245,7 @@ function addRow(n,r,me){const li=document.createElement('li');if(me)li.className
   for(const [c,t] of[['r',n],['p',r.pseudo],['s',r.best+' M!']]){const sp=document.createElement('span');sp.className=c;sp.textContent=t;li.append(sp)}lbl.append(li)}
 lbb.addEventListener('click',showLb);
 document.getElementById('lbx').addEventListener('click',()=>{lb.hidden=true;lbb.focus()});
-function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setItem('pioupiouParties','0')}catch(e){};cbox.hidden=true;state='play';paused=false;ui.hidden=true;
+function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setItem('pioupiouParties','0')}catch(e){};held=false;touchDir=0;armT=performance.now()+250;cbox.hidden=true;state='play';paused=false;ui.hidden=true;music();
   P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
   birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
   say('ON EN REVEUT !','#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
@@ -289,7 +289,17 @@ let ac=null,sound=true;
 try{sound=localStorage.getItem('pioupiouSon')!=='0'}catch(e){}
 const sndBtn=document.getElementById('snd');
 const showSnd=()=>{sndBtn.textContent='Son:'+(sound?'oui':'non');sndBtn.setAttribute('aria-pressed',sound)};showSnd();
-sndBtn.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('pioupiouSon',sound?'1':'0')}catch(e){};showSnd();sndBtn.blur()});
+sndBtn.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('pioupiouSon',sound?'1':'0')}catch(e){};showSnd();music();sndBtn.blur()});
+let mBuf=null,mSrc=null,mGain=null,mLoad=false;const MVOL=0.16;
+function music(){if(!ac)return;const on=sound&&!paused&&(state=='play'||state=='fall'||state=='intro');
+  if(on&&!mBuf&&!mLoad){mLoad=true;fetch('music.mp3').then(r=>r.arrayBuffer()).then(d=>new Promise((ok,ko)=>ac.decodeAudioData(d,ok,ko))).then(bf=>{mBuf=bf;music()}).catch(()=>{});return}
+  if(!mBuf)return;
+  if(!mSrc){mGain=ac.createGain();mGain.gain.value=0;mGain.connect(ac.destination);mSrc=ac.createBufferSource();mSrc.buffer=mBuf;mSrc.loop=true;mSrc.loopStart=0.016;mSrc.loopEnd=mBuf.duration;mSrc.connect(mGain);mSrc.start()}
+  const t=ac.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setValueAtTime(mGain.gain.value,t);mGain.gain.linearRampToValueAtTime(on?MVOL:0,t+(on?0.8:0.5))}
+const SFX={crunch:['crunch.mp3',0.45],mmm:['mmm.mp3',0.7],bonk:['bonk.mp3',0.7],oups:['oups.mp3',0.5]},sbuf={};
+function loadSfx(){for(const k in SFX){if(sbuf[k])continue;sbuf[k]=1;fetch(SFX[k][0]).then(r=>r.arrayBuffer()).then(d=>new Promise((ok,ko)=>ac.decodeAudioData(d,ok,ko))).then(b=>sbuf[k]=b).catch(()=>{sbuf[k]=0})}}
+function sfx(k){if(!sound||!ac||!sbuf[k]||sbuf[k]===1)return;try{const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=SFX[k][1];s.buffer=sbuf[k];s.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend?.();else ac.resume?.()});
 function tone(f,d,type='sine',v=0.12,f2){if(!sound||!ac)return;try{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const buzz=ms=>{try{navigator.vibrate?.(ms)}catch(e){}};
 let bq=[];function say(t,c='#fff7e8'){const b={t,c,l:270};if(banner&&banner.l>150){if(bq.length<2&&banner.t!=t)bq.push(b)}else banner=b}
@@ -332,10 +342,11 @@ function gen(){
 function puff(x,y,n,c){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-2,2),vy:rnd(-2.5,0),l:rnd(18,30),c})}
 
 function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
-  view=skin;reset();bankStart=bank;state='play';paused=false;ui.hidden=true;cv.focus?.()}
+  view=skin;held=false;touchDir=0;keys.l=keys.r=0;reset();bankStart=bank;state='intro';introT=0;paused=false;ui.hidden=true;cv.focus?.();loadSfx();music()}
+let introT=0;function endIntro(){reset();state='play';armT=performance.now()+150;held=false;touchDir=0;music()}
 function over(){
   if(state=='over')return;
-  state='over';
+  state='over';music();sfx('oups');
   const s=score;
   if(s>best){best=s;try{localStorage.setItem('sauteNuageBest',best)}catch(e){};showBest()}
   ui.classList.remove('menu');tt.textContent='Tombé du nid !';
@@ -393,7 +404,7 @@ function step(k){
     const dx=P.x-b.x,dy=P.y-b.y;
     if(Math.abs(dx)<24&&dy>-30&&dy<8){
       if(P.jet>0||P.vy>0&&dy<-6){b.dead=1;P.vy=-13;score+=25;puff(b.x,b.y,10,'#ffe27a')}
-      else if(state=='play'){state='fall';P.vy=2;P.vx=0;shake=10}
+      else if(state=='play'){state='fall';P.vy=2;P.vx=0;shake=10;sfx('bonk')}
     }
   }
   for(const q of parts){q.x+=q.vx*k;q.y+=q.vy*k;q.vy+=0.1*k;q.l-=k}
@@ -403,7 +414,7 @@ function step(k){
   for(const n of nugs){if(n.got)continue;
     if(Math.abs(P.x-n.x)<22&&Math.abs(P.y-18-n.y)<24){n.got=1;taken++;bank++;combo++;comboT=70;gauge++;
       const bonus=combo>=3?combo:0;score+=bonus;
-      tone(660+Math.min(combo,12)*70,0.09,'triangle',0.1);buzz(8);
+      tone(660+Math.min(combo,12)*70,0.09,'triangle',0.05);sfx('crunch');if(combo==3||combo>3&&combo%5==0)sfx('mmm');buzz(8);
       puff(n.x,n.y,6,'#f2c230');pop(n.x,n.y-10,bonus?'+1  MIAM MIAM x'+combo:'+1',bonus?'#ffe27a':'#fff7e8');
       if(gauge>=GMAX){gauge=0;fills++;flash=1;buzz([20,30,40]);
         if(fills%3==0){P.jet=170;say('SPICY TRIP !','#f2c230');tone(220,0.7,'sawtooth',0.08,880)}
@@ -662,8 +673,8 @@ function draw(){
   cx.globalAlpha=1;
   if(P.jet>0)bottles(P.x-P.face*18,P.y-cam-2,1.3,true);
   hero(P.x,P.y-cam,P.vy,P.face,P.squash,state=='fall');
-  if(P.x<16)hero(P.x+W+32,P.y-cam,P.vy,P.face,P.squash,state=='fall');
-  if(P.x>W-16)hero(P.x-W-32,P.y-cam,P.vy,P.face,P.squash,state=='fall');
+  if(state!='intro'&&P.x<16)hero(P.x+W+32,P.y-cam,P.vy,P.face,P.squash,state=='fall');
+  if(state!='intro'&&P.x>W-16)hero(P.x-W-32,P.y-cam,P.vy,P.face,P.squash,state=='fall');
   cx.restore();
   // HUD
   if(state!='menu'){
@@ -691,6 +702,7 @@ function loop(t){
   let dt=Math.min(50,t-last);last=t;
   const k=dt/16.667;
   if(state=='menu'){menuT+=k;P.y=H-80-Math.abs(Math.sin(menuT*0.06))*120;P.vy=Math.cos(menuT*0.06)*(Math.sin(menuT*0.06)>0?-1:1)*-6}
+  else if(state=='intro'){introT+=k;const f=Math.min(1,introT/72);P.x=-30+(W+60)*f;P.y=H-62-Math.abs(Math.sin(introT*0.21))*46;P.vy=Math.cos(introT*0.21)*(Math.sin(introT*0.21)>0?-1:1)*-6;P.face=1;if(introT>=75)endIntro()}
   else if(!paused&&state!='over'){const n=Math.ceil(k);for(let i=0;i<n&&state!='over';i++)step(k/n)}
   draw();if(state=='over'&&!ui.hidden)drawMas();
   requestAnimationFrame(loop);
@@ -705,15 +717,15 @@ const kmap={ArrowLeft:'l',a:'l',q:'l',A:'l',Q:'l',ArrowRight:'r',d:'r',D:'r'};
 addEventListener('keydown',e=>{
   if(e.target&&e.target.tagName=='INPUT')return;
   if(kmap[e.key]){keys[kmap[e.key]]=1;e.preventDefault()}
-  if(['p','P','Escape'].includes(e.key)&&(state=='play'||state=='fall'))paused=!paused;
-  if((e.key==' '||e.key=='Enter')&&state!='play'&&state!='fall'){e.preventDefault();start()}
+  if(['p','P','Escape'].includes(e.key)&&(state=='play'||state=='fall'))paused=!paused;music();
+  if((e.key==' '||e.key=='Enter')&&state!='play'&&state!='fall'&&state!='intro'){e.preventDefault();start()}
 });
 addEventListener('keyup',e=>{if(kmap[e.key])keys[kmap[e.key]]=0});
-addEventListener('blur',()=>{keys.l=keys.r=0;touchDir=0;if(state=='play')paused=true});
-const ptr=e=>{const r=cv.getBoundingClientRect();touchDir=(e.clientX-r.left)<r.width/2?-1:1;if(paused)paused=false};
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture?.(e.pointerId);ptr(e)});
-cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType=='touch')ptr(e)});
-const up=()=>touchDir=0;
+addEventListener('blur',()=>{keys.l=keys.r=0;touchDir=0;if(state=='play')paused=true;music()});
+let held=false,armT=0;const ptr=e=>{if(performance.now()<armT)return;const r=cv.getBoundingClientRect();touchDir=(e.clientX-r.left)<r.width/2?-1:1;if(paused){paused=false;music()}};
+cv.addEventListener('pointerdown',e=>{held=true;cv.setPointerCapture?.(e.pointerId);ptr(e)});
+cv.addEventListener('pointermove',e=>{if(held)ptr(e)});
+const up=()=>{held=false;touchDir=0};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 go.addEventListener('click',start);
 if('serviceWorker' in navigator&&location.protocol=='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&state!='play'){rl=true;location.reload()}})}
