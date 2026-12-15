@@ -184,6 +184,10 @@ function sendScore(sc){
   fetch(SB_URL+'/rest/v1/scores',{method:'POST',headers:{...sbH(),Prefer:'return=minimal'},body:JSON.stringify({pseudo,score:sc,skin})})
     .then(r=>{if(r.ok){sentBest=sc;try{localStorage.setItem('pioupiouEnvoye',sc)}catch(e){}}}).catch(()=>{});
 }
+// anonymous stats: one row per fall (random device id, metres, P! earned since the last row)
+let jid='';try{jid=localStorage.getItem('pioupiouJoueur')||'';if(!jid){jid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('pioupiouJoueur',jid)}}catch(e){jid=''}
+function sendStat(m,p,suite){if(!lbOn||!jid)return;
+  fetch(SB_URL+'/rest/v1/parties',{method:'POST',headers:{...sbH(),Prefer:'return=minimal'},body:JSON.stringify({joueur:jid,metres:m,pepites:p,suite})}).catch(()=>{})}
 function askPseudo(sc){if(!lbOn)return;if(pseudo){sendScore(sc);return}if(sc>0){pending=Math.max(pending,sc);pf.hidden=false}}
 pf.addEventListener('submit',e=>{e.preventDefault();const v=pin.value.trim().replace(/\s+/g,' ').slice(0,16);
   if(v.length<2){pin.focus();return}
@@ -209,7 +213,7 @@ function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setIte
   P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
   birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
   say('ON EN REVEUT !','#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
-const SKINS=[{n:'Le Piou!',c:0},{n:'Schuss Chick',c:200},{n:'Kickflip Chick',c:500},{n:'Wave Nugget',c:1000}];// skins 4-9 (vélo, trottinette, kite, hockey, foot, hand) gardés en réserve dans hero()
+const SKINS=[{n:'Le Piou!',c:0},{n:'Schuss Chick',c:80},{n:'Kickflip Chick',c:300},{n:'Wave Nugget',c:700}];// skins 4-9 (vélo, trottinette, kite, hockey, foot, hand) gardés en réserve dans hero()
 let bank=0,skin=0,view=0,bankStart=0;
 try{bank=+localStorage.getItem('pioupiouPepites')||0;skin=+localStorage.getItem('pioupiouSkin')||0}catch(e){}
 if(!(skin>=0&&skin<SKINS.length)||bank<SKINS[skin].c)skin=0;view=skin;
@@ -234,7 +238,7 @@ fit();
 const keys={l:0,r:0};
 let touchDir=0,state='menu',paused=false;
 let P,plats,birds,parts,cam,top,score,lastY,shake;
-let nugs=[],texts=[],gauge=0,fills=0,combo=0,comboT=0,taken=0,flash=0,banner=null,nextMile=100,beatRec=false,startBest=0;
+let statTaken=0,nugs=[],texts=[],gauge=0,fills=0,combo=0,comboT=0,taken=0,flash=0,banner=null,nextMile=100,beatRec=false,startBest=0;
 const GMAX=10;
 // sound
 let ac=null,sound=true;
@@ -251,7 +255,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 function reset(){
   P={x:W/2,y:H-80,vx:0,vy:-11,face:1,squash:0,jet:0};
   plats=[];birds=[];parts=[];cam=0;top=H-80;score=0;shake=0;
-  nugs=[];texts=[];gauge=0;fills=0;combo=0;comboT=0;taken=0;flash=0;banner=null;nextMile=100;beatRec=false;startBest=best;revived=false;
+  nugs=[];texts=[];gauge=0;fills=0;combo=0;comboT=0;taken=0;statTaken=0;flash=0;banner=null;nextMile=100;beatRec=false;startBest=best;revived=false;
   plats.push({x:W/2-40,y:H-40,w:80,t:'n',vx:0});
   lastY=H-40;
   gen();
@@ -309,6 +313,7 @@ function over(){
   if(revived){gzt.textContent='Seconde chance utilisée';gzs.textContent='Rejoue '+MINP+' parties pour la recharger';gzf.style.width='0%'}
   else if(unlocked){gzt.textContent='Seconde chance prête !';gzs.textContent='pour aller plus HAUUUUT !';gzf.style.width='100%'}
   else{gzt.textContent='Encore '+left+(left>1?' parties':' partie');gzs.textContent='pour aller plus HAUUUUT !';gzf.style.width=(n/MINP*100)+'%'}
+  sendStat(s,taken-statTaken,revived);statTaken=taken;
   askPseudo(s);
   ui.hidden=false;(unlocked&&followed&&!revived?cont:go).focus();
 }
