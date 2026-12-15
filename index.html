@@ -166,6 +166,7 @@ imgWings.onload=()=>{// wings PNG + soft outer glow, prerendered once
 imgWings.src='wings.png';
 // platform buns: n = flat sesame bun (solid), m = round sesame bun (moves), b = creamy bun (melts and falls)
 const PLAT={n:'plat-n.png',m:'plat-m.png',b:'plat-b.png'};for(const t in PLAT){const i=new Image();i.src=PLAT[t];PLAT[t]=i}
+const SKIMG={0:'skin0.png',1:'skin1.png'};for(const k in SKIMG){const i=new Image();i.onload=()=>{try{showSkin()}catch(e){}};i.src=SKIMG[k];SKIMG[k]=i}
 function platImg(t,x,y,w){const i=PLAT[t];if(i.complete&&i.naturalWidth)cx.drawImage(i,x,y-3,w,w*i.naturalHeight/i.naturalWidth);else tender(x,y,w,'#f2b544','',0,t=='b'?1:0,0)}
 // same warm outer glow as the wings, for everything the player wants to grab (wings, sauces, fries box)
 function glow(fn){cx.save();cx.shadowColor='rgba(255,220,130,.95)';cx.shadowBlur=9;fn();fn();cx.restore();fn()}
@@ -437,6 +438,7 @@ function hero(x,y,vy,face,sq,dead,sk){
   if(dead)cx.rotate(Math.PI);
   const st=vy<0?Math.min(1,-vy/11):0;
   cx.scale((1+sq*0.25)*face,1-sq*0.25+st*0.08);
+  const si=SKIMG[sk];if(si&&si.naturalWidth){const h=46,w=h*si.naturalWidth/si.naturalHeight;cx.drawImage(si,-w/2,-h+1,w,h);cx.restore();return}
   under(sk);if(sk==4)cx.translate(0,-6);
   cx.lineJoin='round';cx.lineCap='round';
   const SAND='#f0b35a',RED='#de5947';
