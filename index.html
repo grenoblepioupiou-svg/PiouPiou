@@ -57,6 +57,7 @@ button:focus-visible,#ig:focus-visible{outline:3px solid var(--red);outline-offs
 #cbox[hidden],#ig[hidden],#cont[hidden],#lbb[hidden],#pf[hidden],#lb[hidden]{display:none}
 #go{min-width:200px}
 #lbb{background:var(--sand);min-width:200px}
+.keys{font-size:11px;opacity:.75}
 footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440px}
 @media(max-width:520px){body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}header{padding:10px 16px 8px;margin:0}#frame{border-radius:0;border-width:3px 0 0;aspect-ratio:auto;width:100%}footer{display:none}}
 /* skin card */
@@ -106,6 +107,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #ui.menu #sns{font-size:12px}
 @media(max-height:760px){#pvw{--cw:124px}}
 #ui.menu #go{background:var(--red)}
+#ui:not(.menu) .keys{display:none}
 #ui:not(.menu){gap:8px;padding:12px 14px}
 #ui:not(.menu) #m .lbl{margin-top:8px}
 #ui:not(.menu) button,#ui:not(.menu) #ig{min-height:44px;font-size:13px;border-width:4px}
@@ -128,6 +130,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 <form id="pf" hidden><label for="pin">Ton pseudo pour le classement</label><span><input id="pin" maxlength="16" autocomplete="nickname" enterkeyhint="done" required><button type="submit">OK</button></span></form>
 <button id="go" type="button">OK Let's go !</button>
 <button id="lbb" type="button">Classement</button>
+<p class="keys">← → ou A / D pour bouger · sur mobile, touche la gauche ou la droite de l'écran · P pour pause</p>
 <canvas id="mas" width="240" height="240" aria-hidden="true"></canvas>
 <div id="lb" role="dialog" aria-label="Classement" hidden><h3>Classement</h3><p id="lbm"></p><ol id="lbl"></ol><button id="lbx" type="button">Retour</button></div>
 </div>
