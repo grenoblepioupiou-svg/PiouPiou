@@ -308,7 +308,7 @@ function over(){
   gz.hidden=false;
   if(revived){gzt.textContent='Seconde chance utilisée';gzs.textContent='Rejoue '+MINP+' parties pour la recharger';gzf.style.width='0%'}
   else if(unlocked){gzt.textContent='Seconde chance prête !';gzs.textContent='pour aller plus HAUUUUT !';gzf.style.width='100%'}
-  else{gzt.textContent='Encore '+left+(left>1?' parties':' partie');gzs.textContent="avant d'aller plus HAUUUUT !";gzf.style.width=(n/MINP*100)+'%'}
+  else{gzt.textContent='Encore '+left+(left>1?' parties':' partie');gzs.textContent='pour aller plus HAUUUUT !';gzf.style.width=(n/MINP*100)+'%'}
   askPseudo(s);
   ui.hidden=false;(unlocked&&followed&&!revived?cont:go).focus();
 }
