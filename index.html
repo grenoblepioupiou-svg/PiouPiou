@@ -195,7 +195,7 @@ function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setIte
   P.x=W/2;P.y=cam+H-40;P.vx=0;P.vy=-16;P.jet=110;shake=0;
   birds=birds.filter(b=>Math.abs(b.y-P.y)>260);
   say('ON EN REVEUT !','#f2c230');tone(392,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.2,'triangle',0.1),120)}
-const SKINS=[{n:'Le Piou!',c:0},{n:'Schuss Chick',c:20},{n:'Kickflip Chick',c:50},{n:'Wave Nugget',c:100},{n:'Tour de Frites',c:175},{n:'Le Livreur',c:250},{n:'Wing Wing',c:350},{n:'Puck Piou',c:500},{n:'Chick Kick',c:650},{n:'Chick Shot',c:800}];
+const SKINS=[{n:'Le Piou!',c:0},{n:'Schuss Chick',c:20},{n:'Kickflip Chick',c:50},{n:'Wave Nugget',c:100}];// skins 4-9 (vélo, trottinette, kite, hockey, foot, hand) gardés en réserve dans hero()
 let bank=0,skin=0,view=0,bankStart=0;
 try{bank=+localStorage.getItem('pioupiouPepites')||0;skin=+localStorage.getItem('pioupiouSkin')||0}catch(e){}
 if(!(skin>=0&&skin<SKINS.length)||bank<SKINS[skin].c)skin=0;view=skin;
@@ -286,7 +286,7 @@ function over(){
   ln('Sexy Pépites : +'+taken+' P!');
   const nu=SKINS.filter(k=>k.c>bankStart&&k.c<=bank);
   if(nu.length){ln('Nouveau skin : '+nu.map(k=>k.n).join(', ')+' !').className='unl';view=SKINS.indexOf(nu[nu.length-1])}
-  else{const nx=SKINS.find(k=>k.c>bank);if(nx){ln('Prochain Skin : '+nx.n);ln(bank+'/'+nx.c)}}
+  else{const nx=SKINS.find(k=>k.c>bank);if(nx){ln('Prochain Skin : '+nx.n);ln(bank+'/'+nx.c)}else ln('Nouveaux skins bientôt : garde tes P! ('+bank+')')}
   bankStart=bank;showSkin();
   if(!revived){plays++;try{localStorage.setItem('pioupiouParties',plays)}catch(e){}}
   const unlocked=plays>=MINP,n=Math.min(plays,MINP),left=MINP-n;
