@@ -237,12 +237,12 @@ function showLb(){
       const mi=rows.findIndex(r=>r.pseudo===pseudo);
       rows.slice(0,20).forEach((r,i)=>addRow(i+1,r,i===mi));
       if(mi>=20)addRow(mi+1,rows[mi],true);
-      if(pseudo&&mi<0&&best>0)lbm.textContent+=' · Ton record : '+best+' m';
+      if(pseudo&&mi<0&&best>0)lbm.textContent+=' · Ton record : '+best+' M!';
       lbl.querySelector('.me')?.scrollIntoView({block:'nearest'});
     }).catch(err=>{lbm.textContent='Classement indisponible ('+(typeof err=='string'?err:(navigator.onLine?'connexion bloquée':'pas de réseau'))+'). Réessaie dans un instant.'});
 }
 function addRow(n,r,me){const li=document.createElement('li');if(me)li.className='me';
-  for(const [c,t] of[['r',n],['p',r.pseudo],['s',r.best+' m']]){const sp=document.createElement('span');sp.className=c;sp.textContent=t;li.append(sp)}lbl.append(li)}
+  for(const [c,t] of[['r',n],['p',r.pseudo],['s',r.best+' M!']]){const sp=document.createElement('span');sp.className=c;sp.textContent=t;li.append(sp)}lbl.append(li)}
 lbb.addEventListener('click',showLb);
 document.getElementById('lbx').addEventListener('click',()=>{lb.hidden=true;lbb.focus()});
 function revive(){if(revived)return;revived=true;plays=0;try{localStorage.setItem('pioupiouParties','0')}catch(e){};cbox.hidden=true;state='play';paused=false;ui.hidden=true;
@@ -340,7 +340,7 @@ function over(){
   if(s>best){best=s;try{localStorage.setItem('sauteNuageBest',best)}catch(e){};showBest()}
   ui.classList.remove('menu');tt.textContent='Tombé du nid !';
   const gap=best-s;
-  mm.innerHTML=(s>=best&&s>0?'Nouveau record : tu planes mon poulet !':(gap>0&&gap<=60?'Plus que '+gap+' m pour battre ton record !':'Ton record : '+best+' m'))+'<span class="lbl">Tu as volé à</span><b></b>';
+  mm.innerHTML=(s>=best&&s>0?'Nouveau record : tu planes mon poulet !':(gap>0&&gap<=60?'Plus que '+gap+' M! pour battre ton record !':'Ton record : '+best+' M!'))+'<span class="lbl">Tu as volé à</span><b></b>';
   mm.querySelector('b').textContent=s+' M!';
   go.textContent='On recroustille ?';
   try{localStorage.setItem('pioupiouPepites',bank)}catch(e){}
@@ -412,7 +412,7 @@ function step(k){
   for(const t of texts){t.y-=0.35*k;t.l-=k}texts=texts.filter(t=>t.l>0);
   if(banner){banner.l-=k;if(banner.l<=0)banner=null}
   if(flash>0)flash=Math.max(0,flash-0.05*k);
-  if(score>=nextMile){say(nextMile+' m !');tone(523,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.18,'triangle',0.1),110);nextMile+=100}
+  if(score>=nextMile){say(nextMile+' M!');tone(523,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.18,'triangle',0.1),110);nextMile+=100}
   if(!beatRec&&startBest>0&&score>startBest){beatRec=true;say('TU PLANES LE PIAF !','#f2c230');tone(523,0.15,'square',0.07);setTimeout(()=>tone(659,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60])}
   const target=P.y-H*0.42;
   if(target<cam)cam=target;
@@ -653,7 +653,7 @@ function draw(){
     if(p.rocket!=null){const gx=p.x+p.rocket+8;glow(()=>bottles(gx,y-2,1.15,false))}
     if(p.spring!=null){const bo=p.boing||0;glow(()=>sauce(p.x+p.spring,y,bo));if(p.boing>0)p.boing-=0.5}
   }
-  if(startBest>0){const ry=H-80-startBest*10-cam;if(ry>-10&&ry<H+10){cx.strokeStyle='rgba(255,246,232,.85)';cx.lineWidth=2;cx.setLineDash([8,6]);cx.beginPath();cx.moveTo(0,ry);cx.lineTo(W,ry);cx.stroke();cx.setLineDash([]);cx.font="700 12px 'Space Mono',monospace";cx.textAlign='right';cx.fillStyle='#fff6e8';cx.fillText('Record '+startBest+' m',W-8,ry-6)}}
+  if(startBest>0){const ry=H-80-startBest*10-cam;if(ry>-10&&ry<H+10){cx.strokeStyle='rgba(255,246,232,.85)';cx.lineWidth=2;cx.setLineDash([8,6]);cx.beginPath();cx.moveTo(0,ry);cx.lineTo(W,ry);cx.stroke();cx.setLineDash([]);cx.font="700 12px 'Space Mono',monospace";cx.textAlign='right';cx.fillStyle='#fff6e8';cx.fillText('Record '+startBest+' M!',W-8,ry-6)}}
   const tb=performance.now()/220;
   for(const n of nugs){const y=n.y-cam+Math.sin(tb+n.x)*3;if(y<-20||y>H+20)continue;
     if(wingsC)cx.drawImage(wingsC.c,n.x-wingsC.w/2,y-wingsC.h/2,wingsC.w,wingsC.h)}
@@ -668,8 +668,8 @@ function draw(){
   // HUD
   if(state!='menu'){
     cx.font="900 24px Unbounded,system-ui,sans-serif";cx.textAlign='left';cx.lineJoin='round';
-    cx.lineWidth=6;cx.strokeStyle=OL;cx.strokeText(score+' m',14,38);
-    cx.fillStyle='#fff';cx.fillText(score+' m',14,38);
+    cx.lineWidth=6;cx.strokeStyle=OL;cx.strokeText(score+' M!',14,38);
+    cx.fillStyle='#fff';cx.fillText(score+' M!',14,38);
     // gauge with a wings icon
     const gx=W-156,gy=16,gw=140;
     cx.fillStyle='rgba(20,16,16,.35)';cx.beginPath();cx.roundRect(gx,gy,gw,24,12);cx.fill();
