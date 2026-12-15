@@ -159,6 +159,7 @@ imgWings.onload=()=>{// wings PNG + soft outer glow, prerendered once
   g.shadowColor='rgba(255,220,130,.95)';g.shadowBlur=9;g.drawImage(imgWings,pad,pad,w,h);g.drawImage(imgWings,pad,pad,w,h);
   g.shadowBlur=0;g.drawImage(imgWings,pad,pad,w,h);wingsC={c,w:w+pad*2,h:h+pad*2}};
 imgWings.src='wings.png';
+const BUN=[['bun-up.png',172,123,50.7,85.9],['bun-open.png',229,123,111,86]].map(([f,w,h,ax,ay])=>{const i=new Image();i.src=f;const k=26/66;return{i,w:w*k,h:h*k,ax:ax*k,ay:ay*k}});// body 26 units tall
 const imgNeon=new Image();let neonC=null;
 imgNeon.onload=()=>{// prerender the glowing sign once (cheap to draw every frame)
   const r=Math.min(3,devicePixelRatio||1),w=W*0.8,h=w*imgNeon.height/imgNeon.width,pad=26;
@@ -535,26 +536,10 @@ function over2(sk){
     cx.strokeStyle='#141010';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(-10,-29);cx.quadraticCurveTo(-8,-14,0,-12);cx.stroke();cx.restore();
   }
 }
-function bird(b){
+function bird(b){// flying burger: two PNG frames (wings up / wings open), body centred on (0,-14)
   cx.save();cx.translate(b.x,b.y-cam+Math.sin(b.ph*0.5)*2);cx.scale(b.vx<0?-1:1,b.dead?-1:1);
-  const f=Math.sin(b.ph)*6;
-  // little wings
-  cx.fillStyle='#ffffff';
-  cx.beginPath();cx.ellipse(-17,-16-f*0.5,8,4,-0.6-f*0.05,0,7);cx.fill();
-  cx.beginPath();cx.ellipse(17,-16-f*0.5,8,4,0.6+f*0.05,0,7);cx.fill();
-  // bottom bun
-  cx.fillStyle='#d9892f';cx.beginPath();cx.ellipse(0,-2,15,4.5,0,0,7);cx.fill();
-  // patty
-  cx.fillStyle='#6b3a1e';cx.beginPath();cx.ellipse(0,-7,16,4,0,0,7);cx.fill();
-  // melting cheese
-  cx.fillStyle='#ffc21a';cx.beginPath();cx.moveTo(-17,-10);cx.lineTo(17,-10);cx.lineTo(15,-6);cx.quadraticCurveTo(12,-1,10,-6);cx.lineTo(2,-7);cx.quadraticCurveTo(-1,0,-4,-7);cx.lineTo(-10,-7);cx.quadraticCurveTo(-13,-3,-15,-7);cx.closePath();cx.fill();
-  // top bun
-  cx.fillStyle='#e59a3a';cx.beginPath();cx.moveTo(-16,-10);cx.quadraticCurveTo(-16,-28,0,-28);cx.quadraticCurveTo(16,-28,16,-10);cx.closePath();cx.fill();
-  cx.fillStyle='#f6bb63';cx.beginPath();cx.ellipse(-5,-22,6,3,-0.4,0,7);cx.fill();
-  cx.fillStyle='#fff3d6';for(const[sx,sy]of[[-8,-17],[0,-24],[6,-19],[10,-14],[-2,-15]]){cx.beginPath();cx.ellipse(sx,sy,1.6,0.9,0.4,0,7);cx.fill()}
-  // face
-  cx.fillStyle='#2a1608';cx.beginPath();cx.arc(4,-15,1.8,0,7);cx.arc(10,-15,1.8,0,7);cx.fill();
-  cx.strokeStyle='#2a1608';cx.lineWidth=1.4;cx.lineCap='round';cx.beginPath();cx.arc(7,-13,2.6,0.3,Math.PI-0.3);cx.stroke();
+  const fr=Math.sin(b.ph)>0?BUN[1]:BUN[0];
+  if(fr.i.complete&&fr.i.naturalWidth)cx.drawImage(fr.i,-fr.ax,-14-fr.ay,fr.w,fr.h);
   cx.restore();
 }
 function tender(x,y,w,c1,c2,c3,bite,seed){// bun top, flat + thick outline
