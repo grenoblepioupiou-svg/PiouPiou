@@ -389,7 +389,7 @@ function step(k){
     if(Math.abs(P.x-n.x)<22&&Math.abs(P.y-18-n.y)<24){n.got=1;taken++;bank++;combo++;comboT=70;gauge++;
       const bonus=combo>=3?combo:0;score+=bonus;
       tone(660+Math.min(combo,12)*70,0.09,'triangle',0.1);buzz(8);
-      puff(n.x,n.y,6,'#f2c230');pop(n.x,n.y-10,bonus?'+1  combo x'+combo:'+1',bonus?'#ffe27a':'#fff7e8');
+      puff(n.x,n.y,6,'#f2c230');pop(n.x,n.y-10,bonus?'+1  MIAM MIAM x'+combo:'+1',bonus?'#ffe27a':'#fff7e8');
       if(gauge>=GMAX){gauge=0;fills++;flash=1;buzz([20,30,40]);
         if(fills%3==0){P.jet=170;say('SPICY TRIP !','#f2c230');tone(220,0.7,'sawtooth',0.08,880)}
         else{P.vy=-22;say('FRITES TROP FRAÎCHES !','#ffe27a');tone(330,0.5,'square',0.07,1320)}
@@ -658,7 +658,7 @@ function draw(){
     cx.strokeStyle=OL;cx.lineWidth=3;cx.beginPath();cx.roundRect(gx,gy,gw,24,12);cx.stroke();
     if(imgWings.complete&&imgWings.naturalWidth){const iw=34,ih=iw*imgWings.naturalHeight/imgWings.naturalWidth;cx.drawImage(imgWings,gx-iw*0.55,gy+12-ih/2,iw,ih)}
     cx.font="800 11px Unbounded,system-ui,sans-serif";cx.textAlign='center';cx.lineWidth=3.5;const gt=gauge+' / '+GMAX+(fills%3==2?'  TURBO':'');cx.strokeText(gt,gx+gw/2+6,gy+16.5);cx.fillStyle='#fff';cx.fillText(gt,gx+gw/2+6,gy+16.5);
-    if(combo>=3&&comboT>0){cx.textAlign='left';cx.font="800 15px Unbounded,system-ui,sans-serif";cx.strokeStyle=OL;cx.lineWidth=4;cx.strokeText('COMBO x'+combo,14,64);cx.fillStyle='#f0b35a';cx.fillText('COMBO x'+combo,14,64)}
+    if(combo>=3&&comboT>0){cx.textAlign='left';cx.font="800 15px Unbounded,system-ui,sans-serif";cx.strokeStyle=OL;cx.lineWidth=4;cx.strokeText('MIAM MIAM x'+combo,14,64);cx.fillStyle='#f0b35a';cx.fillText('MIAM MIAM x'+combo,14,64)}
     for(const t of texts){cx.globalAlpha=Math.min(1,t.l/20);cx.font="700 14px 'Space Mono',monospace";cx.textAlign='center';cx.strokeStyle=OL;cx.lineWidth=3.5;cx.strokeText(t.t,t.x,t.y-cam);cx.fillStyle=t.c;cx.fillText(t.t,t.x,t.y-cam)}
     cx.globalAlpha=1;
     if(banner){const a=Math.min(1,banner.l/15),sc=1+Math.max(0,(banner.l-55)/15)*0.4;cx.save();cx.globalAlpha=a;cx.translate(W/2,H*0.3);cx.scale(sc,sc);cx.font="900 23px Unbounded,system-ui,sans-serif";cx.textAlign='center';cx.lineJoin='round';cx.lineWidth=7;cx.strokeStyle=OL;cx.strokeText(banner.t,0,0);cx.fillStyle=banner.c;cx.fillText(banner.t,0,0);cx.restore()}
