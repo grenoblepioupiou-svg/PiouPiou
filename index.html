@@ -1273,7 +1273,8 @@ function qEnd(won,s,i){const L=LVX(i);qAdd('n',taken);qAdd('b',stomps);qAdd('m',
   setTimeout(checkAch,1200)}
 function qReady(){qDay();const tq=todayQ();return tq.some((q,j)=>(QD.c[q.k]||0)>=q.v&&!QD.got[j])||(QD.got.every(x=>x)&&!QD.all)}
 function qBadge(){const b=map.querySelector('#mque');if(b)b.classList.toggle('dot',qReady())}
-function showQuests(){qDay();const tq=todayQ();let h='<p class="qh">Quêtes du jour <small>nouvelles quêtes demain</small></p>';
+const nextIn=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),t=Math.max(0,Math.ceil((m-n)/60000));return 'Next : '+Math.floor(t/60)+' h '+String(t%60).padStart(2,'0')+' min'};let qTick=0;
+function showQuests(){clearInterval(qTick);qTick=setInterval(()=>{const e=pop_.querySelector('.qnx');if(!e||pop_.hidden){clearInterval(qTick);return}if(QD.d!=dayKey()){showQuests();return}e.textContent=nextIn()},20000);qDay();const tq=todayQ();let h='<p class="qh">Quêtes du jour <small class="qnx">'+nextIn()+'</small></p>';
   tq.forEach((q,j)=>{const c=Math.min(q.v,QD.c[q.k]||0),ok=c>=q.v;h+='<div class="qq'+(QD.got[j]?' got':'')+'"><div class="qt"><b>'+q.t+'</b><span>'+(q.k=='m'?c+' / '+q.v+' M!':c+' / '+q.v)+'</span></div><span class="xpb"><i style="width:'+Math.round(c/q.v*100)+'%"></i></span><div class="qr"><span>🎁 '+QLBL[j]+'</span>'+(QD.got[j]?'<em>✓ Reçu</em>':ok?'<button type="button" data-q="'+j+'">Récupérer</button>':'')+'</div></div>'});
   const all=QD.got.every(x=>x);h+='<div class="qq big'+(QD.all?' got':'')+'"><div class="qt"><b>Coffre du jour : finis les 3 quêtes</b></div><div class="qr"><span>🎁 1 carte + 2 lancers de dé</span>'+(QD.all?'<em>✓ Reçu</em>':all?'<button type="button" data-q="all">Ouvrir</button>':'')+'</div></div>';
   h+='<p class="qh">Succès <small>'+ACH.filter(a=>AST.got[a.id]).length+' / '+ACH.length+'</small></p><div class="achs">';
