@@ -233,7 +233,34 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #mpi .nd .ns{bottom:-14px;font-size:15px;text-shadow:none;letter-spacing:0}
 #mpi .nd .ns i{font-style:normal;color:#fff;-webkit-text-stroke:1.3px #141010}
 #mpi .nd .ns i.on{color:#ffd84a;text-shadow:0 0 6px rgba(255,216,74,.95)}
-.fly{position:absolute;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}</style>
+.fly{position:absolute;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+#board{gap:8px;padding-top:22px}
+#board .bhd{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px;width:100%;max-width:330px}
+#board .bhd h3{font-size:min(24px,6.6vw);white-space:nowrap;margin:0;line-height:1}
+#board .btr{font:800 13px var(--disp);text-transform:uppercase;letter-spacing:.04em}
+#board .xp{flex-direction:column;align-items:stretch;gap:4px;max-width:330px;margin-bottom:6px}
+#board .xpl{display:flex;justify-content:space-between;align-items:baseline}
+#board .xpl b{font:900 12px var(--disp)}#board .xpl span{font:700 11px var(--mono)}
+#board .xpb{flex:none;height:9px;border-width:2.5px;border-radius:6px}
+#board .garl{width:min(100%,330px);padding:0 10px}
+#board .bg{width:min(100%,330px);border-radius:18px}
+#board .dz{width:100%;max-width:330px;margin-top:6px}
+#board .dt{display:flex;flex-direction:column;gap:3px;text-align:left}
+#board .dt b{font:800 14px/1.2 var(--mono);text-transform:none}
+#board .dt small{font:400 10.5px/1.3 var(--mono)}
+#board .bm{min-height:0;margin:0}#board .bm:empty{display:none}
+#board .brl{margin-top:auto;padding:18px 0 10px;display:flex;flex-direction:column;gap:8px;text-align:center;font:400 12px var(--mono)}
+#board .brl p{margin:0}
+
+#board .dz{display:flex;align-items:center;gap:10px}
+#board .dz .dt{flex:1;min-width:0}
+#board #roll{flex:none;min-height:50px;padding:0 14px;background:var(--red);color:#fff;font-size:15px}
+#board #roll[disabled]{background:#ddd5d3;color:#8a7a78}
+#board .bbt{display:flex;justify-content:space-between;width:100%;max-width:330px;padding-bottom:6px}
+#board #bx{min-height:0;height:34px;width:56px;padding:0;border:0;border-radius:18px;background:var(--ink);display:grid;place-items:center;opacity:.85}
+#board .brl{margin-top:14px;padding:12px 0}
+#board .bg{width:330px}
+</style>
 </head>
 <body>
 <header><h1><img src="logo-w.png" alt="Piou! Piou!" id="lg"></h1><span class="hr"><button id="snd" type="button" aria-pressed="true">Son:oui</button><span id="best">Record<br>0 M!</span></span></header>
@@ -1258,11 +1285,12 @@ const bo=mk('div','board','ov');bo.hidden=true;frame.append(bo);
 let rolling=false;
 function cellXY(i){const r=Math.floor((i-1)/5),c=(i-1)%5,cc=r%2?4-c:c;return{c:cc,r:5-r}}
 function bonLbl(b){return b.p?'+'+b.p+' P!':b.c?'carte':b.x?'+'+b.x+' XP':''}
+function fitBoard(){const g=bo.querySelector('.bg'),dz=bo.querySelector('.dz');if(!g)return;g.style.width='';const top=g.getBoundingClientRect().top-bo.getBoundingClientRect().top+bo.scrollTop,need=dz.offsetHeight+30,w=Math.max(220,Math.min(330,bo.clientWidth-24,(bo.clientHeight-top-need)*5/6));g.style.width=w+'px';bo.querySelector('.garl').style.width=w+'px'}
 function showBoard(msg){pop_.hidden=true;bo.hidden=false;const L=xpLvl(bd.xp);
-  let h='<div class="snowfx" aria-hidden="true"></div><div class="mh"><h3>Parcours de Noël</h3><span>Tour '+bd.tour+'</span></div><div class="xp"><b>Piou Niv. '+L.n+'</b><span class="xpb"><i style="width:'+Math.round(L.cur/L.need*100)+'%"></i></span><span>'+L.cur+' / '+L.need+' XP</span></div><div class="garl" aria-hidden="true">'+Array.from({length:11},(_,i)=>'<i style="background:'+['#de5947','#f2c230','#7fcca9'][i%3]+'"></i>').join('')+'</div><div class="bg"><svg class="bsv" viewBox="0 0 500 600" aria-hidden="true"></svg>';
+  let h='<div class="snowfx" aria-hidden="true"></div><div class="bhd"><h3>Parcours de Noël</h3><span class="btr">Tour '+bd.tour+'</span></div><div class="xp"><div class="xpl"><b>Niveau '+L.n+'</b><span>'+L.cur+' / '+L.need+' XP</span></div><span class="xpb"><i style="width:'+Math.round(L.cur/L.need*100)+'%"></i></span></div><div class="garl" aria-hidden="true">'+Array.from({length:11},(_,i)=>'<i style="background:'+['#de5947','#f2c230','#7fcca9'][i%3]+'"></i>').join('')+'</div><div class="bg"><svg class="bsv" viewBox="0 0 500 600" aria-hidden="true"></svg>';
   for(let i=1;i<=BN;i++){const{c,r}=cellXY(i),b=BON[i];let cls='cell'+((c+r)%2?' alt':'');if(LAD[i])cls+=' lad';if(SNK[i])cls+=' snk';if(i==BN)cls+=' end';
     h+=`<div class="${cls}" style="grid-column:${c+1};grid-row:${r+1}"><span class="cn">${i==BN?'ARRIVÉE':i}</span>${i==BN?'<svg class="gstar" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#f2c230" stroke="#141010" stroke-width="2" stroke-linejoin="round"/></svg>':''}${b?'<span class="cb">'+bonLbl(b)+'</span>':''}</div>`}
-  h+='<div class="pawn" id="pawn"></div></div><div class="dz"><div class="die" id="die">'+dieFace(1)+'</div><div class="dt"><b>'+bd.rolls+'</b> lancer'+(bd.rolls>1?'s':'')+' de dé<br><small>Gagne des dés dans les cadeaux de fin de niveau</small></div></div><p class="bm" id="bm">'+(msg||'Échelles : tu montes. Serpents : tu redescends. Chaque case = +10 XP !')+'</p><div class="pbt"><button type="button" id="roll"'+(bd.rolls?'':' disabled')+'>Lancer le dé</button><button type="button" id="bx">Retour</button>'+(DEMO?'<button type="button" id="dr">Démo : +3 lancers</button>':'')+'</div>';
+  h+='<div class="pawn" id="pawn"></div></div><div class="dz"><div class="die" id="die">'+dieFace(1)+'</div><div class="dt"><b>'+(bd.rolls?'Dés à lancer\u00a0:\u00a0'+bd.rolls:'Plus aucun dé')+'</b><small id="bm">'+(msg||(bd.rolls?'Avance sur le parcours\u00a0!':'Gagne des dés dans les cadeaux de fin de niveau'))+'</small></div><button type="button" id="roll"'+(bd.rolls?'':' disabled')+'>Lancer</button></div><div class="brl"><p><b>Échelle</b> : tu montes</p><p><b>Serpent</b> : tu redescends</p><p><b>Chaque case</b> : +10 XP</p></div><div class="bbt"><button type="button" id="bx" aria-label="Retour"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+(DEMO?'<button type="button" id="dr">Démo : +3 lancers</button>':'')+'</div>';
   bo.innerHTML=h;
   const svg=bo.querySelector('.bsv'),cen=i=>{const{c,r}=cellXY(i);return[c*100+50,r*100+50]};let s='';
   for(const a in LAD){const[x1,y1]=cen(+a),[x2,y2]=cen(LAD[a]),dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*13,ny=dx/l*13;const rail=(sx,sy,ex,ey)=>`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#141010" stroke-width="14"/><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#fff" stroke-width="8"/><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#de5947" stroke-width="8" stroke-dasharray="9 9"/>`;
@@ -1273,7 +1301,7 @@ function showBoard(msg){pop_.hidden=true;bo.hidden=false;const L=xpLvl(bd.xp);
   for(const a in SNK){const[x1,y1]=cen(+a),[x2,y2]=cen(SNK[a]),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;const d=`M${x1} ${y1} C${mx+dy*.35} ${my-dx*.35} ${mx-dy*.35} ${my+dx*.35} ${x2} ${y2}`;
     s+=`<path d="${d}" fill="none" stroke="#141010" stroke-width="17" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#7fcca9" stroke-width="11" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="13" fill="#7fcca9" stroke="#141010" stroke-width="4"/><circle cx="${x1-4}" cy="${y1-3}" r="2.5" fill="#141010"/><circle cx="${x1+4}" cy="${y1-3}" r="2.5" fill="#141010"/><path d="M${x1-13} ${y1-9} L${x1+2} ${y1-34} L${x1+12} ${y1-9} Z" fill="#de5947" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"/><rect x="${x1-15}" y="${y1-13}" width="30" height="8" rx="4" fill="#fff" stroke="#141010" stroke-width="3"/><circle cx="${x1+2}" cy="${y1-35}" r="5" fill="#fff" stroke="#141010" stroke-width="3"/>`}
   svg.innerHTML=s;placePawn(bd.pos,false);
-  bo.querySelector('#roll').onclick=roll;bo.querySelector('#bx').onclick=()=>{bo.hidden=true;if(map.hidden&&ui.hidden&&lvO.hidden)showMap()};
+  fitBoard();bo.querySelector('#roll').onclick=roll;bo.querySelector('#bx').onclick=()=>{bo.hidden=true;if(map.hidden&&ui.hidden&&lvO.hidden)showMap()};
   if(DEMO)bo.querySelector('#dr').onclick=()=>{bd.rolls+=3;saveBd();showBoard()}}
 function placePawn(i,anim){const p=bo.querySelector('#pawn');if(!p)return;const{c,r}=cellXY(i);p.style.transition=anim?'left .22s ease,top .22s ease':'none';p.style.left=(c*20+10)+'%';p.style.top=(r*100/6+100/12)+'%'}
 function dieFace(n){const D={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]}[n];let h='';for(let k=1;k<=9;k++)h+='<i'+(D.includes(k)?' class="on"':'')+'></i>';return h}
