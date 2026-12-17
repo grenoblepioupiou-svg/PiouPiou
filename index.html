@@ -178,7 +178,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 .nd.lock{background:#ddd5d3;cursor:default}.nd.sec{background:linear-gradient(135deg,#ffe27a,#f0b35a);box-shadow:0 0 14px #ffd84a}.nd.sec.lock{background:#e8dcae;box-shadow:none}.gate{position:absolute;left:32%;transform:translate(-50%,-50%);background:#141010;color:#ffd84a;border-radius:14px;padding:6px 14px;text-align:center;font:800 11px var(--disp);text-transform:uppercase;white-space:nowrap;z-index:2;display:flex;flex-direction:column;gap:2px}.gate span{color:#fff;font-size:10px}.mav{position:absolute;width:54px;height:54px;margin-left:-27px;z-index:3;pointer-events:none;transition:left 1.1s ease-in-out,top 1.1s ease-in-out;animation:hop .9s ease-in-out infinite}.mav canvas{width:54px;height:54px}.mav.walk{animation:hop .25s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-7px)}}.nd.boss{width:78px;height:78px;margin:-39px 0 0 -39px;font-size:14px}
 .nd .ns{position:absolute;bottom:-17px;font-size:13px;color:var(--ink);-webkit-text-stroke:0;letter-spacing:1px;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
 @keyframes nd{50%{transform:scale(1.08)}}
-.mb{display:flex;gap:6px}#mdef{width:100%;max-width:330px;flex:none;min-height:0;padding:7px 10px;margin:0 0 8px;background:#f2c230;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}#mdef small{font:600 10px var(--mono,monospace);text-transform:none}#mdef.ok{background:#7fcca9}.mb button{min-height:42px;padding:4px 10px;font-size:11px}
+.mb{display:flex;gap:6px}.mb button{padding:4px 8px}.mtop{display:flex;gap:6px;width:100%;max-width:330px;flex:none;margin:0 0 8px}.mtop #mdef{margin:0}#mrou{min-height:0;padding:7px 8px;background:#de5947;color:#fff;font-size:13px;display:flex;flex-direction:column;align-items:center;line-height:1.15}#mrou small{font:600 10px var(--mono);text-transform:none}#mrou.ok{background:#ddd5d3;color:var(--ink)}#mque{position:relative}#mque.dot::after{content:'!';position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:900 12px/20px var(--disp);border:2px solid var(--ink)}#toast[hidden]{display:none}#toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:#141010;color:#fff;border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;width:max-content;max-width:300px;pointer-events:none;border:3px solid #f2c230}#toast b{color:#f2c230;font:900 13px var(--disp);text-transform:uppercase}#toast span{font-size:12px}#toast small{font-size:11px;opacity:.85}#toast.in{animation:tin 2.6s ease both}@keyframes tin{0%{opacity:0;transform:translate(-50%,-20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}.qh{width:100%;display:flex;justify-content:space-between;align-items:baseline;font:900 14px var(--disp);text-transform:uppercase;color:var(--ink);margin-top:4px}.qh small{font:600 10px var(--mono);text-transform:none}.qq{width:100%;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;color:var(--ink);text-align:left}.qq.got{opacity:.55}.qq.big{background:#fff4cf}.qt{display:flex;justify-content:space-between;gap:8px;font-size:12px}.qt span{font-weight:700;white-space:nowrap}.qr{display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:6px}.qr button{min-height:30px;padding:2px 10px;font-size:11px;background:#7fcca9}.qr em{font-style:normal;font-weight:700;color:#3a8a63}.achs{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}.ach{display:flex;gap:6px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:5px 6px;color:var(--ink);text-align:left;opacity:.6}.ach.got{opacity:1;background:#fff4cf}.ach b{display:block;font-size:11px;line-height:1.1}.ach small{display:block;font-size:9.5px;line-height:1.15}.ai{font-size:18px}.whl{position:relative;width:220px;height:220px}.whl canvas{width:220px;height:220px}.wpt{position:absolute;left:50%;top:-8px;margin-left:-13px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #141010;z-index:2}.wr{color:var(--ink);text-align:center}#mdef{flex:1;min-height:0;padding:7px 10px;margin:0 0 8px;background:#f2c230;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}#mdef small{font:600 10px var(--mono,monospace);text-transform:none}#mdef.ok{background:#7fcca9}.mb button{min-height:42px;padding:4px 7px;font-size:10.5px}
 .demo{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.demo button{min-height:34px;font-size:9px;padding:2px 8px;border-width:2px;background:#ffe9a8}
 #board{background:linear-gradient(#a9c8ec,#e6f0fb);gap:6px;padding-top:10px}
 #board>*{position:relative;z-index:1}#board>.snowfx{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle,#fff 1.6px,transparent 2.2px) 0 0/34px 37px,radial-gradient(circle,#fff 1px,transparent 1.6px) 11px 17px/23px 29px;animation:snow 9s linear infinite;opacity:.9}
@@ -387,7 +387,7 @@ function reset(){
   P={x:W/2,y:H-80,vx:0,vy:-11,face:1,squash:0,jet:0};
   plats=[];birds=[];parts=[];cam=0;top=H-80;score=0;shake=0;
   nugs=[];texts=[];gauge=0;fills=0;combo=0;comboT=0;taken=0;statTaken=0;flash=0;banner=null;bq=[];nextMile=100;beatRec=false;startBest=best;revived=false;ange=null;angeT=1800+Math.random()*1800;
-  gifts=[];pows=[];guns=[];shots=[];balls=[];boss=null;P.mag=0;P.shield=false;P.prout=0;P.tramp=false;P.trB=0;P.dia=0;lt=0;stomps=0;gTaken=0;cMax=0;runCards=[];P.gun=false;P.fire=0;P.inv=0;if(lvl)startBest=0;
+  gifts=[];pows=[];guns=[];shots=[];balls=[];boss=null;P.mag=0;P.shield=false;P.prout=0;P.tramp=false;P.trB=0;P.dia=0;lt=0;stomps=0;gTaken=0;cMax=0;runCards=[];P.gun=false;P.fire=0;P.inv=0;if(lvl)startBest=0;hitRun=0;
   plats.push({x:W/2-40,y:H-40,w:80,t:'n',vx:0});
   lastY=H-40;
   gen();
@@ -486,7 +486,7 @@ function step(k){
     if(Math.abs(dx)<24&&dy>-30&&dy<8){
       if(P.prout>0||P.dia>0||P.mag>0){const pr=P.prout>0||P.dia>0;b.dead=1;stomps++;score+=25;puff(b.x,b.y,14,pr?'#c8e67a':'#ff8a7a');pop(b.x,b.y-20,pr?'PROUT KO ! +25':'ASPIRÉ ! +25',pr?'#c8e67a':'#ff8a7a');tone(pr?150:880,0.15,'square',0.06,pr?60:220)}
       else if(P.jet>0||P.vy>0&&dy<-6){b.dead=1;stomps++;P.vy=-13;score+=25;puff(b.x,b.y,10,'#ffe27a')}
-      else if(state=='play'&&!(P.inv>0)){if(P.shield){P.shield=false;P.inv=70;b.dead=1;P.vy=-12;puff(b.x,b.y,14,'#bfe3ff');say('BOUCLIER !','#bfe3ff');sfx('bonk')}else{state='fall';P.vy=2;P.vx=0;shake=10;sfx('bonk')}}
+      else if(state=='play'&&!(P.inv>0)){hitRun=1;if(P.shield){P.shield=false;P.inv=70;b.dead=1;P.vy=-12;puff(b.x,b.y,14,'#bfe3ff');say('BOUCLIER !','#bfe3ff');sfx('bonk')}else{state='fall';P.vy=2;P.vx=0;shake=10;sfx('bonk')}}
     }
   }
   for(const q of parts){q.x+=q.vx*k;q.y+=q.vy*k;q.vy+=0.1*k;q.l-=k}
@@ -920,7 +920,7 @@ function popup(title,html,btns){pop_.innerHTML='<div class="box"><h3></h3><div c
   const bt=pop_.querySelector('.pbt');for(const[l,c,f]of btns){const b=mk('button');b.type='button';b.textContent=l;if(c)b.style.background=c;b.onclick=()=>{pop_.hidden=true;f&&f()};bt.append(b)}
   pop_.hidden=false;bt.querySelector('button')?.focus()}
 // carte des niveaux
-const map=mk('div','map','ov');map.hidden=true;map.innerHTML='<div class="mh"><h3>Aventure · Noël</h3><span id="mst"></span></div><button type="button" id="mdef"></button><div id="mp"><svg id="mpl" aria-hidden="true"></svg><div id="mpi"></div></div><div class="mb"><button type="button" id="mbrd">Parcours</button><button type="button" id="mcol">Cartes</button><button type="button" id="mday">Cadeau</button></div><button type="button" id="mpx">Retour</button>'+(DEMO?'<div class="demo"><button type="button" id="dall">Démo : tout débloquer</button><button type="button" id="dnext">Démo : jour suivant</button><button type="button" id="dinv">Démo : +3 bonus</button></div>':'');frame.append(map);
+const map=mk('div','map','ov');map.hidden=true;map.innerHTML='<div class="mh"><h3>Aventure · Noël</h3><span id="mst"></span></div><div class="mtop"><button type="button" id="mdef"></button><button type="button" id="mrou">Roue<small>de la chance</small></button></div><div id="mp"><svg id="mpl" aria-hidden="true"></svg><div id="mpi"></div></div><div class="mb"><button type="button" id="mbrd">Parcours</button><button type="button" id="mcol">Cartes</button><button type="button" id="mque">Quêtes</button><button type="button" id="mday">Cadeau</button></div><button type="button" id="mpx">Retour</button>'+(DEMO?'<div class="demo"><button type="button" id="dall">Démo : tout débloquer</button><button type="button" id="dnext">Démo : jour suivant</button><button type="button" id="dinv">Démo : +3 bonus</button></div>':'');frame.append(map);
 const NODE_H=96;let mapAt=-1;
 function showMap(){pop_.hidden=true;lvO.hidden=true;map.hidden=false;const inner=map.querySelector('#mpi'),svg=map.querySelector('#mpl');inner.innerHTML='';
   const n=LV.length,H2=n*NODE_H+60;inner.style.height=H2+'px';svg.setAttribute('viewBox','0 0 300 '+H2);svg.style.height=H2+'px';let pts='';
@@ -929,7 +929,7 @@ function showMap(){pop_.hidden=true;lvO.hidden=true;map.hidden=false;const inner
     b.style.left=(x/300*100)+'%';b.style.top=y+'px';b.innerHTML=(op?'<span class="nn">'+(L.g=='boss'?'BOSS':L.sec?'S'+(i-NMAIN+1):(i+1))+'</span>':'<svg viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#8a7a78"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#8a7a78" stroke-width="2.6"/></svg>')+'<span class="ns">'+(op?'★'.repeat(s)+'☆'.repeat(3-s):'')+'</span>';
     b.setAttribute('aria-label','Niveau '+(i+1)+(op?', '+s+' étoile'+(s>1?'s':''):', verrouillé'));if(op)b.onclick=()=>lvIntro(i);else b.disabled=true;inner.append(b)});
   svg.innerHTML=`<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="#141010" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/>`;
-  map.querySelector('#mst').textContent='★ '+tot+' / '+n*3;{const dd=defiDone==dayKey(),bt=map.querySelector('#mdef');bt.innerHTML=dd?'Défi du jour réussi ✓ <small>nouveau défi demain</small>':'⚡ Défi du jour <small>'+goalLbl(defiLv())+'</small>';bt.classList.toggle('ok',dd)}
+  map.querySelector('#mst').textContent='★ '+tot+' / '+n*3;{const dd=defiDone==dayKey(),bt=map.querySelector('#mdef');bt.innerHTML=dd?'Défi du jour réussi ✓ <small>nouveau défi demain</small>':'⚡ Défi du jour <small>'+goalLbl(defiLv())+'</small>';bt.classList.toggle('ok',dd);const ru=map.querySelector('#mrou');ru.classList.toggle('ok',roueDay==dayKey());qBadge()}
   {let own=0;COLLS.forEach((C,k)=>own+=collOwn(k));map.querySelector('#mcol').textContent='Cartes '+own+'/'+CARDS.length}
   let ci=LV.findIndex((L,i)=>isOpen(i)&&!lvStars[i]);if(ci<0){ci=0;LV.forEach((L,i)=>{if(isOpen(i))ci=i})}
   {const av=mk('div',null,'mav'),c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),o=cx;cx=g;g.setTransform(1.1,0,0,1.1,48,84);hero(0,0,0,1,0,false,skin);cx=o;av.append(c);
@@ -937,7 +937,7 @@ function showMap(){pop_.hidden=true;lvO.hidden=true;map.hidden=false;const inner
    if(from!=ci){const[x1,y1]=xy(ci);setTimeout(()=>{av.classList.add('walk');av.style.left=x1+'%';av.style.top=y1+'px';tone(660,0.08,'triangle',0.06);setTimeout(()=>tone(880,0.1,'triangle',0.06),500)},500);setTimeout(()=>av.classList.remove('walk'),1700)}mapAt=ci}
   const mp=map.querySelector('#mp');requestAnimationFrame(()=>{mp.scrollTop=H2-50-(ci<0?n-1:ci)*NODE_H-mp.clientHeight/2})}
 map.querySelector('#mpx').onclick=()=>{map.hidden=true;toMenu()};
-map.querySelector('#mcol').onclick=()=>showCol();map.querySelector('#mdef').onclick=()=>lvIntro(DEFI_I);map.querySelector('#mbrd').onclick=()=>showBoard();map.querySelector('#mday').onclick=()=>showDaily();
+map.querySelector('#mcol').onclick=()=>showCol();map.querySelector('#mdef').onclick=()=>lvIntro(DEFI_I);map.querySelector('#mrou').onclick=()=>showWheel();map.querySelector('#mque').onclick=()=>showQuests();map.querySelector('#mbrd').onclick=()=>showBoard();map.querySelector('#mday').onclick=()=>showDaily();
 if(DEMO){map.querySelector('#dall').onclick=()=>{demoAll=true;showMap()};map.querySelector('#dnext').onclick=()=>{dayOff++;showDaily()};map.querySelector('#dinv').onclick=()=>{for(const k in inv)inv[k]=Math.min(9,inv[k]+3);saveInv();popup('Réserve remplie','<p>+3 aimants, boucliers, prouts, barres de sécurité et diarrhées. Lance un niveau : ils sont à gauche !</p>',[['OK']])}}
 // collection
 function showCol(){let h='<p>Complète une collection de 6 cartes pour débloquer son bonus. Les cartes se trouvent dans les cadeaux des niveaux, du Parcours et de la connexion du jour.</p>';
@@ -955,12 +955,12 @@ function startLevel(i){if(!tutoDone){tutoDone=true;try{localStorage.setItem('pio
   lvl=LVX(i);lvlI=i;lvO.hidden=true;map.hidden=true;start();say(lvl.g=='boss'?(lvl.sec?'BOSS SECRET !':'BOSS DE NOËL !'):lvName(i).toUpperCase(),lvl.sec||i==DEFI_I?'#f2c230':'#bfe3ff')}
 function lvEnd(won){invEl.hidden=true;const i=lvlI,L=lvl;try{localStorage.setItem('pioupiouPepites',bank)}catch(e){}
   const cl=runCards.length?'<div class="cds sm"></div>':'';
-  if(won){const[m,a,b]=L.st,v=m=='p'?taken:lt/60;let s=1;if(m=='p'?v>=a:v<=a)s=2;if(m=='p'?v>=b:v<=b)s=3;
+  if(won){const[m,a,b]=L.st,v=m=='p'?taken:lt/60;let s=1;if(m=='p'?v>=a:v<=a)s=2;if(m=='p'?v>=b:v<=b)s=3;qEnd(1,s,i);
     const dz=i==DEFI_I,first=dz?defiDone!=dayKey():!lvStars[i];if(dz){if(first){defiDone=dayKey();try{localStorage.setItem('pioupiouDefi',defiDone)}catch(e){}}}else if(s>(lvStars[i]||0)){lvStars[i]=s;saveStars()}
     let bonus='';bonus+='<div class="gift"><div class="gk">'+['','Petit cadeau','Cadeau moyen','Gros cadeau !'][s]+' '+'★'.repeat(s)+'</div><button type="button" class="gb" aria-label="Ouvrir le cadeau"></button><p class="gr">'+(s>1?'Tape '+s+' fois sur le cadeau !':'Tape sur le cadeau !')+'</p></div>';if(first&&dz){bd.rolls+=2;saveBd();const ks=['aim','bou','pro','sol','dia'],k=ks[Math.floor(Math.random()*5)];if(inv[k]<9)inv[k]++;saveInv();bank+=50;try{localStorage.setItem('pioupiouPepites',bank)}catch(e){};const ci=giveCard();runCards.push(ci);bonus+='<p class="pb">Défi du jour réussi : 2 lancers de dé, 1 bonus, 1 carte et 50 P! !</p>'}else if(first){const ci=giveCard(L.g=='boss'?BOSS_CARD:null);runCards.push(ci);bonus+='<p class="pb">Premier succès : 1 carte offerte !</p>'}
     lvScreen(L.g=='boss'?(L.sec?'Le Givré Doré a fondu !':'Le Grand Givré a fondu !'):'Partie gagnée !',starsH(s,true)+'<p class="goal">'+['','Ouf, de justesse !','Bien joué !','Trop fort !'][s]+'</p><p>'+(m=='p'?taken+' Sexy Pépites':'en '+Math.round(v)+' s')+' · '+score+' M!</p>'+bonus+(runCards.length?'<div class="cds sm"></div>':'')+'<div class="lvlb"><b>'+(i==DEFI_I?'Classement du jour':'Classement du niveau')+'</b><div class="lvp"></div><ol></ol></div>',
       (i!=DEFI_I&&i+1<LV.length&&isOpen(i+1)?[['Niveau suivant','#de5947',()=>startLevel(i+1)]]:[]).concat([['Continuer (Le Parcours)','#f0b35a',()=>{lvO.hidden=true;showBoard()}],['Quitter',null,showMap]]));lvRank(i,s,taken,Math.round(v*10));giftOpen(s)}
-  else lvScreen('Raté !','<p class="goal">'+goalLbl(L)+'</p><p>'+goalProg()+'</p><p>Sexy Pépites : +'+taken+' P!</p>'+cl,[['Réessayer','#de5947',()=>startLevel(i)],['Quitter',null,showMap]]);
+  else qEnd(0,0,i),lvScreen('Raté !','<p class="goal">'+goalLbl(L)+'</p><p>'+goalProg()+'</p><p>Sexy Pépites : +'+taken+' P!</p>'+cl,[['Réessayer','#de5947',()=>startLevel(i)],['Quitter',null,showMap]]);
   const box=lvO.querySelector('.cds');if(box)runCards.forEach(c=>box.append(cardCanvas(c)));
   if(lvO.querySelector('.pbt button'))setTimeout(()=>checkDeck(),400)}
 function showTuto(done){let step=0;const T=[
@@ -1025,7 +1025,7 @@ function lvStep(k){
     shots=shots.filter(s=>!s.hit&&s.y>cam-60);
     for(const b of balls){b.x+=b.vx*k;b.y+=b.vy*k;b.vy+=0.045*k;
       if(state=='play'&&(P.prout>0||P.dia>0)&&Math.hypot(P.x-b.x,P.y-18-b.y)<24){b.hit=1;puff(b.x,b.y,10,'#c8e67a')}
-      else if(state=='play'&&!(P.inv>0)&&Math.hypot(P.x-b.x,P.y-18-b.y)<21){b.hit=1;puff(b.x,b.y,10,'#ffffff');sfx('bonk');buzz(40);
+      else if(state=='play'&&!(P.inv>0)&&Math.hypot(P.x-b.x,P.y-18-b.y)<21){b.hit=1;hitRun=1;puff(b.x,b.y,10,'#ffffff');sfx('bonk');buzz(40);
         if(P.shield){P.shield=false;P.inv=80;say('BOUCLIER !','#bfe3ff')}else if(P.gun){P.gun=false;P.inv=80;say('ARME PERDUE !','#bfe3ff')}else{state='fall';P.vy=2;P.vx=0;shake=10}}}
     balls=balls.filter(b=>!b.hit&&b.y<cam+H+60);
     if(P.inv>0)P.inv-=k}
@@ -1047,7 +1047,7 @@ for(const t of['aim','bou','pro','sol','dia']){const b=mk('button',null,'ivb');b
   b.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();useInv(t)});invEl.append(b)}
 function showInv(){invEl.hidden=!(lvl&&(state=='play'||state=='fall'));invEl.querySelectorAll('.ivb').forEach(b=>{const t=b.dataset.t,on=(t=='aim'?P.mag>0:t=='bou'?P.shield:t=='pro'?P.prout>0:t=='sol'?P.tramp:P.dia>0);b.querySelector('span').textContent=inv[t];b.disabled=!inv[t]||on||state!='play';b.classList.toggle('on',on)})}
 function fart(){if(!sound||!ac)return;try{const t=ac.currentTime,o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(55,t+.55);l.frequency.value=28;lg.gain.value=30;l.connect(lg);lg.connect(o.frequency);f.type='lowpass';f.frequency.value=700;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);l.start(t);o.stop(t+.62);l.stop(t+.62)}catch(e){}}
-function useInv(t){if(!lvl||state!='play'||!inv[t])return;if(t=='pro'){if(P.prout>0)return;P.prout=55;P.vy=-25;P.jet=0;fart();buzz([30,20,60]);say('PROUT !','#c8e67a');pop(P.x,P.y-50,'PROUUUT','#c8e67a');for(let i=0;i<22;i++)parts.push({x:P.x+rnd(-8,8),y:P.y-6,vx:rnd(-3,3),vy:rnd(1,4),l:rnd(25,40),c:['#c8e67a','#e8f3c2','#a9c95a'][i%3],r:rnd(5,10)})}
+function useInv(t){if(!lvl||state!='play'||!inv[t])return;if(!(t=='pro'&&P.prout>0)){qAdd('u',1);if(t=='pro')qAdd('pro',1)}if(t=='pro'){if(P.prout>0)return;P.prout=55;P.vy=-25;P.jet=0;fart();buzz([30,20,60]);say('PROUT !','#c8e67a');pop(P.x,P.y-50,'PROUUUT','#c8e67a');for(let i=0;i<22;i++)parts.push({x:P.x+rnd(-8,8),y:P.y-6,vx:rnd(-3,3),vy:rnd(1,4),l:rnd(25,40),c:['#c8e67a','#e8f3c2','#a9c95a'][i%3],r:rnd(5,10)})}
   else if(t=='dia'){if(P.dia>0)return;P.dia=180;P.jet=0;fart();buzz([20,20,20,20,40]);say('DIARRHÉE !','#c98a4b')}
   else if(t=='sol'){if(P.tramp)return;P.tramp=true;say('SÉCURITÉ ACTIVÉE !','#f0b35a')}
   else if(t=='aim'){if(P.mag>0)return;P.mag=480;say('AIMANT À PÉPITES !','#ff8a7a')}else{if(P.shield)return;P.shield=true;say('BOUCLIER ACTIVÉ !','#bfe3ff')}
@@ -1176,6 +1176,63 @@ async function roll(){if(rolling||bd.rolls<1)return;rolling=true;bd.rolls--;save
   rolling=false;showBoard(msgs.join(' · '));
   if(got.length)setTimeout(()=>showCards(got,end?'Arrivée !':'Bonus du parcours'),500)}
 
+// ===== quêtes du jour, succès, roue de la chance =====
+var hitRun=0;
+const toastEl=mk('div','toast');toastEl.hidden=true;frame.append(toastEl);let toastQ=[],toastOn=false;
+function toast(h){toastQ.push(h);if(!toastOn)nextToast()}
+function nextToast(){const h=toastQ.shift();if(!h){toastOn=false;toastEl.hidden=true;return}toastOn=true;toastEl.innerHTML=h;toastEl.hidden=false;toastEl.classList.remove('in');void toastEl.offsetWidth;toastEl.classList.add('in');tone(880,0.08,'triangle',0.06);setTimeout(()=>tone(1320,0.12,'triangle',0.06),110);setTimeout(nextToast,2600)}
+const INV_N={aim:'1 aimant',bou:'1 bouclier',pro:'1 prout',sol:'1 barre de sécurité',dia:'1 diarrhée'};
+function grant(k,n){if(k=='p'){bank+=n;try{localStorage.setItem('pioupiouPepites',bank)}catch(e){};showSkin();return n+' P!'}
+  if(k=='d'){bd.rolls+=n;saveBd();return n+(n>1?' lancers':' lancer')+' de dé'}
+  if(k=='b'){const ks=n||['aim','bou','pro','sol','dia'],t=ks[Math.floor(Math.random()*ks.length)];if(inv[t]<9)inv[t]++;saveInv();return INV_N[t]}
+  if(k=='c'){const c=giveCard();setTimeout(()=>checkDeck(),300);return '1 carte : '+CARDS[c].n}}
+const QPOOL=[{k:'n',v:40,t:'Attrape 40 Sexy Pépites'},{k:'w',v:2,t:'Gagne 2 niveaux'},{k:'b',v:5,t:'Saute sur 5 cheesy buns'},{k:'u',v:2,t:'Utilise 2 bonus'},{k:'s3',v:1,t:'Gagne un niveau avec 3 étoiles'},{k:'m',v:1000,t:'Grimpe 1000 M! au total'},{k:'r',v:1,t:'Tourne la roue de la chance'},{k:'dz',v:1,t:'Réussis le défi du jour'},{k:'nh',v:1,t:'Gagne un niveau sans être touché'}];
+const QREW=[['p',25],['d',1],['b',0]],QLBL=['25 P!','1 lancer de dé','1 bonus'];
+let QD={};try{QD=JSON.parse(localStorage.getItem('pioupiouQuetes')||'{}')}catch(e){}
+let AST={};try{AST=JSON.parse(localStorage.getItem('pioupiouSucces')||'{}')}catch(e){}if(!AST.s)AST.s={};if(!AST.got)AST.got={};
+const saveQ=()=>{try{localStorage.setItem('pioupiouQuetes',JSON.stringify(QD));localStorage.setItem('pioupiouSucces',JSON.stringify(AST))}catch(e){}};
+function qDay(){if(QD.d!=dayKey())QD={d:dayKey(),c:{},got:[0,0,0],all:0};return QD}
+const todayQ=()=>{const d=dayIdx(),L=QPOOL.length;return[0,3,5].map(o=>QPOOL[((d*7+o)%L+L)%L])};
+function qAdd(k,n){qDay();const before=todayQ().map(q=>(QD.c[q.k]||0)>=q.v);QD.c[k]=(QD.c[k]||0)+n;if(k in AST.s||1)AST.s[k]=(AST.s[k]||0)+n;saveQ();
+  todayQ().forEach((q,j)=>{if(!before[j]&&(QD.c[q.k]||0)>=q.v&&!QD.got[j])toast('<b>Quête terminée !</b><span>'+q.t+'</span><small>Récupère ta récompense dans Quêtes</small>')});qBadge()}
+const ACH=[
+ {id:'w1',t:'Premier envol',d:'Gagne ton premier niveau',ok:()=>AST.s.w>=1,r:['p',20]},
+ {id:'s3',t:'Trois étoiles',d:'Gagne un niveau avec 3 étoiles',ok:()=>AST.s.s3>=1,r:['p',30]},
+ {id:'nh',t:'Intouchable',d:'Gagne un niveau sans être touché',ok:()=>AST.s.nh>=1,r:['d',1]},
+ {id:'pep',t:'Croqueur de pépites',d:'Attrape 500 Sexy Pépites en aventure',ok:()=>AST.s.n>=500,r:['p',50]},
+ {id:'pro',t:'Roi du prout',d:'Utilise 10 prouts',ok:()=>AST.s.pro>=10,r:['b',['pro','dia']]},
+ {id:'dz',t:'Fidèle au poste',d:'Réussis 5 défis du jour',ok:()=>AST.s.dz>=5,r:['p',80]},
+ {id:'col',t:'Collectionneur',d:'Complète une collection de cartes',ok:()=>collDone.some(x=>x),r:['p',60]},
+ {id:'boss',t:'Briseur de glace',d:'Bats Le Grand Givré',ok:()=>AST.s.boss>=1,r:['p',100]},
+ {id:'sec',t:'Étoile filante',d:'Ouvre le monde secret',ok:()=>mainStars()>=SEC_NEED&&(lvStars[NMAIN-1]||0)>0,r:['d',3]},
+ {id:'leg',t:'Légende de Noël',d:'Bats le boss secret',ok:()=>AST.s.boss2>=1,r:['p',300]}];
+function checkAch(){ACH.forEach(a=>{if(AST.got[a.id]||!a.ok())return;AST.got[a.id]=1;saveQ();const l=grant(a.r[0],a.r[1]);toast('<b>🏆 Succès : '+a.t+'</b><span>'+a.d+'</span><small>+ '+l+'</small>')});qBadge()}
+function qEnd(won,s,i){const L=LVX(i);qAdd('n',taken);qAdd('b',stomps);qAdd('m',score);
+  if(won){qAdd('w',1);if(s==3)qAdd('s3',1);if(!hitRun)qAdd('nh',1);if(i==DEFI_I)qAdd('dz',1);if(L.g=='boss')qAdd(L.sec?'boss2':'boss',1)}
+  setTimeout(checkAch,1200)}
+function qReady(){qDay();const tq=todayQ();return tq.some((q,j)=>(QD.c[q.k]||0)>=q.v&&!QD.got[j])||(QD.got.every(x=>x)&&!QD.all)}
+function qBadge(){const b=map.querySelector('#mque');if(b)b.classList.toggle('dot',qReady())}
+function showQuests(){qDay();const tq=todayQ();let h='<p class="qh">Quêtes du jour <small>nouvelles quêtes demain</small></p>';
+  tq.forEach((q,j)=>{const c=Math.min(q.v,QD.c[q.k]||0),ok=c>=q.v;h+='<div class="qq'+(QD.got[j]?' got':'')+'"><div class="qt"><b>'+q.t+'</b><span>'+(q.k=='m'?c+' / '+q.v+' M!':c+' / '+q.v)+'</span></div><span class="xpb"><i style="width:'+Math.round(c/q.v*100)+'%"></i></span><div class="qr"><span>🎁 '+QLBL[j]+'</span>'+(QD.got[j]?'<em>✓ Reçu</em>':ok?'<button type="button" data-q="'+j+'">Récupérer</button>':'')+'</div></div>'});
+  const all=QD.got.every(x=>x);h+='<div class="qq big'+(QD.all?' got':'')+'"><div class="qt"><b>Coffre du jour : finis les 3 quêtes</b></div><div class="qr"><span>🎁 1 carte + 2 lancers de dé</span>'+(QD.all?'<em>✓ Reçu</em>':all?'<button type="button" data-q="all">Ouvrir</button>':'')+'</div></div>';
+  h+='<p class="qh">Succès <small>'+ACH.filter(a=>AST.got[a.id]).length+' / '+ACH.length+'</small></p><div class="achs">';
+  ACH.forEach(a=>{const g=AST.got[a.id];h+='<div class="ach'+(g?' got':'')+'"><span class="ai">'+(g?'🏆':'🔒')+'</span><div><b>'+a.t+'</b><small>'+a.d+'</small></div></div>'});h+='</div>';
+  popup('Quêtes',h,[['Retour']]);
+  pop_.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const j=b.dataset.q;let l;if(j=='all'){QD.all=1;l=grant('c')+' + '+grant('d',2)}else{QD.got[+j]=1;l=grant(QREW[+j][0],QREW[+j][1])}saveQ();sfx('youpi');toast('<b>Récompense !</b><span>'+l+'</span>');showQuests();qBadge()})}
+// roue de la chance
+const WHEEL=[['p',10,'10 P!','#f2c230'],['d',1,'1 dé','#7fcca9'],['b',['aim'],'Aimant','#bfe3ff'],['p',30,'30 P!','#f0b35a'],['c',0,'Carte','#de5947'],['b',['bou'],'Bouclier','#bfe3ff'],['d',2,'2 dés','#7fcca9'],['p',100,'100 P!','#ffd84a']],WW=[20,16,12,14,10,12,10,6];
+let roueDay=0;try{roueDay=+localStorage.getItem('pioupiouRoue')||0}catch(e){}
+function wheelCanvas(){const c=document.createElement('canvas');c.width=c.height=440;const g=c.getContext('2d'),n=WHEEL.length,a=Math.PI*2/n;g.translate(220,220);
+  WHEEL.forEach((w,i)=>{g.beginPath();g.moveTo(0,0);g.arc(0,0,210,i*a-Math.PI/2-a/2,(i+1)*a-Math.PI/2-a/2);g.closePath();g.fillStyle=w[3];g.fill();g.lineWidth=6;g.strokeStyle='#141010';g.stroke();
+    g.save();g.rotate(i*a);g.fillStyle='#141010';g.font='900 30px '+getComputedStyle(document.body).getPropertyValue('--disp');g.textAlign='center';g.fillText(w[2],0,-140);g.restore()});
+  g.beginPath();g.arc(0,0,210,0,7);g.lineWidth=12;g.stroke();g.beginPath();g.arc(0,0,30,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=6;g.stroke();return c}
+function showWheel(){const used=roueDay==dayKey();popup('Roue de la chance','<div class="whl"><div class="wpt"></div></div><p class="wr">'+(used?'Tu as déjà tourné la roue aujourd\'hui. Reviens demain !':'1 tour gratuit par jour !')+'</p>',used?[['Retour']]:[['Tourner !','#de5947',spin],['Retour']]);
+  const wc=wheelCanvas();pop_.querySelector('.whl').prepend(wc);
+  function spin(){pop_.hidden=false;if(roueDay==dayKey())return;roueDay=dayKey();try{localStorage.setItem('pioupiouRoue',roueDay)}catch(e){}
+    pop_.querySelectorAll('.pbt button').forEach(b=>b.disabled=true);let r=Math.random()*WW.reduce((a,b)=>a+b),k=0;while(r>=WW[k]){r-=WW[k];k++}
+    const deg=360*5+(360-k*45)+(Math.random()*24-12);wc.style.transition='transform 3.6s cubic-bezier(.15,.7,.2,1)';requestAnimationFrame(()=>wc.style.transform='rotate('+deg+'deg)');
+    let tk=0;const tick=()=>{tk++;tone(500+((tk%2)*200),0.03,'square',0.03);if(tk<26)setTimeout(tick,40+tk*tk*0.25)};tick();
+    setTimeout(()=>{const w=WHEEL[k],l=grant(w[0],w[1]);sfx('youpi');pop_.querySelector('.wr').innerHTML='<b>Gagné : '+l+' !</b>';pop_.querySelectorAll('.pbt button').forEach(b=>b.disabled=false);pop_.querySelector('.pbt button').remove();qAdd('r',1);setTimeout(checkAch,300)},3800)}}
 let last=performance.now();
 function loop(t){
   let dt=Math.min(50,t-last);last=t;
