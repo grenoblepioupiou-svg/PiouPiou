@@ -806,7 +806,7 @@ const LV=[
  {sec:1,g:'h',v:800,d:.45,frag:.2,storm:1,st:['p',22,40]},
  {sec:1,g:'nh',v:45,v2:600,d:.45,birds:1,st:['t',110,85]},
  {sec:1,g:'boss',at:80,hp:26,d:.4,birds:1,st:['p',15,28]}];
-const NMAIN=12,SEC_NEED=30,mainStars=()=>lvStars.slice(0,NMAIN).reduce((a,b)=>a+(b||0),0);
+const NMAIN=12,SEC_NEED=36,mainStars=()=>lvStars.slice(0,NMAIN).reduce((a,b)=>a+(b||0),0);
 const lvName=i=>{const L=LV[i];return L.sec?(L.g=='boss'?'Boss secret':'Niveau secret '+(i-NMAIN+1)):L.g=='boss'?'Niveau boss':'Niveau '+(i+1)};
 function goalLbl(L){let t={h:'Atteins '+L.v+' M!',n:'Attrape '+L.v+' Sexy Pépites',c:'Fais un MIAM MIAM x'+L.v,g:'Attrape '+L.v+' cadeaux',b:'Saute sur '+L.v+' cheesy buns',nh:'Attrape '+L.v+' pépites et atteins '+L.v2+' M!',boss:'Attrape le pistolet à sauce et dégomme Le Grand Givré !'}[L.g];
   if(L.nb)t+=' sans boost';if(L.tl)t+=' en moins de '+L.tl+' s';if(L.storm)t+=' dans la tempête de neige';if(L.frag)t+=' : les buns fondent de partout';return t}
