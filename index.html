@@ -422,14 +422,13 @@ function gen(){
 function puff(x,y,n,c){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-2,2),vy:rnd(-2.5,0),l:rnd(18,30),c})}
 
 function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
-  view=skin;held=false;touchDir=0;keys.l=keys.r=0;reset();ghRec=[];ghT=0;ghAhead=false;if(lvl&&hasBonus('fusee'))P.jet=90;else if(lvl&&hasBonus('ressort'))P.vy=-22;bankStart=bank;state='play';armT=performance.now()+250;paused=false;ui.hidden=true;cv.focus?.();loadSfx();music()}
+  view=skin;held=false;touchDir=0;keys.l=keys.r=0;reset();ghRec=[];ghT=0;ghP=0;ghOn=false;ghAhead=false;if(lvl&&hasBonus('fusee'))P.jet=90;else if(lvl&&hasBonus('ressort'))P.vy=-22;bankStart=bank;state='play';armT=performance.now()+250;paused=false;ui.hidden=true;cv.focus?.();loadSfx();music()}
 function over(){
   if(state=='over'||state=='won')return;
   state='over';music();sfx('oups');
   if(lvl){lvEnd(false);return}
   const s=score;
-  ghSave(s);
-  if(s>best){best=s;try{localStorage.setItem('sauteNuageBest',best)}catch(e){};showBest()}
+  if(s>best){ghSave(s);best=s;try{localStorage.setItem('sauteNuageBest',best)}catch(e){};showBest()}
   ui.classList.remove('menu');tt.textContent='Tombé du nid !';
   const gap=best-s;
   mm.innerHTML=(s>=best&&s>0?'Nouveau record : tu planes mon poulet !':(gap>0&&gap<=60?'Plus que '+gap+' M! pour battre ton record !':'Ton record : '+best+' M!'))+'<span class="lbl">Tu as volé à</span><b></b>';
@@ -1235,16 +1234,16 @@ function showWheel(){const used=roueDay==dayKey();popup('Roue de la chance','<di
     let tk=0;const tick=()=>{tk++;tone(500+((tk%2)*200),0.03,'square',0.03);if(tk<26)setTimeout(tick,40+tk*tk*0.25)};tick();
     setTimeout(()=>{const w=WHEEL[k],l=grant(w[0],w[1]);sfx('youpi');pop_.querySelector('.wr').innerHTML='<b>Gagné : '+l+' !</b>';pop_.querySelectorAll('.pbt button').forEach(b=>b.disabled=false);pop_.querySelector('.pbt button').remove();qAdd('r',1);setTimeout(checkAch,300)},3800)}}
 // ===== fantôme du record (jeu solo) =====
-var ghRec=[],ghT=0,ghAhead=false,GH=null;try{GH=JSON.parse(localStorage.getItem('pioupiouFantome')||'null')}catch(e){}
-function ghRecord(dt){if(lvl||state!='play')return;ghT+=dt;while(ghRec.length/2<ghT/100&&ghRec.length<24000)ghRec.push(Math.round(P.x),Math.round(P.y))}
+var ghRec=[],ghT=0,ghP=0,ghOn=false,ghAhead=false,GH=null;try{GH=JSON.parse(localStorage.getItem('pioupiouFantome')||'null')}catch(e){}
+function ghRecord(dt){if(lvl||state!='play')return;ghT+=dt;if(ghOn)ghP+=dt;else if(GH&&GH.p&&GH.s>=20){const win=Math.min(100,Math.round(GH.s*.4)),h0=GH.s-win;if(score>=h0){for(let i=0;i<GH.p.length/2;i++){if(Math.floor((H-80-GH.p[i*2+1])/10)>=h0){ghP=i*100;ghOn=true;ghAhead=false;say('TON RECORD ARRIVE !','#bfe3ff');tone(660,0.1,'triangle',0.06);setTimeout(()=>tone(990,0.14,'triangle',0.06),120);break}}}}while(ghRec.length/2<ghT/100&&ghRec.length<24000)ghRec.push(Math.round(P.x),Math.round(P.y))}
 function ghSave(s){GH={s,sk:skin,p:ghRec.slice()};try{localStorage.setItem('pioupiouFantome',JSON.stringify(GH))}catch(e){}}
-function ghPos(){if(!GH||!GH.p||GH.p.length<4)return null;const f=ghT/100,i=Math.floor(f),n=GH.p.length/2;if(i>=n-1)return null;const t=f-i,a=GH.p,x0=a[i*2],y0=a[i*2+1],x1=a[i*2+2],y1=a[i*2+3];
+function ghPos(){if(!GH||!GH.p||GH.p.length<4)return null;if(!ghOn)return null;const f=ghP/100,i=Math.floor(f),n=GH.p.length/2;if(i>=n-1)return null;const t=f-i,a=GH.p,x0=a[i*2],y0=a[i*2+1],x1=a[i*2+2],y1=a[i*2+3];
   return{x:Math.abs(x1-x0)>W/2?x1:x0+(x1-x0)*t,y:y0+(y1-y0)*t,vy:(y1-y0)/6,face:x1>=x0?1:-1}}
 function drawGhost(){if(lvl||!GH||(state!='play'&&state!='fall'))return;const g=ghPos();if(!g)return;const sy=g.y-cam;
-  if(state=='play'){if(g.y<P.y-120)ghAhead=true;else if(ghAhead&&P.y<g.y-20){ghAhead=false;say('TU TE DÉPASSES !','#bfe3ff');tone(988,0.1,'triangle',0.06)}}
+  if(state=='play'){if(g.y<P.y-120)ghAhead=true;else if(ghAhead&&P.y<g.y-20){ghAhead=false;say('FANTÔME DÉPASSÉ !','#bfe3ff');tone(988,0.1,'triangle',0.06)}}
   cx.save();cx.font='800 11px '+getComputedStyle(document.body).getPropertyValue('--disp');cx.textAlign='center';
   if(sy<-10){const x=Math.max(30,Math.min(W-30,g.x));cx.fillStyle='rgba(20,16,16,.55)';cx.beginPath();cx.roundRect(x-34,58,68,22,11);cx.fill();cx.fillStyle='#bfe3ff';cx.fillText('FANTÔME ▲',x,73)}
-  else if(sy<H+40){cx.globalAlpha=.38;hero(g.x,sy,g.vy,g.face,0,false,GH.sk);cx.globalAlpha=.8;cx.fillStyle='#fff';cx.strokeStyle='rgba(20,16,16,.6)';cx.lineWidth=3;cx.strokeText('TOI AVANT · '+GH.s+' M!',g.x,sy-62);cx.fillText('TOI AVANT · '+GH.s+' M!',g.x,sy-62)}
+  else if(sy<H+40){cx.globalAlpha=.38;hero(g.x,sy,g.vy,g.face,0,false,GH.sk);cx.globalAlpha=.8;cx.fillStyle='#fff';cx.strokeStyle='rgba(20,16,16,.6)';cx.lineWidth=3;cx.strokeText('TON RECORD · '+GH.s+' M!',g.x,sy-62);cx.fillText('TON RECORD · '+GH.s+' M!',g.x,sy-62)}
   cx.restore()}
 let last=performance.now();
 function loop(t){
