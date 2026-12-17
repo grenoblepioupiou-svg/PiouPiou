@@ -308,12 +308,11 @@ pf.addEventListener('submit',e=>{e.preventDefault();const v=pin.value.trim().rep
   sendScore(Math.max(pending,best));pending=0;go.focus()});
 function showLb(){
   lb.hidden=false;lbl.innerHTML='';lbm.textContent='Chargement…';document.getElementById('lbx').focus();
-  fetch(SB_URL+'/rest/v1/classement?select=pseudo,best&order=best.desc&limit=100',{headers:sbH()})
-    .then(r=>r.ok?r.json():Promise.reject('code '+r.status)).then(rows=>{
-      lbm.textContent=rows.length?'Les plus gros Piouf !':"Encore dans l'œuf… sois le premier !";
+  let tot=0;fetch(SB_URL+'/rest/v1/classement?select=pseudo,best&order=best.desc&limit=100',{headers:{...sbH(),Prefer:'count=exact'}})
+    .then(r=>{tot=+((r.headers.get('content-range')||'').split('/')[1])||0;return r.ok?r.json():Promise.reject('code '+r.status)}).then(rows=>{
+      tot=Math.max(tot,rows.length);lbm.textContent=rows.length?'Les plus gros Piouf ! · '+tot+(tot>1?' joueurs classés':' joueur classé'):"Encore dans l'œuf… sois le premier !";
       const mi=rows.findIndex(r=>r.pseudo===pseudo);
-      rows.slice(0,20).forEach((r,i)=>addRow(i+1,r,i===mi));
-      if(mi>=20)addRow(mi+1,rows[mi],true);
+      rows.forEach((r,i)=>addRow(i+1,r,i===mi));
       if(pseudo&&mi<0&&best>0)lbm.textContent+=' · Ton record : '+best+' M!';
       lbl.querySelector('.me')?.scrollIntoView({block:'nearest'});
     }).catch(err=>{lbm.textContent='Classement indisponible ('+(typeof err=='string'?err:(navigator.onLine?'connexion bloquée':'pas de réseau'))+'). Réessaie dans un instant.'});
