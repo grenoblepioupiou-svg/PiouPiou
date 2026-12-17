@@ -954,18 +954,18 @@ let trades=[];try{trades=JSON.parse(localStorage.getItem('pioupiouEchanges')||'[
 const saveTrades=()=>{try{localStorage.setItem('pioupiouEchanges',JSON.stringify(trades.slice(-60)))}catch(e){}};
 const rpc=(fn,args)=>fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH(),body:JSON.stringify(args)}).then(r=>r.ok?r.json():Promise.reject(r.status));
 const canTrade=i=>!CARDS[i].rare&&cards[i]>1;
-function askPseudo(then){if(pseudo){then();return}popup('Ton pseudo','<p>Ton ami verra ce nom sur la carte.</p><form class="lvf" id="psf"><input maxlength="16" placeholder="Ton pseudo" aria-label="Ton pseudo" autocomplete="nickname"><button type="submit">OK</button></form>',[['Retour']]);
+function needPseudo(then){if(pseudo){then();return}popup('Ton pseudo','<p>Ton ami verra ce nom sur la carte.</p><form class="lvf" id="psf"><input maxlength="16" placeholder="Ton pseudo" aria-label="Ton pseudo" autocomplete="nickname"><button type="submit">OK</button></form>',[['Retour']]);
   const f=pop_.querySelector('#psf'),inp=f.querySelector('input');inp.focus();f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim().replace(/\s+/g,' ').slice(0,16);if(v.length<2){inp.focus();return}pseudo=v;try{localStorage.setItem('pioupiouPseudo',v)}catch(e){};pop_.hidden=true;then()}}
 function showCard(i){const k=CARDS[i],n=cards[i]||0;let h='<div class="cbig"></div><p>'+(n?'Tu l\'as en <b>'+n+' exemplaire'+(n>1?'s':'')+'</b>.':'Tu n\'as pas encore cette carte.')+'</p>';
   let bt=[];if(k.rare)h+='<p class="pb">★ Carte rare : elle ne s\'échange pas.</p>';
-  else if(n>1){bt=[['Offrir à un ami','#7fcca9',()=>askPseudo(()=>makeTrade(i,null))],['Proposer un échange','#f0b35a',()=>pickWanted(i)]]}
+  else if(n>1){bt=[['Offrir à un ami','#7fcca9',()=>needPseudo(()=>makeTrade(i,null))],['Proposer un échange','#f0b35a',()=>pickWanted(i)]]}
   else if(n==1)h+='<p class="pb">Il te faut un double pour l\'offrir ou l\'échanger.</p>';
   else bt=[['Demander à un ami','#f0b35a',()=>pickOffer(i)]];
   popup(k.n,h,bt.concat([['Retour',null,showCol]]));pop_.querySelector('.cbig').append(cardCanvas(i,true,true))}
 function cardPick(title,txt,list,cb){popup(title,'<p>'+txt+'</p><div class="cds grid pk"></div>',[['Retour',null,showCol]]);const g=pop_.querySelector('.pk');
   if(!list.length)g.innerHTML='<p>Aucune carte possible pour l\'instant.</p>';list.forEach(j=>{const w=mk('button','','cw');w.type='button';w.append(cardCanvas(j,false,true));w.onclick=()=>cb(j);g.append(w)})}
-function pickWanted(i){cardPick('Échanger '+CARDS[i].n,'Choisis la carte que tu veux <b>en échange</b> :',CARDS.map((k,j)=>j).filter(j=>j!=i&&!CARDS[j].rare).sort((a,b)=>(cards[a]>0)-(cards[b]>0)),j=>askPseudo(()=>makeTrade(i,j)))}
-function pickOffer(want){cardPick('Demander '+CARDS[want].n,'Choisis le double que tu donnes <b>en échange</b> :',CARDS.map((k,j)=>j).filter(j=>j!=want&&canTrade(j)),j=>askPseudo(()=>makeTrade(j,want)))}
+function pickWanted(i){cardPick('Échanger '+CARDS[i].n,'Choisis la carte que tu veux <b>en échange</b> :',CARDS.map((k,j)=>j).filter(j=>j!=i&&!CARDS[j].rare).sort((a,b)=>(cards[a]>0)-(cards[b]>0)),j=>needPseudo(()=>makeTrade(i,j)))}
+function pickOffer(want){cardPick('Demander '+CARDS[want].n,'Choisis le double que tu donnes <b>en échange</b> :',CARDS.map((k,j)=>j).filter(j=>j!=want&&canTrade(j)),j=>needPseudo(()=>makeTrade(j,want)))}
 function makeTrade(i,j){if(!canTrade(i))return;popup('Un instant…','<p>Préparation du lien…</p>',[]);
   rpc('creer_echange',{p_de:pseudo,p_carte:i,p_veut:j}).then(r=>{cards[i]--;saveCards();const t={code:r.code,cle:r.cle,carte:i,veut:j,statut:'ouvert'};trades.push(t);saveTrades();shareTrade(t,true)})
   .catch(e=>popup('Oups','<p>'+(e==400?'Tu as déjà trop d\'échanges en cours. Annules-en ou attends qu\'ils soient acceptés.':'Les échanges ne sont pas encore disponibles. Réessaie plus tard !')+'</p>',[['Retour',null,showCol]]))}
@@ -987,7 +987,7 @@ function openTradeLink(code){popup('Échange de cartes','<p>Chargement…</p>',[
     if(pseudo&&r.de===pseudo){popup('C\'est ton lien !','<p>Envoie-le à un ami pour qu\'il le récupère.</p>',[['OK']]);return}
     const can=!y||(cards[r.veut]>1&&!y.rare);
     popup(y?'Proposition d\'échange':'Cadeau !','<p><b class="tpz"></b> '+(y?'te propose un échange :':'t\'offre une carte !')+'</p><div class="tcs"><div class="tcx"></div>'+(y?'<span class="tar">⇄</span><div class="tcy"></div>':'')+'</div>'+(y?'<p>Tu reçois <b>'+x.n+'</b> et tu donnes <b>'+y.n+'</b>.</p>'+(can?'':'<p class="pb">Il te faut la carte '+y.n+' en double pour accepter.</p>'):''),
-      (can?[[y?'Accepter l\'échange':'Récupérer','#de5947',()=>askPseudo(()=>acceptTrade(code,r))]]:[]).concat([['Plus tard']]));
+      (can?[[y?'Accepter l\'échange':'Récupérer','#de5947',()=>needPseudo(()=>acceptTrade(code,r))]]:[]).concat([['Plus tard']]));
     pop_.querySelector('.tpz').textContent=r.de;pop_.querySelector('.tcx').append(cardCanvas(r.carte,false,true));if(y)pop_.querySelector('.tcy').append(cardCanvas(r.veut,false,true))})
   .catch(()=>popup('Oups','<p>Impossible de charger l\'échange. Vérifie ta connexion et rouvre le lien.</p>',[['OK']]))}
 function acceptTrade(code,r){if(r.veut!=null&&!(cards[r.veut]>1))return;
