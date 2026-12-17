@@ -260,6 +260,35 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #board #bx{min-height:0;height:34px;width:56px;padding:0;border:0;border-radius:18px;background:var(--ink);display:grid;place-items:center;opacity:.85}
 #board .brl{margin-top:14px;padding:12px 0}
 #board .bg{width:330px}
+#pop.qpp .box{background:#f2d6d6;position:relative;isolation:isolate;padding:24px 16px 16px;gap:0}
+.qpp .box::before{content:'';position:absolute;left:0;top:0;right:0;height:100%;min-height:900px;z-index:-1;opacity:.38;pointer-events:none;background:url(wings.png) -40px -6px/190px auto no-repeat,url(wings.png) 150px 230px/260px auto no-repeat,url(wings.png) -60px 760px/200px auto no-repeat}
+#pop.qpp .box>h3{font-size:min(30px,8.4vw);line-height:1.02;margin:0 0 22px;white-space:nowrap}
+.qpp .pc{display:flex;flex-direction:column;gap:9px;width:100%}
+.qpp .qh{margin:6px 0 2px;font-size:min(16px,4.2vw);align-items:center;white-space:nowrap;gap:8px}
+.qpp .qh small{font:600 min(12px,3.2vw) var(--mono);white-space:nowrap}
+.qpp .qq{border-radius:16px;padding:10px 12px 9px;gap:6px}
+.qpp .qq .qt{display:flex;justify-content:space-between;gap:8px;font:500 12.5px/1.25 var(--mono)}
+.qpp .qq .qt span{white-space:normal;font-weight:500}.qpp .qq .qt span:first-child{flex:1;min-width:0}.qpp .qq .qt span:last-child{flex:none;white-space:nowrap}
+.qrw{display:flex;align-items:center;gap:12px;min-height:34px}
+.qbar{flex:1;height:20px;border:3px solid var(--ink);border-radius:7px;background:#fff;overflow:hidden;display:block}
+.qbar i{display:block;height:100%;background:#ff4c48;border-right:3px solid var(--ink);border-radius:0 6px 6px 0}
+.qrv{flex:none;min-width:84px;display:flex;align-items:center;gap:4px;font:900 19px/1 var(--disp);color:var(--ink);background:none;border:0;padding:0;margin:0;min-height:0;box-shadow:none;text-transform:none;white-space:nowrap}
+.qrv img{height:20px;width:auto}.qrv img.qp{height:32px}
+.qq.big .qrv{font-size:14px}
+.qrv em{font-style:normal;font:700 13px var(--mono);color:#3a8a63;margin-left:4px}
+button.qgo{background:#7fcca9;border:3px solid var(--ink);border-radius:18px;padding:4px 10px;animation:qgo 1s ease-in-out infinite}
+@keyframes qgo{50%{transform:scale(1.07)}}
+.qpp .qq.big{background:#fff4cf}
+.qpp .achs{gap:9px}
+.qpp .ach{border:3px solid var(--ink);border-radius:12px;padding:7px 7px;gap:6px;background:#fff;opacity:1}
+.qpp .ach .ai{width:30px;height:auto;flex:none;filter:grayscale(1);opacity:.45}
+.qpp .ach.got .ai{filter:none;opacity:1}
+.qpp .ach b{font:700 10px/1.15 var(--mono);letter-spacing:-.4px;overflow-wrap:anywhere}.qpp .ach>div{min-width:0}
+.qpp .ach small{font:500 8.5px/1.2 var(--mono);letter-spacing:0;margin-top:2px}
+.qpp .ach:not(.got) b,.qpp .ach:not(.got) small{opacity:.6}
+.qpp .ach.got{background:#fff}
+.qpp .pbt{margin-top:18px;align-items:flex-start}
+.qpp .pbt button.qbk{width:56px;min-height:0;height:34px;padding:0;border:0;border-radius:18px;background:var(--ink);display:grid;place-items:center;box-shadow:none;opacity:.85;outline:0}
 </style>
 </head>
 <body>
@@ -985,7 +1014,7 @@ function showCards(got,title){if(!got.length){popup(title,'<p>Tes P! sont dans l
 const frame=document.getElementById('frame');
 function mk(tag,id,cls){const e=document.createElement(tag);if(id)e.id=id;if(cls)e.className=cls;return e}
 const pop_=mk('div','pop','ov');pop_.hidden=true;pop_.setAttribute('role','dialog');frame.append(pop_);
-function popup(title,html,btns){pop_.classList.remove('sgp');pop_.innerHTML='<div class="box"><h3></h3><div class="pc"></div><div class="pbt"></div></div>';pop_.querySelector('h3').textContent=title;pop_.querySelector('.pc').innerHTML=html;
+function popup(title,html,btns){pop_.classList.remove('sgp','qpp');pop_.innerHTML='<div class="box"><h3></h3><div class="pc"></div><div class="pbt"></div></div>';pop_.querySelector('h3').textContent=title;pop_.querySelector('.pc').innerHTML=html;
   const bt=pop_.querySelector('.pbt');for(const[l,c,f]of btns){const b=mk('button');b.type='button';b.textContent=l;if(c)b.style.background=c;b.onclick=()=>{pop_.hidden=true;f&&f()};bt.append(b)}
   pop_.hidden=false;bt.querySelector('button')?.focus()}
 // carte des niveaux
@@ -1360,12 +1389,15 @@ function qEnd(won,s,i){const L=LVX(i);qAdd('n',taken);qAdd('b',stomps);qAdd('m',
 function qReady(){qDay();const tq=todayQ();return tq.some((q,j)=>(QD.c[q.k]||0)>=q.v&&!QD.got[j])||(QD.got.every(x=>x)&&!QD.all)}
 function qBadge(){const b=map.querySelector('#mque');if(b)b.classList.toggle('nt',qReady())}
 const nextIn=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),t=Math.max(0,Math.ceil((m-n)/60000));return 'Next : '+Math.floor(t/60)+' h '+String(t%60).padStart(2,'0')+' min'};let qTick=0;
-function showQuests(){clearInterval(qTick);qTick=setInterval(()=>{const e=pop_.querySelector('.qnx');if(!e||pop_.hidden){clearInterval(qTick);return}if(QD.d!=dayKey()){showQuests();return}e.textContent=nextIn()},20000);qDay();const tq=todayQ();let h='<p class="qh">Quêtes du jour <small class="qnx">'+nextIn()+'</small></p>';
-  tq.forEach((q,j)=>{const c=Math.min(q.v,QD.c[q.k]||0),ok=c>=q.v;h+='<div class="qq'+(QD.got[j]?' got':'')+'"><div class="qt"><b>'+q.t+'</b><span>'+(q.k=='m'?c+' / '+q.v+' M!':c+' / '+q.v)+'</span></div><span class="xpb"><i style="width:'+Math.round(c/q.v*100)+'%"></i></span><div class="qr"><span><img class="qi" src="ic-cadeau.png" alt="">'+QLBL[j]+'</span>'+(QD.got[j]?'<em>✓ Reçu</em>':ok?'<button type="button" data-q="'+j+'">Récupérer</button>':'')+'</div></div>'});
-  const all=QD.got.every(x=>x);h+='<div class="qq big'+(QD.all?' got':'')+'"><div class="qt"><b>Coffre du jour : finis les 3 quêtes</b></div><div class="qr"><span><img class="qi" src="ic-cadeau.png" alt="">1 carte + 2 lancers de dé</span>'+(QD.all?'<em>✓ Reçu</em>':all?'<button type="button" data-q="all">Ouvrir</button>':'')+'</div></div>';
-  h+='<p class="qh">Succès <small>'+ACH.filter(a=>AST.got[a.id]).length+' / '+ACH.length+'</small></p><div class="achs">';
-  ACH.forEach(a=>{const g=AST.got[a.id];h+='<div class="ach'+(g?' got':'')+'"><span class="ai">'+(g?'🏆':'🔒')+'</span><div><b>'+a.t+'</b><small>'+a.d+'</small></div></div>'});h+='</div>';
-  popup('Quêtes',h,[['Retour']]);
+const qNext=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),t=Math.max(0,Math.ceil((m-n)/60000));return 'Next : '+Math.floor(t/60)+'h'+String(t%60).padStart(2,'0')};
+const QRV=['<b>+25\u00a0P!</b>','<b>+1</b><img src="ic-cube.png" alt="dé">','<img class="qp" src="ic-cadeau.png" alt="bonus">'],ACHI={s3:1,pep:1,boss:1,sec:1,leg:1};
+const qCard=(t,c,v,lbl,rew,st,cls)=>'<div class="qq'+(cls||'')+(st=='got'?' got':'')+'"><div class="qt"><span>'+t+'</span><span>'+lbl+'</span></div><div class="qrw"><span class="qbar"><i style="width:'+Math.max(4,Math.round(c/v*100))+'%"></i></span>'+(st=='ok'?'<button type="button" class="qrv qgo" data-q="'+st.q+'">'+rew+'</button>':'<span class="qrv">'+rew+(st=='got'?'<em>✓</em>':'')+'</span>')+'</div></div>';
+function showQuests(){clearInterval(qTick);qTick=setInterval(()=>{const e=pop_.querySelector('.qnx');if(!e||pop_.hidden){clearInterval(qTick);return}if(QD.d!=dayKey()){showQuests();return}e.textContent=qNext()},20000);qDay();const tq=todayQ();let h='<p class="qh">Quêtes du jour <small class="qnx">'+qNext()+'</small></p>';
+  tq.forEach((q,j)=>{const c=Math.min(q.v,QD.c[q.k]||0),ok=c>=q.v,g=QD.got[j];h+=qCard(q.t,c,q.v,q.k=='m'?c+'/'+q.v+' M!':c+'/'+q.v,QRV[j],g?'got':ok?'ok':'',null).replace('data-q="undefined"','data-q="'+j+'"')});
+  const nd=QD.got.filter(x=>x).length,all=nd==QD.got.length;h+=qCard('Coffre du jour : finis les 3 quêtes',nd,QD.got.length,nd+'/'+QD.got.length,'<b>+1\u00a0carte +2</b><img src="ic-cube.png" alt="dés">',QD.all?'got':all?'ok':'',' big').replace('data-q="undefined"','data-q="all"');
+  h+='<p class="qh">Succès</p><div class="achs">';
+  ACH.forEach(a=>{const g=AST.got[a.id];h+='<div class="ach'+(g?' got':'')+'"><img class="ai" src="'+(ACHI[a.id]?'ic-stars.png':'ic-piou.png')+'" alt=""><div><b>'+a.t+'</b><small>'+a.d+'</small></div></div>'});h+='</div>';
+  popup('Toujours plus haut\u00a0!',h,[['Retour']]);pop_.classList.add('qpp');pop_.querySelector('h3').innerHTML='Toujours<br>plus haut !';{const bk=pop_.querySelector('.pbt button');if(bk){bk.classList.add('qbk');bk.setAttribute('aria-label','Retour');bk.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}}{const bx=pop_.querySelector('.box');if(bx)bx.scrollTop=0}
   pop_.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const j=b.dataset.q;let l;if(j=='all'){QD.all=1;l=grant('c')+' + '+grant('d',2)}else{QD.got[+j]=1;l=grant(QREW[+j][0],QREW[+j][1])}saveQ();sfx('youpi');toast('<b>Récompense !</b><span>'+l+'</span>');showQuests();qBadge()})}
 // roue de la chance
 const WHEEL=[['p',10,'10 P!','#f2c230'],['d',1,'1 dé','#7fcca9'],['b',['aim'],'Aimant','#bfe3ff'],['p',30,'30 P!','#f0b35a'],['c',0,'Carte','#de5947'],['b',['bou'],'Bouclier','#bfe3ff'],['d',2,'2 dés','#7fcca9'],['p',100,'100 P!','#ffd84a']],WW=[20,16,12,14,10,12,10,6];
