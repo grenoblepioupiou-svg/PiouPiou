@@ -25,7 +25,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://grenoblepioupiou-svg.github.io/PiouPiou/miniature.jpg">
-<meta name="claude:search" content="Piou! Piou! est un jeu de saut vertical où un petit poussin jaune rebondit de tender en tender (des lamelles de poulet panées) pour monter le plus haut possible. On la dirige à gauche et à droite au clavier ou en touchant l'écran, en sautant sur les cheesy buns volants, et en attrapant des fusées en bouteilles de sauce et en utilisant les cornets de frites qui font rebondir. Le ciel passe du jour au coucher de soleil puis à la nuit étoilée à mesure qu'on grimpe. Jeu d'arcade de type endless jumper, saut infini.">
+<meta name="claude:search" content="Piou! Piou! est un jeu de saut vertical où un petit poussin jaune rebondit de tender en tender (des lamelles de poulet panées) pour monter le plus haut possible. On la dirige à gauche et à droite au clavier ou en touchant l'écran, en sautant sur les Crispy OG volants, et en attrapant des fusées en bouteilles de sauce et en utilisant les cornets de frites qui font rebondir. Le ciel passe du jour au coucher de soleil puis à la nuit étoilée à mesure qu'on grimpe. Jeu d'arcade de type endless jumper, saut infini.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -311,7 +311,7 @@ button.qgo{background:#7fcca9;border:3px solid var(--ink);border-radius:18px;pad
 <div id="lb" role="dialog" aria-label="Classement" hidden><h3>Classement</h3><p id="lbm"></p><ol id="lbl"></ol><button id="lbx" type="button">Retour</button></div>
 </div>
 </div></div>
-<footer>Buns à la crème : ils fondent · buns tout ronds : ils bougent · sexy pépites : remplis la jauge · frites : super saut · bouteilles de sauce : fusée · cheesy buns : saute-leur dessus !</footer>
+<footer>Buns à la crème : ils fondent · buns tout ronds : ils bougent · sexy pépites : remplis la jauge · frites : super saut · bouteilles de sauce : fusée · Crispy OG : saute-leur dessus !</footer>
 <script>
 {
 const cv=document.getElementById('c');let cx=cv.getContext('2d');
@@ -918,13 +918,13 @@ const dayKey=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+
 const defiLv=()=>DEFIS[dayIdx()%DEFIS.length];let defiDone=0;try{defiDone=+localStorage.getItem('pioupiouDefi')||0}catch(e){}
 const LVX=i=>i==DEFI_I?defiLv():LV[i];
 const lvName=i=>{if(i==DEFI_I)return 'Défi du jour';const L=LV[i];return L.sec?(L.g=='boss'?'Boss secret':'Niveau secret '+(i-NMAIN+1)):L.g=='boss'?'Niveau boss':'Niveau '+(i+1)};
-function goalLbl(L){let t={h:'Atteins '+L.v+' M!',n:'Attrape '+L.v+' Sexy Pépites',c:'Fais un MIAM MIAM x'+L.v,g:'Attrape '+L.v+' cadeaux',b:'Saute sur '+L.v+' cheesy buns',nh:'Attrape '+L.v+' pépites et atteins '+L.v2+' M!',boss:'Attrape le pistolet à sauce et dégomme Le Grand Givré !'}[L.g];
+function goalLbl(L){let t={h:'Atteins '+L.v+' M!',n:'Attrape '+L.v+' Sexy Pépites',c:'Fais un MIAM MIAM x'+L.v,g:'Attrape '+L.v+' cadeaux',b:'Saute sur '+L.v+' Crispy OG',nh:'Attrape '+L.v+' pépites et atteins '+L.v2+' M!',boss:'Attrape le pistolet à sauce et dégomme Le Grand Givré !'}[L.g];
   if(L.nb)t+=' sans boost';if(L.tl)t+=' en moins de '+L.tl+' s';if(L.storm)t+=' dans la tempête de neige';if(L.frag)t+=' : les buns fondent de partout';return t}
 function starVis(L,got){const[m,a,b]=L.st,g=goalLbl(L),x=v=>m=='p'?'+ ramasse '+v+' pépites':'+ en moins de '+v+' s';return '<div class="srs">'+[g,x(a),x(b)].map((t,i)=>'<div class="srw'+(i<got?' on':'')+'"><span class="srk">'+'<i class="st"></i>'.repeat(i+1)+'</span><span>'+t+'</span></div>').join('')+'</div>'}
 function starLbl(L){const[m,a,b]=L.st;return '★ objectif réussi · '+(m=='p'?'★★ '+a+' pépites · ★★★ '+b+' pépites':'★★ en moins de '+a+' s · ★★★ en moins de '+b+' s')}
 function goalMet(){const L=lvl;switch(L.g){case'h':return score>=L.v;case'n':return taken>=L.v;case'c':return cMax>=L.v;case'g':return gTaken>=L.v;case'b':return stomps>=L.v;case'nh':return taken>=L.v&&score>=L.v2;case'boss':return false}}
 function goalFrac(){const L=lvl,c=x=>Math.max(0,Math.min(1,x));switch(L.g){case'h':return c(score/L.v);case'n':return c(taken/L.v);case'c':return c(cMax/L.v);case'g':return c(gTaken/L.v);case'b':return c(stomps/L.v);case'nh':return c((Math.min(1,taken/L.v)+Math.min(1,score/L.v2))/2);case'boss':return boss?c(1-boss.hp/boss.mx):c(score/L.at)}}
-function goalProg(){const L=lvl;switch(L.g){case'h':return Math.min(score,L.v)+' / '+L.v+' M!';case'n':return taken+' / '+L.v+' pépites';case'c':return 'MIAM x'+cMax+' / '+L.v;case'g':return gTaken+' / '+L.v+' cadeaux';case'b':return stomps+' / '+L.v+' cheesy buns';case'nh':return taken+'/'+L.v+' P! · '+Math.min(score,L.v2)+'/'+L.v2+' M!';case'boss':return boss?'':'Le boss arrive à '+L.at+' M!'}}
+function goalProg(){const L=lvl;switch(L.g){case'h':return Math.min(score,L.v)+' / '+L.v+' M!';case'n':return taken+' / '+L.v+' pépites';case'c':return 'MIAM x'+cMax+' / '+L.v;case'g':return gTaken+' / '+L.v+' cadeaux';case'b':return stomps+' / '+L.v+' Crispy OG';case'nh':return taken+'/'+L.v+' P! · '+Math.min(score,L.v2)+'/'+L.v2+' M!';case'boss':return boss?'':'Le boss arrive à '+L.at+' M!'}}
 const ST_KEY='pioupiouNoel';let lvStars=[];try{lvStars=JSON.parse(localStorage.getItem(ST_KEY)||'[]')}catch(e){}
 const saveStars=()=>{try{localStorage.setItem(ST_KEY,JSON.stringify(lvStars))}catch(e){}};
 const isOpen=i=>DEMO&&demoAll||i==0||(LV[i].sec&&i==NMAIN?mainStars()>=SEC_NEED&&(lvStars[i-1]||0)>0:(lvStars[i-1]||0)>0);let demoAll=false;
@@ -1362,7 +1362,7 @@ function grant(k,n){if(k=='p'){bank+=n;try{localStorage.setItem('pioupiouPepites
   if(k=='d'){bd.rolls+=n;saveBd();return n+(n>1?' lancers':' lancer')+' de dé'}
   if(k=='b'){const ks=n||['aim','bou','pro','sol','dia'],t=ks[Math.floor(Math.random()*ks.length)];if(inv[t]<9)inv[t]++;saveInv();return INV_N[t]}
   if(k=='c'){const c=giveCard();setTimeout(()=>checkDeck(),300);return '1 carte : '+CARDS[c].n}}
-const QPOOL=[{k:'n',v:40,t:'Attrape 40 Sexy Pépites'},{k:'w',v:2,t:'Gagne 2 niveaux'},{k:'b',v:5,t:'Saute sur 5 cheesy buns'},{k:'u',v:2,t:'Utilise 2 bonus'},{k:'s3',v:1,t:'Gagne un niveau avec 3 étoiles'},{k:'m',v:1000,t:'Grimpe 1000 M! au total'},{k:'r',v:1,t:'Tourne la roue de la chance'},{k:'dz',v:1,t:'Réussis le défi du jour'},{k:'nh',v:1,t:'Gagne un niveau sans être touché'}];
+const QPOOL=[{k:'n',v:40,t:'Attrape 40 Sexy Pépites'},{k:'w',v:2,t:'Gagne 2 niveaux'},{k:'b',v:5,t:'Saute sur 5 Crispy OG'},{k:'u',v:2,t:'Utilise 2 bonus'},{k:'s3',v:1,t:'Gagne un niveau avec 3 étoiles'},{k:'m',v:1000,t:'Grimpe 1000 M! au total'},{k:'r',v:1,t:'Tourne la roue de la chance'},{k:'dz',v:1,t:'Réussis le défi du jour'},{k:'nh',v:1,t:'Gagne un niveau sans être touché'}];
 const QREW=[['p',25],['d',1],['b',0]],QLBL=['25 P!','1 lancer de dé','1 bonus'];
 let QD={};try{QD=JSON.parse(localStorage.getItem('pioupiouQuetes')||'{}')}catch(e){}
 let AST={};try{AST=JSON.parse(localStorage.getItem('pioupiouSucces')||'{}')}catch(e){}if(!AST.s)AST.s={};if(!AST.got)AST.got={};
@@ -1382,7 +1382,7 @@ const ACH=[
  {id:'boss',t:'Briseur de glace',d:'Bats Le Grand Givré',ok:()=>AST.s.boss>=1,r:['p',100]},
  {id:'sec',t:'Étoile filante',d:'Ouvre le monde secret',ok:()=>mainStars()>=SEC_NEED&&(lvStars[NMAIN-1]||0)>0,r:['d',3]},
  {id:'leg',t:'Légende de Noël',d:'Bats le boss secret',ok:()=>AST.s.boss2>=1,r:['p',300]},
- {id:'bk',t:'Croqué par les buns',d:'Fais-toi avoir 100 fois par un cheesy bun',ok:()=>(AST.s.bk||0)>=100,r:['p',100]}];
+ {id:'bk',t:'Croqué par les OG',d:'Fais-toi avoir 100 fois par un Crispy OG',ok:()=>(AST.s.bk||0)>=100,r:['p',100]}];
 function checkAch(){ACH.forEach(a=>{if(AST.got[a.id]||!a.ok())return;AST.got[a.id]=1;saveQ();const l=grant(a.r[0],a.r[1]);toast('<b>🏆 Succès : '+a.t+'</b><span>'+a.d+'</span><small>+ '+l+'</small>')});qBadge()}
 function qEnd(won,s,i){const L=LVX(i);qAdd('n',taken);qAdd('b',stomps);qAdd('m',score);
   if(won){qAdd('w',1);if(s==3)qAdd('s3',1);if(!hitRun)qAdd('nh',1);if(i==DEFI_I)qAdd('dz',1);if(L.g=='boss')qAdd(L.sec?'boss2':'boss',1)}
