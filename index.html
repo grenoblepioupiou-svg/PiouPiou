@@ -396,7 +396,7 @@ const sndBtn=document.getElementById('snd');
 const showSnd=()=>{sndBtn.textContent='Son:'+(sound?'oui':'non');sndBtn.setAttribute('aria-pressed',sound)};showSnd();
 sndBtn.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('pioupiouSon',sound?'1':'0')}catch(e){};showSnd();music();sndBtn.blur()});
 let mBuf=null,mSrc=null,mGain=null,mLoad=false;const MVOL=0.16;
-var LVMUS=["music-n1.mp3","music-n2.mp3","music-n3.mp3"],MT={},mDuck=1;
+var LVMUS=["music-n1.mp3","music-n2.mp3","music-n3.mp3","music-n4.mp3"],MT={},mDuck=1;
 function lvTrack(){return lvl&&lvlI>=0&&lvlI<LVMUS.length?LVMUS[lvlI]:null}
 function music(){if(!ac)return;const live=sound&&!paused&&(state=='play'||state=='fall'),want=lvTrack()||'music.mp3';
   let m=MT[want];if(live&&!m)m=MT[want]={buf:null,load:false,src:null,g:null};
