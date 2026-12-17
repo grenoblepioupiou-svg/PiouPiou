@@ -233,7 +233,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #mpi .nd .ns{bottom:-14px;font-size:15px;text-shadow:none;letter-spacing:0}
 #mpi .nd .ns i{font-style:normal;color:#fff;-webkit-text-stroke:1.3px #141010}
 #mpi .nd .ns i.on{color:#ffd84a;text-shadow:0 0 6px rgba(255,216,74,.95)}
-</style>
+.fly{position:absolute;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}</style>
 </head>
 <body>
 <header><h1><img src="logo-w.png" alt="Piou! Piou!" id="lg"></h1><span class="hr"><button id="snd" type="button" aria-pressed="true">Son:oui</button><span id="best">Record<br>0 M!</span></span></header>
@@ -546,7 +546,7 @@ function step(k){
   if(flash>0)flash=Math.max(0,flash-0.05*k);
   if(score>=nextMile){say(nextMile+' M!');tone(523,0.12,'triangle',0.1);setTimeout(()=>tone(784,0.18,'triangle',0.1),110);nextMile+=100}
   giftStep();if(lvl&&(state=='play'||state=='fall'))lvStep(k);
-  if(!beatRec&&startBest>0&&score>startBest){beatRec=true;say('TU PLANES LE PIAF !','#f2c230');sfx('youpi');tone(523,0.15,'square',0.07);setTimeout(()=>tone(659,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60])}
+  if(!beatRec&&startBest>0&&score>startBest){beatRec=true;say('TU PLANES LE PIAF !','#f2c230');sfx('youpi');flyby();tone(523,0.15,'square',0.07);setTimeout(()=>tone(659,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60])}
   const target=P.y-H*0.42;
   if(target<cam)cam=target;
   if(P.y<top){top=P.y;score=Math.max(score,Math.floor((H-80-top)/10))}
@@ -1101,7 +1101,18 @@ function lvRank(i,st,pp,tm){const box=lvO.querySelector('.lvlb');if(!box)return;
   pz.querySelector('form').onsubmit=e=>{e.preventDefault();const inp=pz.querySelector('input'),v=inp.value.trim().replace(/\s+/g,' ').slice(0,16);if(v.length<2){inp.focus();return}
     pseudo=v;try{localStorage.setItem('pioupiouPseudo',v)}catch(e){};pz.innerHTML='';send()}}
 function toMenu(){invEl.hidden=true;lvl=null;lvlI=-1;state='menu';reset();ui.classList.add('menu');mm.textContent='Petit Piou deviendra grand.';go.textContent='Jeu solo';gz.hidden=true;cbox.hidden=true;info.textContent='';view=skin;showSkin();ui.hidden=false;map.hidden=true;lvO.hidden=true}
-function win(){if(state!='play')return;state='won';music();sfx('youpi');tone(523,0.15,'square',0.07);setTimeout(()=>tone(784,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60]);
+// ===== animation « moment trop cool » : le Piou traverse l'écran en volant =====
+let flyOn=0;function flyby(){if(flyOn)return;flyOn=1;const r=frame.getBoundingClientRect(),W2=r.width,H2=r.height,dpr=Math.min(2,devicePixelRatio||1);
+  const c=document.createElement('canvas');c.className='fly';c.width=W2*dpr;c.height=H2*dpr;frame.append(c);const g=c.getContext('2d'),trail=[],T0=performance.now(),D=1900;
+  tone(300,0.5,'sine',0.05,1200);
+  const fr=n=>{const t=Math.min(1,(n-T0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,x=-60+(W2+120)*e,y=H2+70-(H2+160)*e+Math.sin(t*Math.PI*3)*18,sc=Math.min(W2,H2)/180;
+    if(Math.random()<.9)trail.push({x:x-14*sc,y:y-10*sc,l:1,v:Math.random()*2+1,h:Math.random()<.5?'#ffd84a':'#fff'});
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W2,H2);
+    for(const p of trail){p.l-=0.025;p.y+=p.v*.4;if(p.l<=0)continue;g.globalAlpha=p.l;g.fillStyle=p.h;g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=(i%2?2:5)*p.l*sc*.9;g.lineTo(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr)}g.fill()}
+    g.globalAlpha=1;const o=cx;cx=g;g.translate(x,y);g.rotate(0.35);g.scale(sc,sc);hero(0,0,-11,1,0,false);cx=o;
+    if(t<1||trail.some(p=>p.l>0))requestAnimationFrame(fr);else{c.remove();flyOn=0}};
+  requestAnimationFrame(fr)}
+function win(){if(state!='play')return;state='won';music();sfx('youpi');flyby();tone(523,0.15,'square',0.07);setTimeout(()=>tone(784,0.15,'square',0.07),140);setTimeout(()=>tone(1047,0.3,'square',0.07),280);buzz([30,40,60]);
   say(lvl.g=='boss'?'VICTOIRE !':'PARTIE GAGNÉE !','#f2c230');
   for(let i=0;i<60;i++)parts.push({x:rnd(0,W),y:cam+rnd(H*.15,H*.6),vx:rnd(-2,2),vy:rnd(-4,1),l:rnd(40,70),c:['#f2c230','#de5947','#fff7e8','#7fcca9','#bfe3ff'][i%5]});
   setTimeout(()=>{state='over';lvEnd(true)},900)}
