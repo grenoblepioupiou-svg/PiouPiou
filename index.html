@@ -161,7 +161,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 .lvlb ol{list-style:none;margin:0;padding:4px;width:100%;background:#fff;border:4px solid var(--ink);border-radius:12px;max-height:150px;overflow:auto}
 .lvlb li{display:flex;gap:8px;padding:3px 8px;border-radius:8px;font-size:11.5px}.lvlb li:nth-child(even){background:var(--paper)}.lvlb li.me{background:var(--red);color:#fff}
 .lvlb .r{width:1.6em;text-align:right;font:900 11px var(--disp)}.lvlb .p{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lvlb .s{font-weight:700;white-space:nowrap}.lvlb .ld{justify-content:center;opacity:.7}
-.lvf{display:flex;gap:6px}.sg{display:flex;flex-direction:column;gap:7px;width:100%;text-align:left}.sf{display:flex;flex-direction:column;gap:2px;font:700 11px var(--mono);color:var(--ink)}.sf input{font:600 15px var(--mono);min-height:40px;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}.sc{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.3;color:var(--ink)}.sc input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#de5947}.sc[hidden]{display:none}.sgo{background:#de5947;margin-top:2px}.se:empty{display:none}.lvf input{font:700 14px var(--mono);min-height:40px;width:14ch;padding:0 12px;border:4px solid var(--ink);border-radius:99px}.lvf button{min-height:40px;padding:0 14px;background:var(--red)}
+.lvf{display:flex;gap:6px}.lnk{color:inherit;text-decoration:underline;font-weight:700}.conf{text-align:left;font-size:12px;line-height:1.4;color:var(--ink);display:flex;flex-direction:column;gap:8px}.conf p{margin:0}.sg{display:flex;flex-direction:column;gap:7px;width:100%;text-align:left}.sf{display:flex;flex-direction:column;gap:2px;font:700 11px var(--mono);color:var(--ink)}.sf input{font:600 15px var(--mono);min-height:40px;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}.sc{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.3;color:var(--ink)}.sc input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#de5947}.sc[hidden]{display:none}.sgo{background:#de5947;margin-top:2px}.se:empty{display:none}.lvf input{font:700 14px var(--mono);min-height:40px;width:14ch;padding:0 12px;border:4px solid var(--ink);border-radius:99px}.lvf button{min-height:40px;padding:0 14px;background:var(--red)}
 .coll{width:100%;border-top:3px dashed rgba(20,16,16,.25);padding-top:8px;display:flex;flex-direction:column;gap:6px;align-items:center}.coll.done .ch b{color:var(--red)}
 .ch{display:flex;justify-content:space-between;width:100%;font:900 13px var(--disp);padding:0 4px}.cbn{font-size:11px!important;font-weight:700}
 .days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
@@ -221,7 +221,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 <button id="go" type="button">Jeu solo</button>
 <button id="adv" type="button">Mode aventure</button>
 <button id="lbb" type="button">Classement</button>
-<div id="kw"><p class="keys">← → ou A / D pour bouger · sur mobile, touche la gauche ou la droite de l'écran · P pour pause</p></div>
+<div id="kw"><p class="keys">← → ou A / D pour bouger · sur mobile, touche la gauche ou la droite de l'écran · P pour pause · <a href="#" id="conf" class="lnk">Confidentialité</a></p></div>
 <canvas id="mas" width="240" height="240" aria-hidden="true"></canvas>
 <div id="lb" role="dialog" aria-label="Classement" hidden><h3>Classement</h3><p id="lbm"></p><ol id="lbl"></ol><button id="lbx" type="button">Retour</button></div>
 </div>
@@ -1309,12 +1309,22 @@ function loop(t){
 let menuT=0;
 function drawMas(){waving=!gliding;const o=cx;cx=mc;mc.setTransform(1,0,0,1,0,0);mc.clearRect(0,0,mas.width,mas.height);
   mc.setTransform(3.4,0,0,3.4,mas.width/2,mas.height*0.88);hero(0,0,gliding?-1:0,1,0,false,skin);waving=false;cx=o}
+function showConf(back){popup('Confidentialité',`<div class="conf">
+<p><b>Qui garde tes données ?</b><br>Le restaurant Piou! Piou!, 3 cours Berriat, 38000 Grenoble.</p>
+<p><b>Quelles données ?</b><br>À l'inscription au Mode aventure : prénom, nom, date de naissance, email et pseudo. Pendant le jeu : ton pseudo, tes scores et tes échanges de cartes.</p>
+<p><b>Pourquoi ?</b><br>Uniquement pour le jeu : ton inscription, les classements et les échanges de cartes entre joueurs. On s'appuie sur ton accord, que tu donnes en cochant la case.</p>
+<p><b>Ce qu'on ne fait pas</b><br>Pas de pub, pas de newsletter, pas de vente ni de partage de tes données. Seul ton pseudo est visible par les autres joueurs.</p>
+<p><b>Où sont-elles ?</b><br>Chez notre hébergeur (Supabase). Ta progression (cartes, étoiles, P!) reste sur ton téléphone. Pas de cookies publicitaires.</p>
+<p><b>Combien de temps ?</b><br>Jusqu'à 3 ans après ton inscription, ou moins si tu demandes leur suppression.</p>
+<p><b>Moins de 15 ans</b><br>Il faut l'accord de tes parents pour t'inscrire.</p>
+<p><b>Tes droits</b><br>Tu peux consulter, corriger ou faire supprimer tes données, et retirer ton accord : écris-nous au 3 cours Berriat, 38000 Grenoble, ou demande-le au comptoir. Tu peux aussi contacter la CNIL (cnil.fr).</p></div>`,[['Retour',null,back||null]])}
+document.getElementById('conf').onclick=e=>{e.preventDefault();showConf()};
 const enterAdv=()=>{showMap();if(dailyCheck())setTimeout(showDaily,350)};
 let inscrit=false;try{inscrit=!!localStorage.getItem('pioupiouInscrit')}catch(e){}
 function signup(){const f=(n,l,t,a)=>'<label class="sf"><span>'+l+'</span><input name="'+n+'" type="'+t+'" '+(a||'')+' required></label>';
   popup('Inscription','<p>Pour jouer au Mode aventure, inscris-toi une seule fois.</p><form id="sgf" class="sg" novalidate>'+f('prenom','Prénom','text','maxlength="40" autocomplete="given-name"')+f('nom','Nom','text','maxlength="40" autocomplete="family-name"')+f('naissance','Date de naissance','date','max="'+new Date().toISOString().slice(0,10)+'" min="1900-01-01"')+f('email','Email','email','maxlength="120" autocomplete="email"')+f('pseudo','Pseudo (visible dans les classements)','text','maxlength="16" autocomplete="nickname"')+
-   '<label class="sc pa" hidden><input type="checkbox" name="parents"><span>Tu as moins de 15 ans : <b>tes parents sont d\'accord</b> pour que tu t\'inscrives.</span></label><label class="sc"><input type="checkbox" name="ok" required><span>J\'accepte que Piou! Piou! garde ces informations pour le jeu (inscription, classements, échanges de cartes). Elles ne sont ni vendues ni partagées.</span></label><p class="se pb"></p><button type="submit" class="sgo">C\'est parti !</button></form>',[['Plus tard']]);
-  const fm=pop_.querySelector('#sgf'),er=fm.querySelector('.se'),pa=fm.querySelector('.pa');fm.pseudo.value=pseudo||'';
+   '<label class="sc pa" hidden><input type="checkbox" name="parents"><span>Tu as moins de 15 ans : <b>tes parents sont d\'accord</b> pour que tu t\'inscrives.</span></label><label class="sc"><input type="checkbox" name="ok" required><span>J\'accepte que Piou! Piou! garde ces informations pour le jeu (inscription, classements, échanges de cartes). Elles ne sont ni vendues ni partagées. <a href="#" class="lnk cfl">Lire la confidentialité</a></span></label><p class="se pb"></p><button type="submit" class="sgo">C\'est parti !</button></form>',[['Plus tard']]);
+  const fm=pop_.querySelector('#sgf'),er=fm.querySelector('.se'),pa=fm.querySelector('.pa');fm.querySelector('.cfl').onclick=e=>{e.preventDefault();e.stopPropagation();const sv={};['prenom','nom','naissance','email','pseudo'].forEach(k=>sv[k]=fm[k].value);showConf(()=>{signup();const f2=pop_.querySelector('#sgf');for(const k in sv)f2[k].value=sv[k];f2.naissance.onchange()})};fm.pseudo.value=pseudo||'';
   const age=()=>{const v=fm.naissance.value;if(!v)return null;const d=new Date(v+'T00:00'),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
   fm.naissance.onchange=()=>{const a=age();pa.hidden=!(a!=null&&a<15)};
   fm.onsubmit=e=>{e.preventDefault();const v=k=>fm[k].value.trim().replace(/\s+/g,' '),a=age();let m='';
