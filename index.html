@@ -842,7 +842,7 @@ const COLLS=[
 const CARDS=[
  {n:'Le Piou!',img:'skin0.png'},{n:'Schuss Chick',img:'skin1.png'},{n:'Wheelie Chick',img:'skin2.png'},{n:'Wave Nugget',img:'skin3.png'},{n:'Cheesy Bun',img:'bun-open.png'},{n:'Le Piou! qui vole',img:'skin0b.png',rare:1},
  {n:'Sexy Pépite',img:'wings.png'},{n:'Frites',art:'frites'},{n:'Bun nature',img:'plat-n.png'},{n:'Bun à la crème',img:'plat-b.png'},{n:'Bun tout rond',img:'plat-m.png'},{n:'Super Tender',img:'tender-bite.png',fr:0,rare:1},
- {n:'Sauce Piou!',img:'sauce-rouge.png'},{n:'Aji Verde',img:'sauce-verte.png'},{n:'Le Piment',art:'piment'},{n:'Bun à ressort',img:'bun-up.png'},{n:'Neon Love',img:'neon-love.png'},{n:'Spicy Trip',art:'fusee',rare:1},
+ {n:'Sauce Piou!',img:'sauce-rouge.png'},{n:'Aji Verde',img:'sauce-verte.png'},{n:'Le Piment',art:'piment'},{n:'Bun à ressort',img:'bun-up.png'},{n:'Neon Love',img:'love-card.png'},{n:'Spicy Trip',art:'fusee',rare:1},
  {n:'Le Sapin',art:'sapin'},{n:'Le Cadeau',art:'cadeau'},{n:'Sucre d\'orge',art:'canne'},{n:'Flocon',art:'flocon'},{n:'Bonnet de Noël',art:'bonnet'},{n:'Le Grand Givré',art:'givre',rare:1},
  {n:'Planète Piou',art:'planete'},{n:'La Lune',art:'lune'},{n:'Étoile filante',art:'etoile'},{n:'Nuage doudou',art:'nuage'},{n:'Tender croqué',img:'tender-bite.png',fr:5},{n:'Burger Ange',img:'ange.png',rare:1}];
 CARDS.forEach((k,i)=>{k.col=Math.floor(i/6);k.c=COLLS[k.col].c;if(k.img){k.i=new Image();k.i.src=k.img}});
@@ -1092,7 +1092,7 @@ let inv={aim:0,bou:0,pro:0,sol:0,dia:0};try{inv=Object.assign(inv,JSON.parse(loc
 let hintInv=0;try{hintInv=+localStorage.getItem('pioupiouHintInv')||0}catch(e){}
 const saveInv=()=>{try{localStorage.setItem('pioupiouInv',JSON.stringify(inv))}catch(e){}};
 const invEl=mk('div','inv');invEl.hidden=true;frame.append(invEl);
-function icoCanvas(t){const c=document.createElement('canvas');c.width=c.height=88;c.className='ic';const g=c.getContext('2d'),o=cx;cx=g;g.scale(2,2);t=='aim'?magnet(22,20,1.25):t=='bou'?shieldIc(22,22,1.35):t=='pro'?proutIc(22,22,1.2):t=='sol'?trampIc(22,22,1):diaIc(22,22,1);cx=o;return c}
+function icoCanvas(t){const c=document.createElement('canvas');c.width=c.height=88;c.className='ic';const g=c.getContext('2d'),o=cx;cx=g;g.scale(2,2);t=='aim'?magnet(22,24.5,1.2):t=='bou'?shieldIc(22,22,1.35):t=='pro'?proutIc(22,22,1.2):t=='sol'?trampIc(22,22,1):diaIc(22,22,1);cx=o;return c}
 function diaIc(x,y,s){cx.save();cx.translate(x,y);cx.scale(s,s);cx.lineJoin='round';cx.strokeStyle=OL;cx.lineWidth=2.6;cx.fillStyle='#9a6233';
   cx.beginPath();cx.moveTo(-16,14);cx.quadraticCurveTo(-18,4,-8,4);cx.quadraticCurveTo(-12,-4,-3,-6);cx.quadraticCurveTo(-4,-14,4,-16);cx.quadraticCurveTo(6,-8,8,-6);cx.quadraticCurveTo(14,-3,10,4);cx.quadraticCurveTo(19,5,16,14);cx.closePath();cx.fill();cx.stroke();
   cx.fillStyle='#fff';cx.beginPath();cx.arc(-4,4,3.4,0,7);cx.arc(5,4,3.4,0,7);cx.fill();cx.fillStyle=OL;cx.beginPath();cx.arc(-3.4,4.6,1.6,0,7);cx.arc(5.6,4.6,1.6,0,7);cx.fill();cx.lineWidth=2;cx.beginPath();cx.arc(1,9,3.5,.2,2.9);cx.stroke();
