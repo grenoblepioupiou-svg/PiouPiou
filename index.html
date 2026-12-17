@@ -1335,7 +1335,7 @@ function wheelCanvas(){const c=document.createElement('canvas');c.width=c.height
   WHEEL.forEach((w,i)=>{g.beginPath();g.moveTo(0,0);g.arc(0,0,210,i*a-Math.PI/2-a/2,(i+1)*a-Math.PI/2-a/2);g.closePath();g.fillStyle=w[3];g.fill();g.lineWidth=6;g.strokeStyle='#141010';g.stroke();
     g.save();g.rotate(i*a-Math.PI/2);g.fillStyle='#141010';const ff=getComputedStyle(document.body).getPropertyValue('--disp');let fz=26;g.font='900 '+fz+'px '+ff;const tw=g.measureText(w[2]).width;if(tw>140){fz=Math.floor(fz*140/tw);g.font='900 '+fz+'px '+ff}g.textAlign='right';g.textBaseline='middle';g.fillText(w[2],192,1);g.restore()});
   g.beginPath();g.arc(0,0,210,0,7);g.lineWidth=12;g.stroke();g.beginPath();g.arc(0,0,30,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=6;g.stroke();return c}
-function showWheel(){const used=roueDay==dayKey();popup('Roue de la chance','<div class="whl"><div class="wpt"></div></div><p class="wr">'+(used?'Déjà tournée aujourd\'hui. <b>'+nextIn()+'</b>':'1 tour gratuit par jour !')+'</p>',used?[['Retour']]:[['Tourner !','#de5947',spin],['Retour']]);
+function showWheel(){const used=roueDay==dayKey();popup('Roue de la chance','<div class="whl"><div class="wpt"></div></div><p class="wr">'+(used?'Déjà tournée aujourd\'hui.<br><b>'+nextIn()+'</b>':'1 tour gratuit par jour !')+'</p>',used?[['Retour']]:[['Tourner !','#de5947',spin],['Retour']]);
   const wc=wheelCanvas();pop_.querySelector('.whl').prepend(wc);
   function spin(){pop_.hidden=false;if(roueDay==dayKey())return;roueDay=dayKey();setTimeout(()=>{if(!map.hidden)mapBadges()},50);try{localStorage.setItem('pioupiouRoue',roueDay)}catch(e){}
     pop_.querySelectorAll('.pbt button').forEach(b=>b.disabled=true);let r=Math.random()*WW.reduce((a,b)=>a+b),k=0;while(r>=WW[k]){r-=WW[k];k++}
