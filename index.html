@@ -148,7 +148,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 .sts span{color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke}.sts span.on{color:var(--sand)}
 .cds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .cds canvas{width:110px;height:auto;display:block}
-.cds.grid canvas{width:84px}.cds.sm canvas{width:62px}
+.cds.grid canvas{width:84px}.cw{position:relative;padding:0;min-height:0;border:0;background:none;display:block}.cx{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:10px;font:900 11px var(--disp);padding:1px 5px}.cbig canvas{width:150px}.trl{display:flex;flex-direction:column;gap:6px;width:100%}.tr{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px;font-size:11px;text-align:left}.tr span{flex:1;display:flex;flex-direction:column}.tr small{opacity:.7}.tr button{min-height:30px;padding:2px 8px;font-size:10px}.tlk{width:100%;font:12px var(--mono);padding:8px;border:3px solid var(--ink);border-radius:10px;-webkit-user-select:all;user-select:all}.tcs{display:flex;align-items:center;gap:10px;justify-content:center}.tcs canvas{width:100px}.tar{font:900 26px var(--disp);color:var(--ink)}.cds.sm canvas{width:62px}
 .cd.no{opacity:.85}
 #inv{position:absolute;left:8px;top:30%;z-index:2;display:flex;flex-direction:column;gap:9px}#inv[hidden]{display:none}
 .ivb{width:48px;height:48px;min-height:0;padding:0;border-radius:16px;border-width:4px;background:rgba(255,255,255,.92);position:relative;display:grid;place-items:center}.ivb canvas{width:36px;height:36px}
@@ -161,7 +161,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 .lvlb ol{list-style:none;margin:0;padding:4px;width:100%;background:#fff;border:4px solid var(--ink);border-radius:12px;max-height:150px;overflow:auto}
 .lvlb li{display:flex;gap:8px;padding:3px 8px;border-radius:8px;font-size:11.5px}.lvlb li:nth-child(even){background:var(--paper)}.lvlb li.me{background:var(--red);color:#fff}
 .lvlb .r{width:1.6em;text-align:right;font:900 11px var(--disp)}.lvlb .p{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lvlb .s{font-weight:700;white-space:nowrap}.lvlb .ld{justify-content:center;opacity:.7}
-.lvf{display:flex;gap:6px}.lvf input{font:700 14px var(--mono);min-height:40px;width:14ch;padding:0 12px;border:4px solid var(--ink);border-radius:99px}.lvf button{min-height:40px;padding:0 14px;background:var(--red)}
+.lvf{display:flex;gap:6px}.sg{display:flex;flex-direction:column;gap:7px;width:100%;text-align:left}.sf{display:flex;flex-direction:column;gap:2px;font:700 11px var(--mono);color:var(--ink)}.sf input{font:600 15px var(--mono);min-height:40px;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}.sc{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.3;color:var(--ink)}.sc input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#de5947}.sc[hidden]{display:none}.sgo{background:#de5947;margin-top:2px}.se:empty{display:none}.lvf input{font:700 14px var(--mono);min-height:40px;width:14ch;padding:0 12px;border:4px solid var(--ink);border-radius:99px}.lvf button{min-height:40px;padding:0 14px;background:var(--red)}
 .coll{width:100%;border-top:3px dashed rgba(20,16,16,.25);padding-top:8px;display:flex;flex-direction:column;gap:6px;align-items:center}.coll.done .ch b{color:var(--red)}
 .ch{display:flex;justify-content:space-between;width:100%;font:900 13px var(--disp);padding:0 4px}.cbn{font-size:11px!important;font-weight:700}
 .days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
@@ -875,7 +875,7 @@ function cardArt(g,a){const o=cx;cx=g;g.save();g.translate(90,96);
   else if(a=='etoile'){g.lineCap='round';g.strokeStyle='#fff';g.lineWidth=7;for(const d of[0,14,28]){g.beginPath();g.moveTo(-60+d*.3,40-d);g.lineTo(-14,6-d*.4);g.stroke()}g.fillStyle='#f2c230';g.strokeStyle=OL;g.lineWidth=4;g.lineJoin='round';g.beginPath();for(let i=0;i<10;i++){const an=-Math.PI/2+i*Math.PI/5,r=i%2?16:38;g.lineTo(14+Math.cos(an)*r,-12+Math.sin(an)*r)}g.closePath();g.fill();g.stroke()}
   else if(a=='nuage'){g.scale(1,1);cloud(-62,-4,124,'#e3d9ff','#c9b6ff');g.fillStyle=OL;g.beginPath();g.arc(-12,6,3.5,0,7);g.arc(12,6,3.5,0,7);g.fill();g.lineWidth=3;g.strokeStyle=OL;g.beginPath();g.arc(0,12,7,.3,2.8);g.stroke()}
   g.restore();cx=o}
-function cardCanvas(i,big){const k=CARDS[i],own=cards[i]>0,s=big?2:1,c=document.createElement('canvas');c.width=180*s;c.height=240*s;c.className='cd'+(own?'':' no');
+function cardCanvas(i,big,show){const k=CARDS[i],own=show||cards[i]>0,s=big?2:1,c=document.createElement('canvas');c.width=180*s;c.height=240*s;c.className='cd'+(own?'':' no');
   const g=c.getContext('2d');g.scale(s,s);const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)};
   g.fillStyle=own?k.c:'#d9d2d0';rr(4,4,172,232,18);g.fill();g.lineWidth=8;g.strokeStyle=OL;g.stroke();
   g.fillStyle=own?'#fff':'#ece6e4';rr(18,18,144,150,12);g.fill();g.lineWidth=4;g.stroke();
@@ -922,7 +922,7 @@ function popup(title,html,btns){pop_.innerHTML='<div class="box"><h3></h3><div c
 // carte des niveaux
 const map=mk('div','map','ov');map.hidden=true;map.innerHTML='<div class="mh"><h3>Aventure · Noël</h3><span id="mst"></span></div><div class="mtop"><button type="button" id="mdef"></button><button type="button" id="mrou">Roue<small>de la chance</small></button></div><div id="mp"><svg id="mpl" aria-hidden="true"></svg><div id="mpi"></div></div><div class="mb"><button type="button" id="mbrd">Parcours</button><button type="button" id="mcol">Cartes</button><button type="button" id="mque">Quêtes</button><button type="button" id="mday">Cadeau</button></div><button type="button" id="mpx">Retour</button>'+(DEMO?'<div class="demo"><button type="button" id="dall">Démo : tout débloquer</button><button type="button" id="dnext">Démo : jour suivant</button><button type="button" id="dinv">Démo : +3 bonus</button></div>':'');frame.append(map);
 const NODE_H=96;let mapAt=-1;
-function showMap(){pop_.hidden=true;lvO.hidden=true;map.hidden=false;const inner=map.querySelector('#mpi'),svg=map.querySelector('#mpl');inner.innerHTML='';
+function showMap(){syncTrades();pop_.hidden=true;lvO.hidden=true;map.hidden=false;const inner=map.querySelector('#mpi'),svg=map.querySelector('#mpl');inner.innerHTML='';
   const n=LV.length,H2=n*NODE_H+60;inner.style.height=H2+'px';svg.setAttribute('viewBox','0 0 300 '+H2);svg.style.height=H2+'px';let pts='';
   let tot=0;LV.forEach((L,i)=>{const s=lvStars[i]||0;tot+=s;const x=150+Math.sin(i*1.25)*88,y=H2-50-i*NODE_H;pts+=x+','+y+' ';
     const b=mk('button',null,'nd');b.type='button';const op=isOpen(i);b.classList.add(!op?'lock':s?'done':'cur');if(L.g=='boss')b.classList.add('boss');if(L.sec)b.classList.add('sec');if(i==NMAIN){const g=mk('div',null,'gate');g.style.top=(y+NODE_H/2+6)+'px';const ms=mainStars();g.innerHTML='<b>✦ Monde secret ✦</b><span>'+(ms>=SEC_NEED?'Ouvert !':'Il te faut '+SEC_NEED+' ★ (tu en as '+ms+')')+'</span>';inner.append(g)}
@@ -940,10 +940,61 @@ map.querySelector('#mpx').onclick=()=>{map.hidden=true;toMenu()};
 map.querySelector('#mcol').onclick=()=>showCol();map.querySelector('#mdef').onclick=()=>lvIntro(DEFI_I);map.querySelector('#mrou').onclick=()=>showWheel();map.querySelector('#mque').onclick=()=>showQuests();map.querySelector('#mbrd').onclick=()=>showBoard();map.querySelector('#mday').onclick=()=>showDaily();
 if(DEMO){map.querySelector('#dall').onclick=()=>{demoAll=true;showMap()};map.querySelector('#dnext').onclick=()=>{dayOff++;showDaily()};map.querySelector('#dinv').onclick=()=>{for(const k in inv)inv[k]=Math.min(9,inv[k]+3);saveInv();popup('Réserve remplie','<p>+3 aimants, boucliers, prouts, barres de sécurité et diarrhées. Lance un niveau : ils sont à gauche !</p>',[['OK']])}}
 // collection
-function showCol(){let h='<p>Complète une collection de 6 cartes pour débloquer son bonus. Les cartes se trouvent dans les cadeaux des niveaux, du Parcours et de la connexion du jour.</p>';
+function showCol(){syncTrades();let h='<p>Complète une collection de 6 cartes pour débloquer son bonus. <b>Touche une carte</b> pour l\'offrir ou l\'échanger avec un ami (doubles seulement).</p>';
+  const tl=trades.filter(t=>t.statut=='ouvert'||t.statut=='accepte');
+  if(tl.length){h+='<div class="coll"><div class="ch"><b>Mes échanges en cours</b><span>'+tl.length+'</span></div><div class="trl">';tl.forEach(t=>{h+='<div class="tr"><span>'+(t.veut==null?'Don : <b>'+CARDS[t.carte].n+'</b>':'<b>'+CARDS[t.carte].n+'</b> contre <b>'+CARDS[t.veut].n+'</b>')+'<small>En attente de ton ami</small></span><button type="button" data-ts="'+t.code+'">Lien</button><button type="button" data-tc="'+t.code+'">Annuler</button></div>'});h+='</div></div>'}
   COLLS.forEach((C,ci)=>{h+='<div class="coll'+(collDone[ci]?' done':'')+'"><div class="ch"><b>'+C.n+'</b><span>'+collOwn(ci)+' / 6</span></div><div class="cds grid" data-c="'+ci+'"></div><p class="cbn">'+(collDone[ci]?'✓ Bonus actif : ':'Bonus : ')+C.b+'</p></div>'});
   popup('Mes cartes',h,[['Retour']]);
-  pop_.querySelectorAll('.cds[data-c]').forEach(g=>{const ci=+g.dataset.c;CARDS.forEach((k,i)=>{if(k.col==ci)g.append(cardCanvas(i))})})}
+  pop_.querySelectorAll('.cds[data-c]').forEach(g=>{const ci=+g.dataset.c;CARDS.forEach((k,i)=>{if(k.col!=ci)return;const w=mk('button','','cw');w.type='button';w.append(cardCanvas(i));w.onclick=()=>showCard(i);g.append(w)})});
+  pop_.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{const t=trades.find(x=>x.code==b.dataset.ts);if(t)shareTrade(t)});
+  pop_.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>cancelTrade(b.dataset.tc))}
+// ===== échanges de cartes entre joueurs =====
+let trades=[];try{trades=JSON.parse(localStorage.getItem('pioupiouEchanges')||'[]')}catch(e){}
+const saveTrades=()=>{try{localStorage.setItem('pioupiouEchanges',JSON.stringify(trades.slice(-60)))}catch(e){}};
+const rpc=(fn,args)=>fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH(),body:JSON.stringify(args)}).then(r=>r.ok?r.json():Promise.reject(r.status));
+const canTrade=i=>!CARDS[i].rare&&cards[i]>1;
+function askPseudo(then){if(pseudo){then();return}popup('Ton pseudo','<p>Ton ami verra ce nom sur la carte.</p><form class="lvf" id="psf"><input maxlength="16" placeholder="Ton pseudo" aria-label="Ton pseudo" autocomplete="nickname"><button type="submit">OK</button></form>',[['Retour']]);
+  const f=pop_.querySelector('#psf'),inp=f.querySelector('input');inp.focus();f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim().replace(/\s+/g,' ').slice(0,16);if(v.length<2){inp.focus();return}pseudo=v;try{localStorage.setItem('pioupiouPseudo',v)}catch(e){};pop_.hidden=true;then()}}
+function showCard(i){const k=CARDS[i],n=cards[i]||0;let h='<div class="cbig"></div><p>'+(n?'Tu l\'as en <b>'+n+' exemplaire'+(n>1?'s':'')+'</b>.':'Tu n\'as pas encore cette carte.')+'</p>';
+  let bt=[];if(k.rare)h+='<p class="pb">★ Carte rare : elle ne s\'échange pas.</p>';
+  else if(n>1){bt=[['Offrir à un ami','#7fcca9',()=>askPseudo(()=>makeTrade(i,null))],['Proposer un échange','#f0b35a',()=>pickWanted(i)]]}
+  else if(n==1)h+='<p class="pb">Il te faut un double pour l\'offrir ou l\'échanger.</p>';
+  else bt=[['Demander à un ami','#f0b35a',()=>pickOffer(i)]];
+  popup(k.n,h,bt.concat([['Retour',null,showCol]]));pop_.querySelector('.cbig').append(cardCanvas(i,true,true))}
+function cardPick(title,txt,list,cb){popup(title,'<p>'+txt+'</p><div class="cds grid pk"></div>',[['Retour',null,showCol]]);const g=pop_.querySelector('.pk');
+  if(!list.length)g.innerHTML='<p>Aucune carte possible pour l\'instant.</p>';list.forEach(j=>{const w=mk('button','','cw');w.type='button';w.append(cardCanvas(j,false,true));w.onclick=()=>cb(j);g.append(w)})}
+function pickWanted(i){cardPick('Échanger '+CARDS[i].n,'Choisis la carte que tu veux <b>en échange</b> :',CARDS.map((k,j)=>j).filter(j=>j!=i&&!CARDS[j].rare).sort((a,b)=>(cards[a]>0)-(cards[b]>0)),j=>askPseudo(()=>makeTrade(i,j)))}
+function pickOffer(want){cardPick('Demander '+CARDS[want].n,'Choisis le double que tu donnes <b>en échange</b> :',CARDS.map((k,j)=>j).filter(j=>j!=want&&canTrade(j)),j=>askPseudo(()=>makeTrade(j,want)))}
+function makeTrade(i,j){if(!canTrade(i))return;popup('Un instant…','<p>Préparation du lien…</p>',[]);
+  rpc('creer_echange',{p_de:pseudo,p_carte:i,p_veut:j}).then(r=>{cards[i]--;saveCards();const t={code:r.code,cle:r.cle,carte:i,veut:j,statut:'ouvert'};trades.push(t);saveTrades();shareTrade(t,true)})
+  .catch(e=>popup('Oups','<p>'+(e==400?'Tu as déjà trop d\'échanges en cours. Annules-en ou attends qu\'ils soient acceptés.':'Les échanges ne sont pas encore disponibles. Réessaie plus tard !')+'</p>',[['Retour',null,showCol]]))}
+const tradeUrl=t=>location.origin+location.pathname+'?carte='+t.code;
+function shareTrade(t,fresh){const u=tradeUrl(t),msg=t.veut==null?'Piou! Piou! : je t\'offre la carte '+CARDS[t.carte].n+' ! Récupère-la ici :':'Piou! Piou! : je te propose ma carte '+CARDS[t.carte].n+' contre ta carte '+CARDS[t.veut].n+'. Accepte ici :';
+  popup(fresh?'Lien prêt !':'Ton lien','<p>'+(t.veut==null?'Envoie ce lien à ton ami : il recevra <b>'+CARDS[t.carte].n+'</b>.':'Envoie ce lien à ton ami : il reçoit <b>'+CARDS[t.carte].n+'</b>, et toi <b>'+CARDS[t.veut].n+'</b> dès qu\'il accepte.')+'</p><input class="tlk" readonly value="'+u+'"><p class="pb">Valable 7 jours. Ta carte est mise de côté : si tu annules, elle revient.</p>',
+   (navigator.share?[['Partager','#de5947',()=>{navigator.share({title:'Piou! Piou!',text:msg,url:u}).catch(()=>{});shareTrade(t)}]]:[]).concat([['Copier le lien',navigator.share?null:'#de5947',()=>{(navigator.clipboard?navigator.clipboard.writeText(msg+' '+u):Promise.reject()).then(()=>toast('<b>Lien copié !</b><span>Colle-le dans un message à ton ami</span>')).catch(()=>{});shareTrade(t)}],['Retour',null,showCol]]));
+  const inp=pop_.querySelector('.tlk');inp.onclick=()=>inp.select()}
+function cancelTrade(code){const t=trades.find(x=>x.code==code);if(!t)return;rpc('annuler_echange',{p_code:t.code,p_cle:t.cle}).then(v=>{if(v!=null){cards[t.carte]++;saveCards();t.statut='annule';saveTrades();toast('<b>Échange annulé</b><span>'+CARDS[t.carte].n+' revient dans ta collection</span>')}else syncTrades(true);setTimeout(showCol,300)}).catch(()=>toast('<b>Oups</b><span>Pas de connexion, réessaie</span>'))}
+let syncAt=0;function syncTrades(force){if(!lbOn||(!force&&Date.now()-syncAt<15000))return;syncAt=Date.now();
+  trades.filter(t=>t.statut=='ouvert'||t.statut=='accepte').forEach(t=>rpc('suivre_echange',{p_code:t.code,p_cle:t.cle}).then(r=>{if(!r)return;
+    if(t.veut==null&&r.statut=='fini'){t.statut='fini';saveTrades();toast('<b>Carte reçue par '+(r.par||'ton ami')+' !</b><span>'+CARDS[t.carte].n+'</span>')}
+    else if(t.veut!=null&&(r.statut=='accepte'))rpc('finir_echange',{p_code:t.code,p_cle:t.cle}).then(v=>{if(v==null)return;cards[v]++;saveCards();t.statut='fini';saveTrades();toast('<b>Échange réussi avec '+(r.par||'ton ami')+' !</b><span>Tu reçois '+CARDS[v].n+'</span>');setTimeout(()=>checkDeck(),2800)});
+    else if(r.statut=='annule'||r.statut=='fini'){t.statut=r.statut;saveTrades()}}).catch(()=>{}))}
+function openTradeLink(code){popup('Échange de cartes','<p>Chargement…</p>',[]);
+  rpc('voir_echange',{p_code:code}).then(r=>{if(!r){popup('Lien inconnu','<p>Ce lien d\'échange n\'existe pas.</p>',[['OK']]);return}
+    const x=CARDS[r.carte],y=r.veut!=null?CARDS[r.veut]:null;
+    if(r.statut!='ouvert'){popup('Trop tard !','<p>'+(r.statut=='expire'?'Ce lien a expiré.':'Ce lien a déjà été utilisé.')+'</p>',[['OK']]);return}
+    if(pseudo&&r.de===pseudo){popup('C\'est ton lien !','<p>Envoie-le à un ami pour qu\'il le récupère.</p>',[['OK']]);return}
+    const can=!y||(cards[r.veut]>1&&!y.rare);
+    popup(y?'Proposition d\'échange':'Cadeau !','<p><b class="tpz"></b> '+(y?'te propose un échange :':'t\'offre une carte !')+'</p><div class="tcs"><div class="tcx"></div>'+(y?'<span class="tar">⇄</span><div class="tcy"></div>':'')+'</div>'+(y?'<p>Tu reçois <b>'+x.n+'</b> et tu donnes <b>'+y.n+'</b>.</p>'+(can?'':'<p class="pb">Il te faut la carte '+y.n+' en double pour accepter.</p>'):''),
+      (can?[[y?'Accepter l\'échange':'Récupérer','#de5947',()=>askPseudo(()=>acceptTrade(code,r))]]:[]).concat([['Plus tard']]));
+    pop_.querySelector('.tpz').textContent=r.de;pop_.querySelector('.tcx').append(cardCanvas(r.carte,false,true));if(y)pop_.querySelector('.tcy').append(cardCanvas(r.veut,false,true))})
+  .catch(()=>popup('Oups','<p>Impossible de charger l\'échange. Vérifie ta connexion et rouvre le lien.</p>',[['OK']]))}
+function acceptTrade(code,r){if(r.veut!=null&&!(cards[r.veut]>1))return;
+  rpc('accepter_echange',{p_code:code,p_par:pseudo}).then(a=>{if(!a){popup('Trop tard !','<p>Ce lien a déjà été utilisé.</p>',[['OK']]);return}
+    if(a.veut!=null){cards[a.veut]--}cards[a.carte]++;saveCards();sfx('youpi');
+    popup('Carte reçue !','<div class="cbig"></div><p><b>'+CARDS[a.carte].n+'</b> rejoint ta collection'+(a.veut!=null?' ('+CARDS[a.veut].n+' part chez '+a.de+')':'')+'.</p>',[['Super !',null,()=>checkDeck()]]);pop_.querySelector('.cbig').append(cardCanvas(a.carte,true))})
+  .catch(()=>popup('Oups','<p>Impossible d\'accepter pour l\'instant. Réessaie dans un moment.</p>',[['OK']]))}
+{const q=new URLSearchParams(location.search).get('carte');if(q&&/^[A-Za-z0-9]{6,12}$/.test(q)){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>openTradeLink(q),600)}}
 // écran niveau (intro / gagné / perdu)
 const lvO=mk('div','lv','ov');lvO.hidden=true;frame.append(lvO);
 function lvScreen(title,body,btns){lvO.innerHTML='<div class="box"><h3></h3><div class="pc"></div><div class="pbt"></div></div>';lvO.querySelector('h3').textContent=title;lvO.querySelector('.pc').innerHTML=body;
@@ -1258,7 +1309,21 @@ function loop(t){
 let menuT=0;
 function drawMas(){waving=!gliding;const o=cx;cx=mc;mc.setTransform(1,0,0,1,0,0);mc.clearRect(0,0,mas.width,mas.height);
   mc.setTransform(3.4,0,0,3.4,mas.width/2,mas.height*0.88);hero(0,0,gliding?-1:0,1,0,false,skin);waving=false;cx=o}
-document.getElementById('adv').onclick=()=>{showMap();if(dailyCheck())setTimeout(showDaily,350)};
+const enterAdv=()=>{showMap();if(dailyCheck())setTimeout(showDaily,350)};
+let inscrit=false;try{inscrit=!!localStorage.getItem('pioupiouInscrit')}catch(e){}
+function signup(){const f=(n,l,t,a)=>'<label class="sf"><span>'+l+'</span><input name="'+n+'" type="'+t+'" '+(a||'')+' required></label>';
+  popup('Inscription','<p>Pour jouer au Mode aventure, inscris-toi une seule fois.</p><form id="sgf" class="sg" novalidate>'+f('prenom','Prénom','text','maxlength="40" autocomplete="given-name"')+f('nom','Nom','text','maxlength="40" autocomplete="family-name"')+f('naissance','Date de naissance','date','max="'+new Date().toISOString().slice(0,10)+'" min="1900-01-01"')+f('email','Email','email','maxlength="120" autocomplete="email"')+f('pseudo','Pseudo (visible dans les classements)','text','maxlength="16" autocomplete="nickname"')+
+   '<label class="sc pa" hidden><input type="checkbox" name="parents"><span>Tu as moins de 15 ans : <b>tes parents sont d\'accord</b> pour que tu t\'inscrives.</span></label><label class="sc"><input type="checkbox" name="ok" required><span>J\'accepte que Piou! Piou! garde ces informations pour le jeu (inscription, classements, échanges de cartes). Elles ne sont ni vendues ni partagées.</span></label><p class="se pb"></p><button type="submit" class="sgo">C\'est parti !</button></form>',[['Plus tard']]);
+  const fm=pop_.querySelector('#sgf'),er=fm.querySelector('.se'),pa=fm.querySelector('.pa');fm.pseudo.value=pseudo||'';
+  const age=()=>{const v=fm.naissance.value;if(!v)return null;const d=new Date(v+'T00:00'),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
+  fm.naissance.onchange=()=>{const a=age();pa.hidden=!(a!=null&&a<15)};
+  fm.onsubmit=e=>{e.preventDefault();const v=k=>fm[k].value.trim().replace(/\s+/g,' '),a=age();let m='';
+    if(!v('prenom')||!v('nom'))m='Indique ton prénom et ton nom.';else if(a==null||a<3||a>120)m='Indique ta date de naissance.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))m='Ton email n\'a pas l\'air correct.';else if(v('pseudo').length<2)m='Choisis un pseudo d\'au moins 2 lettres.';else if(a<15&&!fm.parents.checked)m='Il faut l\'accord de tes parents.';else if(!fm.ok.checked)m='Coche la case pour accepter.';
+    if(m){er.textContent=m;return}er.textContent='Inscription…';fm.querySelector('.sgo').disabled=true;
+    const body={pseudo:v('pseudo').slice(0,16),prenom:v('prenom').slice(0,40),nom:v('nom').slice(0,40),naissance:fm.naissance.value,email:v('email').toLowerCase().slice(0,120),accord_parental:a<15&&fm.parents.checked};
+    fetch(SB_URL+'/rest/v1/inscriptions',{method:'POST',headers:{...sbH(),Prefer:'return=minimal'},body:JSON.stringify(body)}).then(r=>{if(r.ok||r.status==409){inscrit=true;try{localStorage.setItem('pioupiouInscrit','1')}catch(e){}pseudo=body.pseudo;try{localStorage.setItem('pioupiouPseudo',pseudo)}catch(e){}pop_.hidden=true;toast('<b>Bienvenue '+body.prenom.replace(/[<>&"]/g,'')+' !</b><span>Bonne aventure</span>');enterAdv()}else return Promise.reject(r.status)})
+    .catch(()=>{er.textContent='Oups, l\'inscription n\'a pas marché. Vérifie ta connexion et réessaie.';fm.querySelector('.sgo').disabled=false})}}
+document.getElementById('adv').onclick=()=>{if(!inscrit&&lbOn){signup();return}enterAdv()};
 reset();
 requestAnimationFrame(loop);
 
