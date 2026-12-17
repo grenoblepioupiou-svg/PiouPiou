@@ -519,7 +519,7 @@ function gen(){
 }
 function puff(x,y,n,c){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-2,2),vy:rnd(-2.5,0),l:rnd(18,30),c})}
 
-function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
+function start(){try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
   view=skin;held=false;touchDir=0;keys.l=keys.r=0;reset();ghRec=[];ghT=0;ghP=0;ghOn=false;ghAhead=false;if(lvl&&hasBonus('fusee'))P.jet=90;else if(lvl&&hasBonus('ressort'))P.vy=-22;bankStart=bank;musicRestart();mDuck=1;clearTimeout(duckT);state='play';armT=performance.now()+250;paused=false;ui.hidden=true;cv.focus?.();loadSfx();music()}
 function over(){
   if(state=='over'||state=='won')return;
@@ -1101,7 +1101,7 @@ const lvO=mk('div','lv','ov');lvO.hidden=true;frame.append(lvO);
 function lvScreen(title,body,btns){lvO.innerHTML='<div class="box"><h3></h3><div class="pc"></div><div class="pbt"></div></div>';lvO.querySelector('h3').textContent=title;lvO.querySelector('.pc').innerHTML=body;
   const bt=lvO.querySelector('.pbt');for(const[l,c,f]of btns){const b=mk('button');b.type='button';b.textContent=l;if(c)b.style.background=c;b.onclick=f;bt.append(b)}lvO.hidden=false;bt.querySelector('button')?.focus()}
 const starsH=(s,big)=>'<div class="sts'+(big?' big':'')+'">'+[0,1,2].map(i=>'<span class="'+(i<s?'on':'')+'"><i class="st"></i></span>').join('')+'</div>';
-function lvIntro(i){const L=LVX(i);lvScreen(lvName(i),starsH(lvStars[i]||0)+(L.sec?'<p class="pb">✦ Monde secret : réservé aux meilleurs !</p>':'')+starVis(L,lvStars[i]||0)+(i==DEFI_I?'<div class="drw">'+(defiDone==dayKey()?'<small>Déjà réussi aujourd\'hui ! Rejoue pour le classement du jour.</small>':'<small>Récompense</small><span>2<img src="ic-cube2.png" alt="dés"></span><span><img class="qp" src="ic-cadeau.png" alt="bonus"></span><span>1<img src="ic-cartes-k.png" alt="carte"></span><span>50\u00a0P!</span>')+'</div>':'')+(L.g=='boss'?'<div class="tut">'+tRow('[chili]','Attrape le piment pour tirer')+'</div>':''),[['Jouer','#de5947',()=>startLevel(i)],['Carte',null,showMap]]);fillIcons(lvO)}
+function lvIntro(i){if(i>=0&&i<LVMUS.length)fetch(LVMUS[i]).catch(()=>{});const L=LVX(i);lvScreen(lvName(i),starsH(lvStars[i]||0)+(L.sec?'<p class="pb">✦ Monde secret : réservé aux meilleurs !</p>':'')+starVis(L,lvStars[i]||0)+(i==DEFI_I?'<div class="drw">'+(defiDone==dayKey()?'<small>Déjà réussi aujourd\'hui ! Rejoue pour le classement du jour.</small>':'<small>Récompense</small><span>2<img src="ic-cube2.png" alt="dés"></span><span><img class="qp" src="ic-cadeau.png" alt="bonus"></span><span>1<img src="ic-cartes-k.png" alt="carte"></span><span>50\u00a0P!</span>')+'</div>':'')+(L.g=='boss'?'<div class="tut">'+tRow('[chili]','Attrape le piment pour tirer')+'</div>':''),[['Jouer','#de5947',()=>startLevel(i)],['Carte',null,showMap]]);fillIcons(lvO)}
 let tutoDone=false;try{tutoDone=localStorage.getItem('pioupiouTuto')=='1'}catch(e){}
 function startLevel(i){if(!tutoDone){tutoDone=true;try{localStorage.setItem('pioupiouTuto','1')}catch(e){};lvO.hidden=true;showTuto(()=>startLevel(i));return}
   lvl=LVX(i);lvlI=i;lvO.hidden=true;map.hidden=true;start();say(lvl.g=='boss'?(lvl.sec?'BOSS SECRET !':'BOSS DE NOËL !'):lvName(i).toUpperCase(),lvl.sec||i==DEFI_I?'#f2c230':'#bfe3ff')}
@@ -1338,7 +1338,7 @@ function placePawn(i,anim){const p=bo.querySelector('#pawn');if(!p)return;const{
 function dieFace(n){const D={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]}[n];let h='';for(let k=1;k<=9;k++)h+='<i'+(D.includes(k)?' class="on"':'')+'></i>';return h}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function roll(){if(rolling||bd.rolls<1)return;rolling=true;bd.rolls--;saveBd();const btn=bo.querySelector('#roll');btn.disabled=true;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){};loadSfx();
+  try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){};loadSfx();
   const die=bo.querySelector('#die'),bm=bo.querySelector('#bm'),n=1+Math.floor(Math.random()*6);die.classList.add('spin');
   for(let i=0;i<8;i++){die.innerHTML=dieFace(1+Math.floor(Math.random()*6));tone(500+i*40,0.03,'square',0.03);await wait(70)}
   die.innerHTML=dieFace(n);die.classList.remove('spin');bm.textContent='Tu fais '+n+' !';await wait(350);
@@ -1514,7 +1514,7 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 let gliding=false;
 go.addEventListener('click',()=>{if(gliding)return;lvl=null;lvlI=-1;
   if(state!='over'||!mas.animate||getComputedStyle(mas).display=='none'||matchMedia('(prefers-reduced-motion: reduce)').matches){start();return}
-  gliding=true;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
+  gliding=true;try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
   const r=mas.getBoundingClientRect(),dx=innerWidth-r.left+20;
   const an=mas.animate([{transform:'translate(0,0) rotate(0deg)'},{transform:'translate(-12px,4px) rotate(-6deg)',offset:.15},{transform:`translate(${dx*.5}px,-${r.height*.35}px) rotate(8deg)`,offset:.6},{transform:`translate(${dx}px,-${r.height*.6}px) rotate(12deg)`}],{duration:950,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'});
   an.onfinish=()=>{gliding=false;start();an.cancel()}});
