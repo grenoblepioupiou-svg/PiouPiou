@@ -1,4 +1,4 @@
-const CACHE='pioupiou-v72';
+const CACHE='pioupiou-v73';
 const FILES=['./','index.html','logo.png','logo-w.png','neon-love.png','love-card.png','heart.png','heart-off.png','skin0.png','skin1.png','skin0b.png','skin1b.png','skin0c.png','skin1c.png','skin2.png','skin2b.png','skin3.png','skin3b.png','ange.png','tender-bite.png','music.mp3','yum.mp3','bonk.mp3','oups.mp3','youpi.mp3','tricky.mp3','wings.png','bun-up.png','bun-open.png','plat-n.png','plat-m.png','plat-b.png','sauce-rouge.png','sauce-verte.png','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
