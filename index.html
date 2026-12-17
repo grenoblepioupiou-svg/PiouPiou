@@ -1233,8 +1233,8 @@ function giftStep(){if(!lvl)return;if((invT+=1)%10==0)showInv();
   if(P.prout>0){P.prout--;if(P.vy>-14)P.vy=-14;if(Math.random()<.7)parts.push({x:P.x+rnd(-6,6),y:P.y-4,vx:rnd(-1.5,1.5),vy:rnd(1.5,3.5),l:rnd(22,36),c:['#c8e67a','#e8f3c2','#a9c95a'][Math.floor(Math.random()*3)],r:rnd(4,8)})}
   if(P.mag>0){P.mag--;for(const n of nugs.concat(gifts)){if(n.got)continue;const dx=P.x-n.x,dy=P.y-18-n.y,d=Math.hypot(dx,dy);if(d<170&&d>1){n.x+=dx/d*6;n.y+=dy/d*6}}
     for(const b of birds){if(b.dead)continue;const dx=P.x-b.x,dy=P.y-b.y,d=Math.hypot(dx,dy);if(d<190&&d>1){b.x+=dx/d*5;b.y+=dy/d*5}}}
-  for(const g of gifts){if(g.got)continue;if(Math.abs(P.x-g.x)<24&&Math.abs(P.y-18-g.y)<26){g.got=1;gTaken++;const c=giveCard();runCards.push(c);
-  pop(g.x,g.y-12,'BONUS MYSTÈRE : '+CARDS[c].n.toUpperCase()+' !','#bfe3ff');tone(660,0.08,'triangle',0.08);setTimeout(()=>tone(990,0.14,'triangle',0.08),90);buzz(20);
+  for(const g of gifts){if(g.got)continue;if(Math.abs(P.x-g.x)<24&&Math.abs(P.y-18-g.y)<26){g.got=1;gTaken++;const ks=['aim','bou','pro','sol','dia'],k=ks[Math.floor(Math.random()*5)];if(inv[k]<9)inv[k]++;saveInv();showInv();
+  pop(g.x,g.y-12,'+1 '+({aim:'AIMANT',bou:'BOUCLIER',pro:'PROUT',sol:'BARRE',dia:'DIARRHÉE'})[k]+' !','#bfe3ff');tone(660,0.08,'triangle',0.08);setTimeout(()=>tone(990,0.14,'triangle',0.08),90);buzz(20);
   for(let i=0;i<14;i++)parts.push({x:g.x,y:g.y,vx:rnd(-3,3),vy:rnd(-4,1),l:rnd(20,34),c:['#de5947','#7fcca9','#fff7e8'][i%3]})}}}
 
 // --- dessin Noël
