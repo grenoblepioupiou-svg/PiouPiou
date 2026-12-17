@@ -175,7 +175,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #mpi{position:relative}
 .nd{position:absolute;width:62px;height:62px;min-height:0;padding:0;margin:-31px 0 0 -31px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 20px var(--disp);background:#fff}
 .nd.done{background:var(--sand)}.nd.cur{background:var(--red);color:#fff;animation:nd 1.2s ease-in-out infinite}
-.nd.lock{background:#ddd5d3;cursor:default}.nd.boss{width:78px;height:78px;margin:-39px 0 0 -39px;font-size:14px}
+.nd.lock{background:#ddd5d3;cursor:default}.nd.sec{background:linear-gradient(135deg,#ffe27a,#f0b35a);box-shadow:0 0 14px #ffd84a}.nd.sec.lock{background:#e8dcae;box-shadow:none}.gate{position:absolute;left:32%;transform:translate(-50%,-50%);background:#141010;color:#ffd84a;border-radius:14px;padding:6px 14px;text-align:center;font:800 11px var(--disp);text-transform:uppercase;white-space:nowrap;z-index:2;display:flex;flex-direction:column;gap:2px}.gate span{color:#fff;font-size:10px}.mav{position:absolute;width:54px;height:54px;margin-left:-27px;z-index:3;pointer-events:none;transition:left 1.1s ease-in-out,top 1.1s ease-in-out;animation:hop .9s ease-in-out infinite}.mav canvas{width:54px;height:54px}.mav.walk{animation:hop .25s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-7px)}}.nd.boss{width:78px;height:78px;margin:-39px 0 0 -39px;font-size:14px}
 .nd .ns{position:absolute;bottom:-17px;font-size:13px;color:var(--ink);-webkit-text-stroke:0;letter-spacing:1px;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
 @keyframes nd{50%{transform:scale(1.08)}}
 .mb{display:flex;gap:6px}.mb button{min-height:42px;padding:4px 10px;font-size:11px}
@@ -791,18 +791,23 @@ function draw(){
 const DEMO=false;
 let pows=[];let lvl=null,lvlI=-1,gifts=[],guns=[],shots=[],balls=[],boss=null,lt=0,stomps=0,gTaken=0,cMax=0,runCards=[];
 const LV=[
- {g:'h',v:150,st:['p',8,15]},
- {g:'n',v:15,st:['t',40,25]},
- {g:'h',v:200,d:.1,st:['p',10,20]},
- {g:'c',v:5,st:['p',8,15]},
- {g:'h',v:300,d:.15,nb:1,st:['p',10,20]},
- {g:'g',v:3,d:.15,gift:.13,st:['p',10,20]},
- {g:'h',v:300,d:.2,tl:50,st:['p',10,18]},
- {g:'b',v:3,d:.2,birds:1,st:['p',10,20]},
- {g:'nh',v:25,v2:300,d:.3,st:['t',80,60]},
- {g:'h',v:500,d:.3,frag:.15,st:['p',15,30]},
- {g:'h',v:500,d:.35,storm:1,st:['p',15,30]},
- {g:'boss',at:80,hp:14,d:.25,st:['p',10,20]}];
+ {g:'h',v:200,st:['p',10,20]},
+ {g:'n',v:20,st:['t',35,22]},
+ {g:'h',v:300,d:.15,st:['p',12,24]},
+ {g:'c',v:6,st:['p',10,20]},
+ {g:'h',v:400,d:.2,nb:1,st:['p',14,26]},
+ {g:'g',v:4,d:.2,gift:.13,st:['p',12,24]},
+ {g:'h',v:400,d:.25,tl:50,st:['p',12,22]},
+ {g:'b',v:4,d:.25,birds:1,st:['p',12,24]},
+ {g:'nh',v:30,v2:400,d:.35,st:['t',70,50]},
+ {g:'h',v:600,d:.35,frag:.2,st:['p',18,34]},
+ {g:'h',v:650,d:.4,storm:1,st:['p',18,34]},
+ {g:'boss',at:80,hp:18,d:.3,st:['p',12,24]},
+ {sec:1,g:'h',v:800,d:.45,frag:.2,storm:1,st:['p',22,40]},
+ {sec:1,g:'nh',v:45,v2:600,d:.45,birds:1,st:['t',110,85]},
+ {sec:1,g:'boss',at:80,hp:26,d:.4,birds:1,st:['p',15,28]}];
+const NMAIN=12,SEC_NEED=30,mainStars=()=>lvStars.slice(0,NMAIN).reduce((a,b)=>a+(b||0),0);
+const lvName=i=>{const L=LV[i];return L.sec?(L.g=='boss'?'Boss secret':'Niveau secret '+(i-NMAIN+1)):L.g=='boss'?'Niveau boss':'Niveau '+(i+1)};
 function goalLbl(L){let t={h:'Atteins '+L.v+' M!',n:'Attrape '+L.v+' Sexy Pépites',c:'Fais un MIAM MIAM x'+L.v,g:'Attrape '+L.v+' cadeaux',b:'Saute sur '+L.v+' cheesy buns',nh:'Attrape '+L.v+' pépites et atteins '+L.v2+' M!',boss:'Attrape le pistolet à sauce et dégomme Le Grand Givré !'}[L.g];
   if(L.nb)t+=' sans boost';if(L.tl)t+=' en moins de '+L.tl+' s';if(L.storm)t+=' dans la tempête de neige';if(L.frag)t+=' : les buns fondent de partout';return t}
 function starLbl(L){const[m,a,b]=L.st;return '★ objectif réussi · '+(m=='p'?'★★ '+a+' pépites · ★★★ '+b+' pépites':'★★ en moins de '+a+' s · ★★★ en moins de '+b+' s')}
@@ -811,7 +816,7 @@ function goalFrac(){const L=lvl,c=x=>Math.max(0,Math.min(1,x));switch(L.g){case'
 function goalProg(){const L=lvl;switch(L.g){case'h':return Math.min(score,L.v)+' / '+L.v+' M!';case'n':return taken+' / '+L.v+' pépites';case'c':return 'MIAM x'+cMax+' / '+L.v;case'g':return gTaken+' / '+L.v+' cadeaux';case'b':return stomps+' / '+L.v+' cheesy buns';case'nh':return taken+'/'+L.v+' P! · '+Math.min(score,L.v2)+'/'+L.v2+' M!';case'boss':return boss?'':'Le boss arrive à '+L.at+' M!'}}
 const ST_KEY='pioupiouNoel';let lvStars=[];try{lvStars=JSON.parse(localStorage.getItem(ST_KEY)||'[]')}catch(e){}
 const saveStars=()=>{try{localStorage.setItem(ST_KEY,JSON.stringify(lvStars))}catch(e){}};
-const isOpen=i=>DEMO&&demoAll||i==0||(lvStars[i-1]||0)>0;let demoAll=false;
+const isOpen=i=>DEMO&&demoAll||i==0||(LV[i].sec&&i==NMAIN?mainStars()>=SEC_NEED&&(lvStars[i-1]||0)>0:(lvStars[i-1]||0)>0);let demoAll=false;
 
 // --- cartes : 5 collections de 6 cartes, une collection complète = un bonus
 const COLLS=[
@@ -903,16 +908,21 @@ function popup(title,html,btns){pop_.innerHTML='<div class="box"><h3></h3><div c
   pop_.hidden=false;bt.querySelector('button')?.focus()}
 // carte des niveaux
 const map=mk('div','map','ov');map.hidden=true;map.innerHTML='<div class="mh"><h3>Aventure · Noël</h3><span id="mst"></span></div><div id="mp"><svg id="mpl" aria-hidden="true"></svg><div id="mpi"></div></div><div class="mb"><button type="button" id="mbrd">Parcours</button><button type="button" id="mcol">Cartes</button><button type="button" id="mday">Cadeau</button></div><button type="button" id="mpx">Retour</button>'+(DEMO?'<div class="demo"><button type="button" id="dall">Démo : tout débloquer</button><button type="button" id="dnext">Démo : jour suivant</button><button type="button" id="dinv">Démo : +3 bonus</button></div>':'');frame.append(map);
-const NODE_H=96;
+const NODE_H=96;let mapAt=-1;
 function showMap(){pop_.hidden=true;lvO.hidden=true;map.hidden=false;const inner=map.querySelector('#mpi'),svg=map.querySelector('#mpl');inner.innerHTML='';
   const n=LV.length,H2=n*NODE_H+60;inner.style.height=H2+'px';svg.setAttribute('viewBox','0 0 300 '+H2);svg.style.height=H2+'px';let pts='';
   let tot=0;LV.forEach((L,i)=>{const s=lvStars[i]||0;tot+=s;const x=150+Math.sin(i*1.25)*88,y=H2-50-i*NODE_H;pts+=x+','+y+' ';
-    const b=mk('button',null,'nd');b.type='button';const op=isOpen(i);b.classList.add(!op?'lock':s?'done':'cur');if(L.g=='boss')b.classList.add('boss');
-    b.style.left=(x/300*100)+'%';b.style.top=y+'px';b.innerHTML=(op?'<span class="nn">'+(L.g=='boss'?'BOSS':(i+1))+'</span>':'<svg viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#8a7a78"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#8a7a78" stroke-width="2.6"/></svg>')+'<span class="ns">'+(op?'★'.repeat(s)+'☆'.repeat(3-s):'')+'</span>';
+    const b=mk('button',null,'nd');b.type='button';const op=isOpen(i);b.classList.add(!op?'lock':s?'done':'cur');if(L.g=='boss')b.classList.add('boss');if(L.sec)b.classList.add('sec');if(i==NMAIN){const g=mk('div',null,'gate');g.style.top=(y+NODE_H/2+6)+'px';const ms=mainStars();g.innerHTML='<b>✦ Monde secret ✦</b><span>'+(ms>=SEC_NEED?'Ouvert !':'Il te faut '+SEC_NEED+' ★ (tu en as '+ms+')')+'</span>';inner.append(g)}
+    b.style.left=(x/300*100)+'%';b.style.top=y+'px';b.innerHTML=(op?'<span class="nn">'+(L.g=='boss'?'BOSS':L.sec?'S'+(i-NMAIN+1):(i+1))+'</span>':'<svg viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#8a7a78"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#8a7a78" stroke-width="2.6"/></svg>')+'<span class="ns">'+(op?'★'.repeat(s)+'☆'.repeat(3-s):'')+'</span>';
     b.setAttribute('aria-label','Niveau '+(i+1)+(op?', '+s+' étoile'+(s>1?'s':''):', verrouillé'));if(op)b.onclick=()=>lvIntro(i);else b.disabled=true;inner.append(b)});
   svg.innerHTML=`<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="#141010" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/>`;
   map.querySelector('#mst').textContent='★ '+tot+' / '+n*3;
-  const mp=map.querySelector('#mp'),ci=Math.max(0,LV.findIndex((L,i)=>isOpen(i)&&!lvStars[i]));requestAnimationFrame(()=>{mp.scrollTop=H2-50-(ci<0?n-1:ci)*NODE_H-mp.clientHeight/2})}
+  {let own=0;COLLS.forEach((C,k)=>own+=collOwn(k));map.querySelector('#mcol').textContent='Cartes '+own+'/'+CARDS.length}
+  let ci=LV.findIndex((L,i)=>isOpen(i)&&!lvStars[i]);if(ci<0){ci=0;LV.forEach((L,i)=>{if(isOpen(i))ci=i})}
+  {const av=mk('div',null,'mav'),c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),o=cx;cx=g;g.setTransform(1.1,0,0,1.1,48,84);hero(0,0,0,1,0,false,skin);cx=o;av.append(c);
+   const xy=k=>[(150+Math.sin(k*1.25)*88)/300*100,H2-50-k*NODE_H-58];const from=mapAt>=0&&mapAt!=ci?mapAt:ci;let[x0,y0]=xy(from);av.style.left=x0+'%';av.style.top=y0+'px';inner.append(av);
+   if(from!=ci){const[x1,y1]=xy(ci);setTimeout(()=>{av.classList.add('walk');av.style.left=x1+'%';av.style.top=y1+'px';tone(660,0.08,'triangle',0.06);setTimeout(()=>tone(880,0.1,'triangle',0.06),500)},500);setTimeout(()=>av.classList.remove('walk'),1700)}mapAt=ci}
+  const mp=map.querySelector('#mp');requestAnimationFrame(()=>{mp.scrollTop=H2-50-(ci<0?n-1:ci)*NODE_H-mp.clientHeight/2})}
 map.querySelector('#mpx').onclick=()=>{map.hidden=true;toMenu()};
 map.querySelector('#mcol').onclick=()=>showCol();map.querySelector('#mbrd').onclick=()=>showBoard();map.querySelector('#mday').onclick=()=>showDaily();
 if(DEMO){map.querySelector('#dall').onclick=()=>{demoAll=true;showMap()};map.querySelector('#dnext').onclick=()=>{dayOff++;showDaily()};map.querySelector('#dinv').onclick=()=>{for(const k in inv)inv[k]=Math.min(9,inv[k]+3);saveInv();popup('Réserve remplie','<p>+3 aimants, boucliers, prouts, barres de sécurité et diarrhées. Lance un niveau : ils sont à gauche !</p>',[['OK']])}}
@@ -926,17 +936,17 @@ const lvO=mk('div','lv','ov');lvO.hidden=true;frame.append(lvO);
 function lvScreen(title,body,btns){lvO.innerHTML='<div class="box"><h3></h3><div class="pc"></div><div class="pbt"></div></div>';lvO.querySelector('h3').textContent=title;lvO.querySelector('.pc').innerHTML=body;
   const bt=lvO.querySelector('.pbt');for(const[l,c,f]of btns){const b=mk('button');b.type='button';b.textContent=l;if(c)b.style.background=c;b.onclick=f;bt.append(b)}lvO.hidden=false;bt.querySelector('button')?.focus()}
 const starsH=(s,big)=>'<div class="sts'+(big?' big':'')+'">'+[0,1,2].map(i=>'<span class="'+(i<s?'on':'')+'">★</span>').join('')+'</div>';
-function lvIntro(i){const L=LV[i];lvScreen(L.g=='boss'?'Niveau boss':'Niveau '+(i+1),'<p class="goal">'+goalLbl(L)+'</p>'+starsH(lvStars[i]||0)+'<p>'+starLbl(L)+'</p>'+(L.g=='boss'?'<p class="pb">Attrape le piment pour tirer de la sauce. S\'il te touche avec une boule de neige, tu perds ton arme !</p>':''),[['Jouer','#de5947',()=>startLevel(i)],['Carte',null,showMap]])}
+function lvIntro(i){const L=LV[i];lvScreen(lvName(i),(L.sec?'<p class="pb">✦ Monde secret : réservé aux meilleurs !</p>':'')+'<p class="goal">'+goalLbl(L)+'</p>'+starsH(lvStars[i]||0)+'<p>'+starLbl(L)+'</p>'+(L.g=='boss'?'<p class="pb">Attrape le piment pour tirer de la sauce. S\'il te touche avec une boule de neige, tu perds ton arme !</p>':''),[['Jouer','#de5947',()=>startLevel(i)],['Carte',null,showMap]])}
 let tutoDone=false;try{tutoDone=localStorage.getItem('pioupiouTuto')=='1'}catch(e){}
 function startLevel(i){if(!tutoDone){tutoDone=true;try{localStorage.setItem('pioupiouTuto','1')}catch(e){};lvO.hidden=true;showTuto(()=>startLevel(i));return}
-  lvl=LV[i];lvlI=i;lvO.hidden=true;map.hidden=true;start();say(lvl.g=='boss'?'BOSS DE NOËL !':'NIVEAU '+(i+1),'#bfe3ff')}
+  lvl=LV[i];lvlI=i;lvO.hidden=true;map.hidden=true;start();say(lvl.g=='boss'?(lvl.sec?'BOSS SECRET !':'BOSS DE NOËL !'):lvName(i).toUpperCase(),lvl.sec?'#f2c230':'#bfe3ff')}
 function lvEnd(won){invEl.hidden=true;const i=lvlI,L=lvl;try{localStorage.setItem('pioupiouPepites',bank)}catch(e){}
   const cl=runCards.length?'<div class="cds sm"></div>':'';
   if(won){const[m,a,b]=L.st,v=m=='p'?taken:lt/60;let s=1;if(m=='p'?v>=a:v<=a)s=2;if(m=='p'?v>=b:v<=b)s=3;
     const first=!lvStars[i];if(s>(lvStars[i]||0)){lvStars[i]=s;saveStars()}
     let bonus='';bonus+='<div class="gift"><div class="gk">'+['','Petit cadeau','Cadeau moyen','Gros cadeau !'][s]+' '+'★'.repeat(s)+'</div><button type="button" class="gb" aria-label="Ouvrir le cadeau"></button><p class="gr">'+(s>1?'Tape '+s+' fois sur le cadeau !':'Tape sur le cadeau !')+'</p></div>';if(first){const ci=giveCard(L.g=='boss'?BOSS_CARD:null);runCards.push(ci);bonus+='<p class="pb">Premier succès : 1 carte offerte !</p>'}
-    lvScreen(L.g=='boss'?'Le Grand Givré a fondu !':'Partie gagnée !',starsH(s,true)+'<p class="goal">'+['','Ouf, de justesse !','Bien joué !','Trop fort !'][s]+'</p><p>'+(m=='p'?taken+' Sexy Pépites':'en '+Math.round(v)+' s')+' · '+score+' M!</p>'+bonus+(runCards.length?'<div class="cds sm"></div>':'')+'<div class="lvlb"><b>Classement du niveau</b><div class="lvp"></div><ol></ol></div>',
-      (i+1<LV.length?[['Niveau suivant','#de5947',()=>startLevel(i+1)]]:[]).concat([['Continuer (Le Parcours)','#f0b35a',()=>{lvO.hidden=true;showBoard()}],['Quitter',null,showMap]]));lvRank(i,s,taken,Math.round(v*10));giftOpen(s)}
+    lvScreen(L.g=='boss'?(L.sec?'Le Givré Doré a fondu !':'Le Grand Givré a fondu !'):'Partie gagnée !',starsH(s,true)+'<p class="goal">'+['','Ouf, de justesse !','Bien joué !','Trop fort !'][s]+'</p><p>'+(m=='p'?taken+' Sexy Pépites':'en '+Math.round(v)+' s')+' · '+score+' M!</p>'+bonus+(runCards.length?'<div class="cds sm"></div>':'')+'<div class="lvlb"><b>Classement du niveau</b><div class="lvp"></div><ol></ol></div>',
+      (i+1<LV.length&&isOpen(i+1)?[['Niveau suivant','#de5947',()=>startLevel(i+1)]]:[]).concat([['Continuer (Le Parcours)','#f0b35a',()=>{lvO.hidden=true;showBoard()}],['Quitter',null,showMap]]));lvRank(i,s,taken,Math.round(v*10));giftOpen(s)}
   else lvScreen('Raté !','<p class="goal">'+goalLbl(L)+'</p><p>'+goalProg()+'</p><p>Sexy Pépites : +'+taken+' P!</p>'+cl,[['Réessayer','#de5947',()=>startLevel(i)],['Quitter',null,showMap]]);
   const box=lvO.querySelector('.cds');if(box)runCards.forEach(c=>box.append(cardCanvas(c)));
   if(lvO.querySelector('.pbt button'))setTimeout(()=>checkDeck(),400)}
