@@ -195,7 +195,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 .gstar{width:24px;height:24px;align-self:center}
 .xp{display:flex;align-items:center;gap:8px;width:100%;max-width:330px;font-size:11px}
 .xp b{font:900 12px var(--disp);white-space:nowrap}
-.xpb{flex:1;height:14px;border:3px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}.xpb i{display:block;height:100%;background:#7fcca9}
+.xpb{flex:1;height:14px;border:3px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}.xpb i{display:block;height:100%;background:#ff4c48;border-right:2.5px solid var(--ink);min-width:4px}
 .bg{position:relative;width:min(100%,262px);aspect-ratio:5/6;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr);border:5px solid var(--ink);border-radius:14px;overflow:hidden;flex:none}
 .cell{background:#fff;position:relative;font-size:9px;padding:2px 3px;display:flex;flex-direction:column;justify-content:space-between}
 .cell.alt{background:#dff0e7}.cell.end{background:var(--red);color:#fff}
@@ -247,7 +247,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 #board .xp{flex-direction:column;align-items:stretch;gap:4px;max-width:330px;margin-bottom:6px}
 #board .xpl{display:flex;justify-content:space-between;align-items:baseline}
 #board .xpl b{font:900 12px var(--disp)}#board .xpl span{font:700 11px var(--mono)}
-#board .xpb{flex:none;height:9px;border-width:2.5px;border-radius:6px}
+#board .xpb{flex:none;height:12px;border-width:2.5px;border-radius:6px}
 #board .garl{width:min(100%,330px);padding:0 10px}
 #board .bg{width:min(100%,330px);border-radius:18px}
 #board .dz{width:100%;max-width:330px;margin-top:6px}
@@ -873,11 +873,9 @@ function draw(){
     cx.fillStyle='#fff';cx.fillText(score+' M!',14,38);
     // gauge with a wings icon
     const gx=W-156,gy=16,gw=140;
-    cx.fillStyle='rgba(20,16,16,.35)';cx.beginPath();cx.roundRect(gx,gy,gw,24,12);cx.fill();
-    const gf=gauge/GMAX;if(gf>0){cx.fillStyle=gauge>=GMAX-2?`hsl(${36+Math.sin(performance.now()/90)*8},90%,62%)`:'#f0b35a';cx.beginPath();cx.roundRect(gx,gy,Math.max(24,gw*gf),24,12);cx.fill()}
-    cx.strokeStyle=OL;cx.lineWidth=3;cx.beginPath();cx.roundRect(gx,gy,gw,24,12);cx.stroke();
+    const gf=gauge/GMAX;qGauge(gx,gy,gw,24,gf,gauge>=GMAX-2?`hsl(${2+Math.sin(performance.now()/90)*6},100%,${64+Math.sin(performance.now()/90)*6}%)`:'#ff4c48');
     if(imgWings.complete&&imgWings.naturalWidth){const iw=34,ih=iw*imgWings.naturalHeight/imgWings.naturalWidth;cx.drawImage(imgWings,gx-iw*0.55,gy+12-ih/2,iw,ih)}
-    cx.font="800 11px Unbounded,system-ui,sans-serif";cx.textAlign='center';cx.lineWidth=3.5;const gt=gauge+' / '+GMAX+(fills%3==2?'  TURBO':'');cx.strokeText(gt,gx+gw/2+6,gy+16.5);cx.fillStyle='#fff';cx.fillText(gt,gx+gw/2+6,gy+16.5);
+    cx.font="800 11px Unbounded,system-ui,sans-serif";cx.textAlign='center';const gt=gauge+' / '+GMAX+(fills%3==2?'  TURBO':'');gText(gt,gx+gw/2+6,gy+16.5);
     const my=lvl?noelHud():64;
     if(combo>=3&&comboT>0){cx.textAlign='left';cx.font="800 15px Unbounded,system-ui,sans-serif";cx.strokeStyle=OL;cx.lineWidth=4;cx.strokeText('MIAM MIAM x'+combo,14,my);cx.fillStyle='#f0b35a';cx.fillText('MIAM MIAM x'+combo,14,my)}
     for(const t of texts){cx.globalAlpha=Math.min(1,t.l/30);cx.font="700 14px 'Space Mono',monospace";cx.textAlign='center';cx.strokeStyle=OL;cx.lineWidth=3.5;cx.strokeText(t.t,t.x,t.y);cx.fillStyle=t.c;cx.fillText(t.t,t.x,t.y)}
@@ -1298,14 +1296,14 @@ function noelFront(){
   for(const s of shots){const y=s.y-cam;cx.fillStyle='#de3b2f';cx.strokeStyle=OL;cx.lineWidth=2;cx.beginPath();cx.ellipse(s.x,y,4,7,0,0,7);cx.fill();cx.stroke();cx.fillStyle='#ff9b85';cx.beginPath();cx.arc(s.x-1,y-2,1.5,0,7);cx.fill()}
   for(const b of balls){const y=b.y-cam;cx.fillStyle='#fff';cx.strokeStyle=OL;cx.lineWidth=2.5;cx.beginPath();cx.arc(b.x,y,9,0,7);cx.fill();cx.stroke();cx.fillStyle='#d6e6f7';cx.beginPath();cx.arc(b.x+2.5,y+2.5,3.5,0,7);cx.fill()}
   if(boss)snowman(boss.x,boss.sy+Math.sin(boss.t/18)*4,boss.hit,boss.dead)}
+function qGauge(x,y,w,h,f,col){const r=Math.min(7,h/2);cx.fillStyle='#fff';cx.beginPath();cx.roundRect(x,y,w,h,r);cx.fill();if(f>0){const fw=Math.max(6,Math.min(w,w*f));cx.save();cx.beginPath();cx.roundRect(x,y,w,h,r);cx.clip();cx.fillStyle=col||'#ff4c48';cx.fillRect(x,y,fw,h);if(fw<w){cx.strokeStyle=OL;cx.lineWidth=3;cx.beginPath();cx.moveTo(x+fw,y);cx.lineTo(x+fw,y+h);cx.stroke()}cx.restore()}cx.strokeStyle=OL;cx.lineWidth=3;cx.beginPath();cx.roundRect(x,y,w,h,r);cx.stroke()}
+function gText(t,x,y){cx.lineWidth=3;cx.strokeStyle='#fff';cx.strokeText(t,x,y);cx.fillStyle=OL;cx.fillText(t,x,y)}
 function noelHud(){
   const g=goalProg();let y=64;
-  if(g){const bx=14,by=y-14,bw=168,bh=20,f=goalFrac();cx.fillStyle='rgba(20,16,16,.35)';cx.beginPath();cx.roundRect(bx,by,bw,bh,10);cx.fill();
-    if(f>0){cx.fillStyle=f>=1?'#7fcca9':'#8fc3f0';cx.beginPath();cx.roundRect(bx,by,Math.max(bh,bw*f),bh,10);cx.fill()}
-    cx.strokeStyle=OL;cx.lineWidth=3;cx.beginPath();cx.roundRect(bx,by,bw,bh,10);cx.stroke();
-    cx.textAlign='center';cx.font="800 10.5px Unbounded,system-ui,sans-serif";cx.lineJoin='round';cx.lineWidth=3.5;cx.strokeText(g,bx+bw/2,by+14);cx.fillStyle='#fff';cx.fillText(g,bx+bw/2,by+14);y+=28}
+  if(g){const bx=14,by=y-14,bw=168,bh=20,f=goalFrac();qGauge(bx,by,bw,bh,f);
+    cx.textAlign='center';cx.font="800 10.5px Unbounded,system-ui,sans-serif";cx.lineJoin='round';gText(g,bx+bw/2,by+14);y+=28}
   if(lvl.tl){const r=Math.max(0,Math.ceil(lvl.tl-lt/60));cx.textAlign='right';cx.font="900 18px Unbounded,system-ui,sans-serif";cx.lineWidth=5;cx.strokeStyle=OL;const tx='⏱ '+r+' s';cx.strokeText(tx,W-16,66);cx.fillStyle=r<=10?'#ff8a7a':'#fff';cx.fillText(tx,W-16,66)}
-  if(boss&&!boss.dead){const bw=200,bx=(W-bw)/2,by=H-34;cx.fillStyle='rgba(20,16,16,.35)';cx.beginPath();cx.roundRect(bx,by,bw,16,8);cx.fill();cx.fillStyle='#bfe3ff';cx.beginPath();cx.roundRect(bx,by,Math.max(16,bw*boss.hp/boss.mx),16,8);cx.fill();cx.strokeStyle=OL;cx.lineWidth=3;cx.beginPath();cx.roundRect(bx,by,bw,16,8);cx.stroke();
+  if(boss&&!boss.dead){const bw=200,bx=(W-bw)/2,by=H-34;qGauge(bx,by,bw,16,boss.hp/boss.mx);
     cx.textAlign='center';cx.font="800 11px Unbounded,system-ui,sans-serif";cx.lineWidth=3.5;cx.strokeText('LE GRAND GIVRÉ',W/2,by-6);cx.fillStyle='#fff';cx.fillText('LE GRAND GIVRÉ',W/2,by-6)}
   if(lvl.g=='boss'&&boss&&!P.gun&&!boss.dead&&Math.floor(performance.now()/400)%2){cx.textAlign='center';cx.font="800 12px Unbounded,system-ui,sans-serif";cx.lineWidth=4;cx.strokeStyle=OL;cx.strokeText('Attrape un piment !',W/2,H-62);cx.fillStyle='#ff8a5c';cx.fillText('Attrape un piment !',W/2,H-62)}
   return y}
@@ -1401,7 +1399,7 @@ const QRV=['<b>+25\u00a0P!</b>','<b>+1</b><img src="ic-cube2.png" alt="dé">','<
 const qCard=(t,c,v,lbl,rew,st,cls)=>'<div class="qq'+(cls||'')+(st=='got'?' got':'')+'"><div class="qt"><span>'+t+'</span><span>'+lbl+'</span></div><div class="qrw"><span class="qbar"><i style="width:'+Math.max(4,Math.round(c/v*100))+'%"></i></span>'+(st=='ok'?'<button type="button" class="qrv qgo" data-q="'+st.q+'">'+rew+'</button>':'<span class="qrv">'+rew+(st=='got'?'<em>✓</em>':'')+'</span>')+'</div></div>';
 function showQuests(){clearInterval(qTick);qTick=setInterval(()=>{const e=pop_.querySelector('.qnx');if(!e||pop_.hidden){clearInterval(qTick);return}if(QD.d!=dayKey()){showQuests();return}e.textContent=qNext()},20000);qDay();const tq=todayQ();let h='<p class="qh">Quêtes du jour <small class="qnx">'+qNext()+'</small></p>';
   tq.forEach((q,j)=>{const c=Math.min(q.v,QD.c[q.k]||0),ok=c>=q.v,g=QD.got[j];h+=qCard(q.t,c,q.v,q.k=='m'?c+'/'+q.v+' M!':c+'/'+q.v,QRV[j],g?'got':ok?'ok':'',null).replace('data-q="undefined"','data-q="'+j+'"')});
-  const nd=QD.got.filter(x=>x).length,all=nd==QD.got.length;h+=qCard('Coffre du jour : finis les 3 quêtes',nd,QD.got.length,nd+'/'+QD.got.length,'<b>+1</b><img src="ic-cartes-r.png" alt="carte"><b>\u00a0+2</b><img src="ic-cube2.png" alt="dés">',QD.all?'got':all?'ok':'',' big').replace('data-q="undefined"','data-q="all"');
+  const nd=QD.got.filter(x=>x).length,all=nd==QD.got.length;h+=qCard('Coffre du jour : finis les 3 quêtes',nd,QD.got.length,nd+'/'+QD.got.length,'<b>+1</b><img src="ic-cartes-r.png" alt="carte"><b>\u00a0+2</b><img src="ic-cube-w.png" alt="dés">',QD.all?'got':all?'ok':'',' big').replace('data-q="undefined"','data-q="all"');
   h+='<p class="qh">Succès</p><div class="achs">';
   ACH.forEach(a=>{const g=AST.got[a.id];h+='<div class="ach'+(g?' got':'')+'"><img class="ai" src="'+(ACHI[a.id]||'ic-piou.png')+'" alt=""><div><b>'+a.t+'</b><small>'+a.d+(a.id=='bk'&&!g?' ('+Math.min(100,AST.s.bk||0)+'/100)':'')+'</small></div></div>'});h+='</div>';
   popup('Toujours plus haut\u00a0!',h,[['Retour']]);pop_.classList.add('qpp');pop_.querySelector('h3').innerHTML='Toujours<br>plus haut !';{const bk=pop_.querySelector('.pbt button');if(bk){bk.classList.add('qbk');bk.setAttribute('aria-label','Retour');bk.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}}{const bx=pop_.querySelector('.box');if(bx)bx.scrollTop=0}
