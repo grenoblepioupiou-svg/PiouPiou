@@ -920,13 +920,13 @@ const dayKey=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+
 const defiLv=()=>DEFIS[dayIdx()%DEFIS.length];let defiDone=0;try{defiDone=+localStorage.getItem('pioupiouDefi')||0}catch(e){}
 const LVX=i=>i==DEFI_I?defiLv():LV[i];
 const lvName=i=>{if(i==DEFI_I)return 'Défi du jour';const L=LV[i];return L.sec?(L.g=='boss'?'Boss secret':'Niveau secret '+(i-NMAIN+1)):L.g=='boss'?'Niveau boss':'Niveau '+(i+1)};
-function goalLbl(L){let t={h:'Atteins '+L.v+' M!',n:'Attrape '+L.v+' Sexy Pépites',c:'Fais un MIAM MIAM x'+L.v,g:'Attrape '+L.v+' Bonus mystère',b:'Saute sur '+L.v+' Crispy OG',nh:'Attrape '+L.v+' pépites et atteins '+L.v2+' M!',boss:'Attrape le pistolet à sauce et dégomme Le Grand Givré !'}[L.g];
+function goalLbl(L){let t={h:'Atteins '+L.v+' M!',n:'Attrape '+L.v+' Sexy Pépites',c:'Fais un MIAM MIAM x'+L.v,g:'Attrape '+L.v+' Cartes mystère',b:'Saute sur '+L.v+' Crispy OG',nh:'Attrape '+L.v+' pépites et atteins '+L.v2+' M!',boss:'Attrape le pistolet à sauce et dégomme Le Grand Givré !'}[L.g];
   if(L.nb)t+=' sans boost';if(L.tl)t+=' en moins de '+L.tl+' s';if(L.storm)t+=' dans la tempête de neige';if(L.frag)t+=' : les buns fondent de partout';return t}
 function starVis(L,got){const[m,a,b]=L.st,g=goalLbl(L),x=v=>m=='p'?'Ramasse '+v+' pépites':'En moins de '+v+' s';return '<div class="srs">'+[g,x(a),x(b)].map((t,i)=>'<div class="srw'+(i<got?' on':'')+'"><span>'+t+'</span><span class="srk">'+'<i class="st"></i>'.repeat(i+1)+'</span></div>').join('')+'</div>'}
 function starLbl(L){const[m,a,b]=L.st;return '★ objectif réussi · '+(m=='p'?'★★ '+a+' pépites · ★★★ '+b+' pépites':'★★ en moins de '+a+' s · ★★★ en moins de '+b+' s')}
 function goalMet(){const L=lvl;switch(L.g){case'h':return score>=L.v;case'n':return taken>=L.v;case'c':return cMax>=L.v;case'g':return gTaken>=L.v;case'b':return stomps>=L.v;case'nh':return taken>=L.v&&score>=L.v2;case'boss':return false}}
 function goalFrac(){const L=lvl,c=x=>Math.max(0,Math.min(1,x));switch(L.g){case'h':return c(score/L.v);case'n':return c(taken/L.v);case'c':return c(cMax/L.v);case'g':return c(gTaken/L.v);case'b':return c(stomps/L.v);case'nh':return c((Math.min(1,taken/L.v)+Math.min(1,score/L.v2))/2);case'boss':return boss?c(1-boss.hp/boss.mx):c(score/L.at)}}
-function goalProg(){const L=lvl;switch(L.g){case'h':return Math.min(score,L.v)+' / '+L.v+' M!';case'n':return taken+' / '+L.v+' pépites';case'c':return 'MIAM x'+cMax+' / '+L.v;case'g':return gTaken+' / '+L.v+' bonus';case'b':return stomps+' / '+L.v+' Crispy OG';case'nh':return taken+'/'+L.v+' P! · '+Math.min(score,L.v2)+'/'+L.v2+' M!';case'boss':return boss?'':'Le boss arrive à '+L.at+' M!'}}
+function goalProg(){const L=lvl;switch(L.g){case'h':return Math.min(score,L.v)+' / '+L.v+' M!';case'n':return taken+' / '+L.v+' pépites';case'c':return 'MIAM x'+cMax+' / '+L.v;case'g':return gTaken+' / '+L.v+' cartes';case'b':return stomps+' / '+L.v+' Crispy OG';case'nh':return taken+'/'+L.v+' P! · '+Math.min(score,L.v2)+'/'+L.v2+' M!';case'boss':return boss?'':'Le boss arrive à '+L.at+' M!'}}
 const ST_KEY='pioupiouNoel';let lvStars=[];try{lvStars=JSON.parse(localStorage.getItem(ST_KEY)||'[]')}catch(e){}
 const saveStars=()=>{try{localStorage.setItem(ST_KEY,JSON.stringify(lvStars))}catch(e){}};
 const isOpen=i=>DEMO&&demoAll||i==0||(LV[i].sec&&i==NMAIN?mainStars()>=SEC_NEED&&(lvStars[i-1]||0)>0:(lvStars[i-1]||0)>0);let demoAll=false;
@@ -1233,8 +1233,8 @@ function giftStep(){if(!lvl)return;if((invT+=1)%10==0)showInv();
   if(P.prout>0){P.prout--;if(P.vy>-14)P.vy=-14;if(Math.random()<.7)parts.push({x:P.x+rnd(-6,6),y:P.y-4,vx:rnd(-1.5,1.5),vy:rnd(1.5,3.5),l:rnd(22,36),c:['#c8e67a','#e8f3c2','#a9c95a'][Math.floor(Math.random()*3)],r:rnd(4,8)})}
   if(P.mag>0){P.mag--;for(const n of nugs.concat(gifts)){if(n.got)continue;const dx=P.x-n.x,dy=P.y-18-n.y,d=Math.hypot(dx,dy);if(d<170&&d>1){n.x+=dx/d*6;n.y+=dy/d*6}}
     for(const b of birds){if(b.dead)continue;const dx=P.x-b.x,dy=P.y-b.y,d=Math.hypot(dx,dy);if(d<190&&d>1){b.x+=dx/d*5;b.y+=dy/d*5}}}
-  for(const g of gifts){if(g.got)continue;if(Math.abs(P.x-g.x)<24&&Math.abs(P.y-18-g.y)<26){g.got=1;gTaken++;const ks=['aim','bou','pro','sol','dia'],k=ks[Math.floor(Math.random()*5)];if(inv[k]<9)inv[k]++;saveInv();showInv();
-  pop(g.x,g.y-12,'+1 '+({aim:'AIMANT',bou:'BOUCLIER',pro:'PROUT',sol:'BARRE',dia:'DIARRHÉE'})[k]+' !','#bfe3ff');tone(660,0.08,'triangle',0.08);setTimeout(()=>tone(990,0.14,'triangle',0.08),90);buzz(20);
+  for(const g of gifts){if(g.got)continue;if(Math.abs(P.x-g.x)<24&&Math.abs(P.y-18-g.y)<26){g.got=1;gTaken++;const c=giveCard();runCards.push(c);
+  pop(g.x,g.y-12,'CARTE : '+CARDS[c].n.toUpperCase()+' !','#bfe3ff');tone(660,0.08,'triangle',0.08);setTimeout(()=>tone(990,0.14,'triangle',0.08),90);buzz(20);
   for(let i=0;i<14;i++)parts.push({x:g.x,y:g.y,vx:rnd(-3,3),vy:rnd(-4,1),l:rnd(20,34),c:['#de5947','#7fcca9','#fff7e8'][i%3]})}}}
 
 // --- dessin Noël
