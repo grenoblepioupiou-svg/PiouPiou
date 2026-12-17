@@ -422,7 +422,7 @@ function gen(){
 }
 function puff(x,y,n,c){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-2,2),vy:rnd(-2.5,0),l:rnd(18,30),c})}
 
-function start(){bugMsg='';try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
+let upd=false;function start(){if(upd){location.reload();return}bugMsg='';try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
   view=skin;held=false;touchDir=0;keys.l=keys.r=0;reset();ghRec=[];ghT=0;ghP=0;ghOn=false;ghAhead=false;if(lvl&&hasBonus('fusee'))P.jet=90;else if(lvl&&hasBonus('ressort'))P.vy=-22;bankStart=bank;state='play';armT=performance.now()+250;paused=false;ui.hidden=true;cv.focus?.();loadSfx();music()}
 function over(){
   if(state=='over'||state=='won')return;
@@ -1410,7 +1410,7 @@ go.addEventListener('click',()=>{if(gliding)return;lvl=null;lvlI=-1;
   const r=mas.getBoundingClientRect(),dx=innerWidth-r.left+20;
   const an=mas.animate([{transform:'translate(0,0) rotate(0deg)'},{transform:'translate(-12px,4px) rotate(-6deg)',offset:.15},{transform:`translate(${dx*.5}px,-${r.height*.35}px) rotate(8deg)`,offset:.6},{transform:`translate(${dx}px,-${r.height*.6}px) rotate(12deg)`}],{duration:950,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'});
   an.onfinish=()=>{gliding=false;start();an.cancel()}});
-if('serviceWorker' in navigator&&location.protocol=='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&state!='play'){rl=true;location.reload()}})}
+if('serviceWorker' in navigator&&location.protocol=='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;if(state!='play'&&state!='fall')location.reload();else upd=true}})}
 }
 </script>
 </body>
