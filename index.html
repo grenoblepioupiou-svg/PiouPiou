@@ -289,7 +289,7 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 .qpp .ach{border:3px solid var(--ink);border-radius:12px;padding:7px 7px;gap:6px;background:#fff;opacity:1}
 .qpp .ach .ai{width:30px;height:auto;flex:none;filter:grayscale(1);opacity:.45}
 .qpp .ach.got .ai{filter:none;opacity:1}
-.qpp .ach b{font:700 10px/1.15 var(--mono);letter-spacing:-.4px;overflow-wrap:anywhere}.qpp .ach>div{min-width:0}
+.qpp .ach b{font:700 10px/1.15 var(--mono);letter-spacing:-.4px;overflow-wrap:anywhere}.qpp .ach>div{min-width:0}.ach b.lw{font-size:8.6px;letter-spacing:-.6px}
 .qpp .ach small{font:500 8.5px/1.2 var(--mono);letter-spacing:0;margin-top:2px}
 .qpp .ach:not(.got) b,.qpp .ach:not(.got) small{opacity:.6}
 .qpp .ach.got{background:#fff}
@@ -920,8 +920,9 @@ const dayKey=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+
 const defiLv=()=>DEFIS[dayIdx()%DEFIS.length];let defiDone=0;try{defiDone=+localStorage.getItem('pioupiouDefi')||0}catch(e){}
 const LVX=i=>i==DEFI_I?defiLv():LV[i];
 const lvName=i=>{if(i==DEFI_I)return 'Défi du jour';const L=LV[i];return L.sec?(L.g=='boss'?'Boss secret':'Niveau secret '+(i-NMAIN+1)):L.g=='boss'?'Niveau boss':'Niveau '+(i+1)};
+const nbs=t=>String(t).replace(/(\d+) /g,'$1\u00a0').replace(/ (M!|P!|s\b)/g,'\u00a0$1').replace(/Crispy OG/g,'Crispy\u00a0OG');
 function goalLbl(L){let t={h:'Atteins '+L.v+' M!',n:'Attrape '+L.v+' Sexy Pépites',c:'Fais un MIAM MIAM x'+L.v,g:'Attrape '+L.v+' Cartes mystère',b:'Saute sur '+L.v+' Crispy OG',nh:'Attrape '+L.v+' pépites et atteins '+L.v2+' M!',boss:'Attrape le pistolet à sauce et dégomme Le Grand Givré !'}[L.g];
-  if(L.nb)t+=' sans boost';if(L.tl)t+=' en moins de '+L.tl+' s';if(L.storm)t+=' dans la tempête de neige';if(L.frag)t+=' : les buns fondent de partout';return t}
+  if(L.nb)t+=' sans boost';if(L.tl)t+=' en moins de '+L.tl+' s';if(L.storm)t+=' dans la tempête de neige';if(L.frag)t+=' : les buns fondent de partout';return nbs(t)}
 function starVis(L,got){const[m,a,b]=L.st,g=goalLbl(L),x=v=>m=='p'?'Ramasse '+v+' pépites':'En moins de '+v+' s';return '<div class="srs">'+[g,x(a),x(b)].map((t,i)=>'<div class="srw'+(i<got?' on':'')+'"><span>'+t+'</span><span class="srk">'+'<i class="st"></i>'.repeat(i+1)+'</span></div>').join('')+'</div>'}
 function starLbl(L){const[m,a,b]=L.st;return '★ objectif réussi · '+(m=='p'?'★★ '+a+' pépites · ★★★ '+b+' pépites':'★★ en moins de '+a+' s · ★★★ en moins de '+b+' s')}
 function goalMet(){const L=lvl;switch(L.g){case'h':return score>=L.v;case'n':return taken>=L.v;case'c':return cMax>=L.v;case'g':return gTaken>=L.v;case'b':return stomps>=L.v;case'nh':return taken>=L.v&&score>=L.v2;case'boss':return false}}
@@ -1394,12 +1395,12 @@ function qBadge(){const b=map.querySelector('#mque');if(b)b.classList.toggle('nt
 const nextIn=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),t=Math.max(0,Math.ceil((m-n)/60000));return 'Next : '+Math.floor(t/60)+' h '+String(t%60).padStart(2,'0')+' min'};let qTick=0;
 const qNext=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),t=Math.max(0,Math.ceil((m-n)/60000));return 'Next : '+Math.floor(t/60)+'h'+String(t%60).padStart(2,'0')};
 const QRV=['<b>+\u00a025\u00a0P!</b>','<b>+\u00a01</b><img src="ic-cube2.png" alt="dé">','<b>+\u00a01</b><img src="ic-cartes-k.png" alt="carte"><b>\u00a0+\u00a0BONUS</b>'],ACHI={bk:'ic-burger.png',nh:'ic-surf.png',s3:'ic-stars.png',pep:'wings.png',boss:'ic-stars.png',sec:'ic-stars.png',leg:'ic-stars.png'};
-const qCard=(t,c,v,lbl,rew,st,cls)=>'<div class="qq'+(cls||'')+(st=='got'?' got':'')+'"><div class="qt"><span>'+t+'</span><span>'+lbl+'</span></div><div class="qrw"><span class="qbar"><i style="width:'+Math.max(4,Math.round(c/v*100))+'%"></i></span>'+(st=='ok'?'<button type="button" class="qrv qgo" data-q="'+st.q+'">'+rew+'</button>':'<span class="qrv">'+rew+(st=='got'?'<em>✓</em>':'')+'</span>')+'</div></div>';
+const qCard=(t,c,v,lbl,rew,st,cls)=>'<div class="qq'+(cls||'')+(st=='got'?' got':'')+'"><div class="qt"><span>'+nbs(t)+'</span><span>'+lbl+'</span></div><div class="qrw"><span class="qbar"><i style="width:'+Math.max(4,Math.round(c/v*100))+'%"></i></span>'+(st=='ok'?'<button type="button" class="qrv qgo" data-q="'+st.q+'">'+rew+'</button>':'<span class="qrv">'+rew+(st=='got'?'<em>✓</em>':'')+'</span>')+'</div></div>';
 function showQuests(){clearInterval(qTick);qTick=setInterval(()=>{const e=pop_.querySelector('.qnx');if(!e||pop_.hidden){clearInterval(qTick);return}if(QD.d!=dayKey()){showQuests();return}e.textContent=qNext()},20000);qDay();const tq=todayQ();let h='<p class="qh">Quêtes du jour <small class="qnx">'+qNext()+'</small></p>';
   tq.forEach((q,j)=>{const c=Math.min(q.v,QD.c[q.k]||0),ok=c>=q.v,g=QD.got[j];h+=qCard(q.t,c,q.v,q.k=='m'?c+'/'+q.v+' M!':c+'/'+q.v,QRV[j],g?'got':ok?'ok':'',null).replace('data-q="undefined"','data-q="'+j+'"')});
   const nd=QD.got.filter(x=>x).length,all=nd==QD.got.length;h+=qCard('Coffre du jour :<br>Finis les trois quêtes',nd,QD.got.length,nd+'/'+QD.got.length,'<b>+1</b><img src="ic-cartes-r.png" alt="carte"><b>\u00a0+2</b><img src="ic-cube-w.png" alt="dés">',QD.all?'got':all?'ok':'',' big').replace('data-q="undefined"','data-q="all"');
   h+='<p class="qh">Succès</p><div class="achs">';
-  ACH.forEach(a=>{const g=AST.got[a.id];h+='<div class="ach'+(g?' got':'')+'"><img class="ai" src="'+(ACHI[a.id]||'ic-piou.png')+'" alt=""><div><b>'+a.t+'</b><small>'+a.d+(a.id=='bk'&&!g?' ('+Math.min(100,AST.s.bk||0)+'/100)':'')+'</small></div></div>'});h+='</div>';
+  ACH.forEach(a=>{const g=AST.got[a.id];h+='<div class="ach'+(g?' got':'')+'"><img class="ai" src="'+(ACHI[a.id]||'ic-piou.png')+'" alt=""><div><b'+(a.t.split(' ').some(w=>w.length>11)?' class="lw"':'')+'>'+a.t+'</b><small>'+nbs(a.d)+(a.id=='bk'&&!g?' ('+Math.min(100,AST.s.bk||0)+'/100)':'')+'</small></div></div>'});h+='</div>';
   popup('Toujours plus haut\u00a0!',h,[['Retour']]);pop_.classList.add('qpp');pop_.querySelector('h3').innerHTML='Toujours<br>plus haut !';{const bk=pop_.querySelector('.pbt button');if(bk){bk.classList.add('qbk');bk.setAttribute('aria-label','Retour');bk.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}}{const bx=pop_.querySelector('.box');if(bx)bx.scrollTop=0}
   pop_.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const j=b.dataset.q;let l;if(j=='all'){QD.all=1;l=grant('c')+' + '+grant('d',2)}else{QD.got[+j]=1;l=QREW[+j][0]=='cb'?grant('c')+' + '+grant('b',0):grant(QREW[+j][0],QREW[+j][1])}saveQ();sfx('youpi');toast('<img class="ti" src="ic-cadeau.png" alt=""><b>Récompense !</b><span>'+l+'</span>');showQuests();qBadge()})}
 // roue de la chance
