@@ -279,12 +279,12 @@ footer{font-size:11px;opacity:.6;margin-top:8px;text-align:center;max-width:440p
 .qbar{flex:1;height:20px;border:3px solid var(--ink);border-radius:7px;background:#fff;overflow:hidden;display:block}
 .qbar i{display:block;height:100%;background:#ff4c48;border-right:3px solid var(--ink);border-radius:0 6px 6px 0}
 .qrv{flex:none;min-width:84px;display:flex;align-items:center;gap:4px;font:900 19px/1 var(--disp);color:var(--ink);background:none;border:0;padding:0;margin:0;min-height:0;box-shadow:none;text-transform:none;white-space:nowrap}
-.qrv img{height:20px;width:auto}.qrv img[src="ic-cartes.png"]{height:26px}.qrv img.qp{height:32px}
+.qrv img{height:20px;width:auto}.qrv img[src="ic-cartes-w.png"]{height:26px}.qrv img.qp{height:32px}
 .qq.big .qrv{font-size:14px}
 .qrv em{font-style:normal;font:700 13px var(--mono);color:#3a8a63;margin-left:4px}
 button.qgo{background:#7fcca9;border:3px solid var(--ink);border-radius:18px;padding:4px 10px;animation:qgo 1s ease-in-out infinite}
 @keyframes qgo{50%{transform:scale(1.07)}}
-.qpp .qq.big{background:#ff4c48;color:#fff}.qpp .qq.big .qt,.qpp .qq.big .qrv,.qpp .qq.big .qrv em{color:#fff}.qpp .qq.big .qbar i{background:#ffd84a}
+.qpp .qq.big{background:var(--red);color:#fff}.qpp .qq.big .qt,.qpp .qq.big .qrv,.qpp .qq.big .qrv em{color:#fff}.qpp .qq.big .qbar i{background:#ffd84a}
 .qpp .achs{gap:9px}
 .qpp .ach{border:3px solid var(--ink);border-radius:12px;padding:7px 7px;gap:6px;background:#fff;opacity:1}
 .qpp .ach .ai{width:30px;height:auto;flex:none;filter:grayscale(1);opacity:.45}
@@ -1401,7 +1401,7 @@ const QRV=['<b>+25\u00a0P!</b>','<b>+1</b><img src="ic-cube.png" alt="dé">','<i
 const qCard=(t,c,v,lbl,rew,st,cls)=>'<div class="qq'+(cls||'')+(st=='got'?' got':'')+'"><div class="qt"><span>'+t+'</span><span>'+lbl+'</span></div><div class="qrw"><span class="qbar"><i style="width:'+Math.max(4,Math.round(c/v*100))+'%"></i></span>'+(st=='ok'?'<button type="button" class="qrv qgo" data-q="'+st.q+'">'+rew+'</button>':'<span class="qrv">'+rew+(st=='got'?'<em>✓</em>':'')+'</span>')+'</div></div>';
 function showQuests(){clearInterval(qTick);qTick=setInterval(()=>{const e=pop_.querySelector('.qnx');if(!e||pop_.hidden){clearInterval(qTick);return}if(QD.d!=dayKey()){showQuests();return}e.textContent=qNext()},20000);qDay();const tq=todayQ();let h='<p class="qh">Quêtes du jour <small class="qnx">'+qNext()+'</small></p>';
   tq.forEach((q,j)=>{const c=Math.min(q.v,QD.c[q.k]||0),ok=c>=q.v,g=QD.got[j];h+=qCard(q.t,c,q.v,q.k=='m'?c+'/'+q.v+' M!':c+'/'+q.v,QRV[j],g?'got':ok?'ok':'',null).replace('data-q="undefined"','data-q="'+j+'"')});
-  const nd=QD.got.filter(x=>x).length,all=nd==QD.got.length;h+=qCard('Coffre du jour : finis les 3 quêtes',nd,QD.got.length,nd+'/'+QD.got.length,'<b>+1</b><img src="ic-cartes.png" alt="carte"><b>\u00a0+2</b><img src="ic-cube.png" alt="dés">',QD.all?'got':all?'ok':'',' big').replace('data-q="undefined"','data-q="all"');
+  const nd=QD.got.filter(x=>x).length,all=nd==QD.got.length;h+=qCard('Coffre du jour : finis les 3 quêtes',nd,QD.got.length,nd+'/'+QD.got.length,'<b>+1</b><img src="ic-cartes-w.png" alt="carte"><b>\u00a0+2</b><img src="ic-cube.png" alt="dés">',QD.all?'got':all?'ok':'',' big').replace('data-q="undefined"','data-q="all"');
   h+='<p class="qh">Succès</p><div class="achs">';
   ACH.forEach(a=>{const g=AST.got[a.id];h+='<div class="ach'+(g?' got':'')+'"><img class="ai" src="'+(ACHI[a.id]||'ic-piou.png')+'" alt=""><div><b>'+a.t+'</b><small>'+a.d+(a.id=='bk'&&!g?' ('+Math.min(100,AST.s.bk||0)+'/100)':'')+'</small></div></div>'});h+='</div>';
   popup('Toujours plus haut\u00a0!',h,[['Retour']]);pop_.classList.add('qpp');pop_.querySelector('h3').innerHTML='Toujours<br>plus haut !';{const bk=pop_.querySelector('.pbt button');if(bk){bk.classList.add('qbk');bk.setAttribute('aria-label','Retour');bk.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}}{const bx=pop_.querySelector('.box');if(bx)bx.scrollTop=0}
