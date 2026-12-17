@@ -367,7 +367,7 @@ const sndBtn=document.getElementById('snd');
 const showSnd=()=>{sndBtn.textContent='Son:'+(sound?'oui':'non');sndBtn.setAttribute('aria-pressed',sound)};showSnd();
 sndBtn.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('pioupiouSon',sound?'1':'0')}catch(e){};showSnd();music();sndBtn.blur()});
 let mBuf=null,mSrc=null,mGain=null,mLoad=false;const MVOL=0.16;
-var LVMUS=["music-n1.mp3","music-n2.mp3"],mEl={},mDuck=1;
+var LVMUS=["music-n1.mp3","music-n2.mp3","music-n3.mp3"],mEl={},mDuck=1;
 function lvTrack(){return lvl&&lvlI>=0&&lvlI<LVMUS.length?LVMUS[lvlI]:null}
 function elMusic(on,want){for(const u of LVMUS){let m=mEl[u];const act=on&&u==want;
     if(!m){if(!act)continue;try{const e=new Audio(u);e.loop=true;e.preload='auto';const g=ac.createGain();g.gain.value=0;ac.createMediaElementSource(e).connect(g);g.connect(ac.destination);m=mEl[u]={e,g,off:0}}catch(x){continue}}
