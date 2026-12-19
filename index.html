@@ -548,7 +548,7 @@ function gen(){
 function puff(x,y,n,c){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-2,2),vy:rnd(-2.5,0),l:rnd(18,30),c})}
 
 function start(){try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
-  view=skin;held=false;touchDir=0;keys.l=keys.r=0;reset();ghRec=[];ghT=0;ghP=0;ghOn=false;ghAhead=false;if(lvl&&hasBonus('fusee'))P.jet=90;else if(lvl&&hasBonus('ressort'))P.vy=-22;bankStart=bank;musicRestart();mDuck=1;clearTimeout(duckT);state='play';armT=performance.now()+250;paused=false;ui.hidden=true;cv.focus?.();loadSfx();music()}
+  view=skin;held=false;touchDir=0;keys.l=keys.r=0;reset();ghRec=[];ghT=0;ghP=0;ghOn=false;ghAhead=false;if(lvl&&hasBonus('fusee'))P.jet=90;else if(lvl&&hasBonus('ressort')){P.vy=-22;P.fr=1}bankStart=bank;musicRestart();mDuck=1;clearTimeout(duckT);state='play';armT=performance.now()+250;paused=false;ui.hidden=true;cv.focus?.();loadSfx();music()}
 function over(){
   if(state=='over'||state=='won')return;
   state='over';music();sfx('oups');
@@ -583,12 +583,12 @@ function over(){
 function step(k){
   if(state=='play'){if(ange){ange.t+=k;ange.x+=ange.d*0.8*k;if(ange.x<-140||ange.x>W+140)ange=null}else if((angeT-=k)<=0){const d=Math.random()<.5?1:-1;ange={d,x:d>0?-120:W+120,y:90+Math.random()*200,t:0};angeT=1800+Math.random()*1800}}
   const ax=(keys.r-keys.l)||touchDir;
-  if(ax){P.vx+=ax*0.9*k;P.face=ax}else P.vx*=Math.pow(0.82,k);
-  P.vx=Math.max(-7,Math.min(7,P.vx));
+  const acc=lvl?0.9:0.7,vm=lvl?7:6.2;if(ax){P.vx+=ax*acc*k;P.face=ax}else P.vx*=Math.pow(0.82,k);
+  P.vx=Math.max(-vm,Math.min(vm,P.vx));
   const py=P.y;
   if(P.jet>0){P.jet-=k;P.vy=Math.max(P.vy-1.2*k,-13);if(Math.random()<0.8)parts.push({x:P.x-P.face*12+rnd(-3,3),y:P.y-4,vx:rnd(-.6,.6),vy:rnd(2,4),l:rnd(12,20),c:Math.random()<.5?'#ff8a1f':'#f2c230'})}
   else P.vy+=0.36*k;
-  P.vy=Math.min(P.vy,14);
+  P.vy=Math.min(P.vy,14);if(P.fr&&P.vy>=0)P.fr=0;
   P.x+=P.vx*k;P.y+=P.vy*k;
   if(P.x<-16)P.x=W+16;if(P.x>W+16)P.x=-16;
   P.squash*=Math.pow(0.85,k);
@@ -599,7 +599,7 @@ function step(k){
     if(p.gone!=null){p.gone+=k;p.y-=1.6*k;continue}
     if(state=='play'&&P.vy>0&&py<=p.y&&P.y>=p.y&&P.x+12>p.x&&P.x-12<p.x+p.w){
       if(p.rocket!=null&&Math.abs(P.x-(p.x+p.rocket+8))<18){p.rocket=null;P.jet=180;puff(P.x,p.y,12,'#f2c230');say('SPICY TRIP !','#f2c230');tone(220,0.7,'sawtooth',0.08,880)}
-      else if(p.spring!=null&&Math.abs(P.x-(p.x+p.spring+8))<16){P.vy=-19;p.boing=12;puff(P.x,p.y,8,'#ffd2e0')}
+      else if(p.spring!=null&&Math.abs(P.x-(p.x+p.spring+8))<16){P.vy=-19;P.fr=1;p.boing=12;puff(P.x,p.y,8,'#ffd2e0')}
       else{P.vy=-11;puff(P.x,p.y,4,'#ffffff')}
       P.y=p.y;P.squash=1;
       if(p.t=='b'){p.fall=1;puff(p.x+p.w/2,p.y,10,'#c9c4d8')}
@@ -613,6 +613,7 @@ function step(k){
     const dx=P.x-b.x,dy=P.y-b.y;
     if(Math.abs(dx)<24&&dy>-30&&dy<8){
       if(P.prout>0||P.dia>0||P.mag>0){const pr=P.prout>0||P.dia>0;b.dead=1;stomps++;score+=25;puff(b.x,b.y,14,pr?'#c8e67a':'#ff8a7a');pop(b.x,b.y-20,pr?'PROUT KO ! +25':'ASPIRÉ ! +25',pr?'#c8e67a':'#ff8a7a');tone(pr?150:880,0.15,'square',0.06,pr?60:220)}
+      else if(P.fr){b.dead=1;stomps++;score+=25;puff(b.x,b.y,12,'#ffe27a');pop(b.x,b.y-20,'BAM ! +25','#ffe27a');tone(880,0.12,'square',0.06,220)}
       else if(P.jet>0||P.vy>0&&dy<-6){b.dead=1;stomps++;P.vy=-13;score+=25;puff(b.x,b.y,10,'#ffe27a')}
       else if(state=='play'&&!(P.inv>0)){hitRun=1;if(P.shield){P.shield=false;P.inv=70;b.dead=1;P.vy=-12;puff(b.x,b.y,14,'#bfe3ff');say('BOUCLIER !','#bfe3ff');sfx('bonk')}else{state='fall';P.vy=2;P.vx=0;shake=10;sfx('bonk');AST.s.bk=(AST.s.bk||0)+1;saveQ();if(AST.s.bk>=100&&!AST.got.bk)setTimeout(checkAch,1500)}}
     }
@@ -628,7 +629,7 @@ function step(k){
       puff(n.x,n.y,6,'#f2c230');pop(n.x,n.y-10,bonus?'+1  MIAM MIAM x'+combo:'+1',bonus?'#ffe27a':'#fff7e8');
       if(gauge>=GMAX){gauge=0;fills++;flash=1;buzz([20,30,40]);
         if(fills%3==0){P.jet=170;say('SPICY TRIP !','#f2c230');tone(220,0.7,'sawtooth',0.08,880)}
-        else{P.vy=-22;say('FRITES TROP FRAÎCHES !','#ffe27a');tone(330,0.5,'square',0.07,1320)}
+        else{P.vy=-22;P.fr=1;say('FRITES TROP FRAÎCHES !','#ffe27a');tone(330,0.5,'square',0.07,1320)}
         for(let i=0;i<24;i++)parts.push({x:P.x,y:P.y-18,vx:rnd(-5,5),vy:rnd(-5,3),l:rnd(25,40),c:['#f2c230','#de5947','#fff7e8'][i%3]})}}}
   for(const t of texts){t.y-=0.25*k;t.l-=k}texts=texts.filter(t=>t.l>0);
   if(trickyL>0)trickyL-=k;
